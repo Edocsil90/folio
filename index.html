@@ -1,0 +1,2159 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<!--
+  Política de Segurança de Conteúdo (CSP):
+  • só corre o bloco de script principal desta página (verificado por hash SHA-256) — nada de CDNs nem scripts injetados;
+  • imagens só locais: 'self', data: e blob:;
+  • Trusted Types: qualquer tentativa de usar innerHTML/eval é bloqueada pelo próprio Chrome;
+  • a página não pode enviar dados para nenhum servidor externo.
+  Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-acZSvg5EYm+EKm+GJMYcm3WQWylD7XkBF7U5txx0sP4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+  ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
+  • "githubSponsors": o teu link do GitHub Sponsors (https://github.com/sponsors/UTILIZADOR).
+  • "liberapay": o teu link do Liberapay (https://liberapay.com/UTILIZADOR/donate).
+  Deixa "" num link para esconder esse botão.
+  • "crypto": o endereço de cada moeda. Deixa "" para esconder essa moeda.
+  • "network" é o nome da rede mostrado a quem doa (evita envios pela rede errada).
+  Este bloco é só DADOS (JSON, nunca é executado): podes editá-lo à vontade
+  sem mexer no hash de segurança. Atenção às vírgulas e às aspas.
+═══════════════════════════════════════════════════════════════════════════ -->
+<script type="application/json" id="folio-config">
+{
+  "githubSponsors": "",
+  "liberapay": "",
+  "crypto": {
+    "BTC":  { "address": "bc1q8kvfez9xl35ddmp35c4sfyyezwkeuu7l4fly6m",  "network": "Bitcoin" },
+    "ETH":  { "address": "0xB213CE251b97c8f7843f6D790c2045a631E71e82",  "network": "Ethereum (ERC-20)" },
+    "SOL":  { "address": "FMdVeeiVEuX38aitLh4XmtjJXWZpKrBGGnXUuAgcDGz4",  "network": "Solana" },
+    "CRO":  { "address": "cro1h9ml7dufgcfd9dejwr977jjnnfmzf0v7ln3wa8",  "network": "Cronos EVM" },
+	"CRO":  { "address": "0xB213CE251b97c8f7843f6D790c2045a631E71e82",  "network": "Cronos POS" },
+    "DOGE": { "address": "DSys8dtDVwLMFpk4tFerSyK7FVJTkSNsPA", "network": "Dogecoin" }
+  }
+}
+</script>
+
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Álbuns de fotografias de viagem com estética editorial, guardados apenas no teu telemóvel.">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Folio — Álbuns de Viagem</title>
+<style>
+:root{
+  --paper:#f4f1ea;--paper-2:#e9e4da;--paper-3:#ddd6c8;
+  --ink:#1d1c1a;--ink-2:#4a4741;--muted:#8a857b;--rule:#d6cfc2;--danger:#8f2a1d;
+  --serif:"Cormorant Garamond","EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif","Droid Serif",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);
+  --page-w:min(86vw,620px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font-family:var(--serif);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-user-select:none;user-select:none;text-align:inherit}
+button:disabled{cursor:default;opacity:.35}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+img{-webkit-user-drag:none;user-select:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;flex:none}
+.icon-btn:active{background:rgba(0,0,0,.07)}
+.caps{font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
+.muted{color:var(--muted)}
+
+/* Botões */
+.btn{color:inherit;text-decoration:none;font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:2px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center}
+.btn .ico{width:18px;height:18px}
+.btn:active{background:rgba(0,0,0,.06)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:active{background:#000}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-quiet{font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;padding:12px 6px;min-height:44px}
+.danger-text{color:var(--danger)}
+.btn-block{display:flex;width:100%}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Estante (biblioteca) */
+.library{min-height:100dvh;max-width:1040px;margin:0 auto;padding:calc(var(--sat) + 22px) 22px calc(var(--sab) + 26px);display:flex;flex-direction:column}
+.masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.masthead p{margin:0}
+.masthead h1{font-weight:400;font-size:3.7rem;line-height:.95;letter-spacing:-.01em;margin:12px 0 8px}
+.masthead .tagline{font-style:italic;font-size:1.1rem;color:var(--ink-2)}
+.masthead .icon-btn{margin:-6px -10px 0 0}
+.rule{height:1px;background:var(--ink);margin:22px 0 9px}
+.lib-meta{display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px;margin-top:26px}
+@media (min-width:620px){.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:900px){.shelf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.book{display:flex;flex-direction:column;gap:11px;min-width:0;text-align:left}
+.book .cover{border-radius:1px 3px 3px 1px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 14px 26px -14px rgba(30,25,15,.55);transition:transform .2s ease}
+.book .cover::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(255,255,255,.10) 2.2%,rgba(0,0,0,.06) 4.5%,transparent 7%)}
+.book:active .cover{transform:scale(.975)}
+.book-meta{font-family:var(--sans);font-size:.72rem;color:var(--muted);letter-spacing:.03em}
+.book-new .blank{aspect-ratio:3/4;border:1px dashed var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink-2);border-radius:1px 3px 3px 1px}
+.empty{margin:36px 0 0;text-align:center;padding:30px 8px}
+.empty h2{font-weight:400;font-size:2rem;line-height:1.12;margin:0 0 14px}
+.empty p{color:var(--ink-2);font-style:italic;margin:0 auto 28px;max-width:25rem}
+.empty .actions{display:flex;flex-direction:column;gap:10px;max-width:300px;margin:0 auto}
+.lib-foot{margin-top:auto;padding-top:60px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.privacy-note{display:flex;align-items:center;gap:8px;margin:0;font-style:italic;color:var(--ink-2);font-size:.95rem}
+.privacy-note .ico{width:16px;height:16px}
+.support{display:inline-flex;align-items:center;gap:9px;padding:10px 16px 10px 13px;border:1px solid var(--rule);border-radius:999px;color:var(--ink-2);text-decoration:none;font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;transition:border-color .2s,color .2s}
+.support:hover,.support:active{border-color:var(--ink-2);color:var(--ink)}
+.support .ico{width:17px;height:17px}
+
+/* Capa — usada na estante, na pré-visualização e no leitor */
+.cover{--c:#1f3047;--on:#f4f1ea;position:relative;display:block;container-type:inline-size;background-color:var(--c);color:var(--on);aspect-ratio:3/4;overflow:hidden;width:100%}
+.cover-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:10cqw 9cqw 9cqw}
+.cover-eyebrow{display:block;font-family:var(--sans);font-size:max(3.2cqw,8.5px);font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.85;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
+.cover-photo{display:block;flex:1 1 auto;min-height:0;margin:7cqw 0 6cqw;background:rgba(0,0,0,.14);overflow:hidden}
+.cover-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-title{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;margin-top:auto;font-family:var(--serif);font-weight:400;font-size:12.5cqw;line-height:1.02;letter-spacing:-.005em;overflow-wrap:anywhere;hyphens:auto;flex:none}
+.has-photo .cover-title{margin-top:0;font-size:10.5cqw;-webkit-line-clamp:2}
+.cover-rule{display:block;width:14cqw;height:1px;background:currentColor;opacity:.55;margin:5cqw 0 4cqw;flex:none}
+.cover-dates{display:block;font-family:var(--sans);font-size:max(2.9cqw,8px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.85;min-height:1.3em;line-height:1.3;flex:none}
+.cover-count{display:block;margin-top:3cqw;font-style:italic;font-size:min(4.2cqw,1.05rem);opacity:.8;flex:none}
+.cover-full{aspect-ratio:auto;height:100%;max-width:620px;margin:0 auto;background:transparent}
+.cover-full .cover-in{padding:calc(var(--sat) + 76px) 8cqw calc(var(--sab) + 58px)}
+.cover-full .cover-eyebrow{font-size:min(3cqw,13px)}
+.cover-full .cover-title{font-size:min(14cqw,4.4rem)}
+.cover-full.has-photo .cover-title{font-size:min(11cqw,3.4rem)}
+.cover-full .cover-dates{font-size:min(2.8cqw,12px)}
+
+/* Imagens: aparecem suavemente quando terminam de carregar */
+.ph,.cell img,.cover-photo img,.thumb img,.pick img{opacity:0;transition:opacity .35s ease}
+img.ready{opacity:1}
+
+/* Leitor (livro) */
+.reader{position:fixed;inset:0;background:var(--paper);overflow:hidden;--on-cover:#f4f1ea}
+.reader-bar{position:absolute;top:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;justify-items:center;height:calc(var(--sat) + 56px);padding:var(--sat) 4px 0;background:rgba(244,241,234,.94);color:var(--ink);transition:background-color .25s,color .25s}
+.reader-title{margin:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink-2);transition:opacity .25s}
+.reader.on-cover .reader-bar{background:transparent;color:var(--on-cover)}
+.reader.on-cover .reader-title{opacity:0}
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.track::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--sat) + 70px) 7vw calc(var(--sab) + 64px);overflow:hidden;--avail-h:calc(100dvh - var(--sat) - var(--sab) - 134px)}
+.page-cover{padding:0;align-items:stretch}
+.folio{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 20px);margin:0;text-align:center;font-style:italic;font-size:.92rem;color:var(--muted)}
+.progress{position:absolute;left:0;right:0;bottom:0;height:2px;z-index:3;pointer-events:none}
+.progress span{display:block;height:100%;width:0;background:var(--ink);opacity:.28;transition:width .25s ease,opacity .25s}
+.reader.on-cover .progress span{opacity:0}
+.nav{display:none}
+@media (hover:hover) and (pointer:fine){
+  .nav{display:grid;place-items:center;position:absolute;top:50%;z-index:3;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(244,241,234,.88);box-shadow:0 1px 4px rgba(0,0,0,.14);color:var(--ink)}
+  .nav-prev{left:14px}.nav-next{right:14px}
+}
+
+/* Layouts das páginas */
+.lay{display:flex;width:var(--page-w);justify-content:center}
+.lay-hero{flex-direction:column;align-items:center;--max-w:var(--page-w);--max-h:calc(var(--avail-h) - 100px)}
+.lay-side{flex-direction:row;align-items:flex-start;gap:4vw;--max-w:calc((var(--page-w) - 4vw) / 2);--max-h:calc(var(--avail-h) - 110px)}
+.lay-stack{flex-direction:column;align-items:center;gap:20px;--max-w:var(--page-w);--max-h:calc((var(--avail-h) - 130px) / 2)}
+.fig{margin:0;display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:0 1 auto}
+.fig-btn{display:block;line-height:0;background:var(--paper-2)}
+.ph{display:block;width:min(var(--max-w),calc(var(--max-h) * var(--r)));aspect-ratio:var(--r);height:auto;object-fit:cover}
+.cap{width:0;min-width:100%;margin-top:12px}
+.cap-text{margin:0;font-style:italic;font-size:1.02rem;line-height:1.38;color:var(--ink-2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere;white-space:pre-line}
+.lay-side .cap-text,.lay-stack .cap-text{-webkit-line-clamp:2;font-size:.95rem}
+.cap-date{margin:5px 0 0;font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lay-grid{flex-direction:column;width:min(var(--page-w),560px,calc(var(--avail-h) - 190px))}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.cell{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--paper-2);line-height:0}
+.cell img{width:100%;height:100%;object-fit:cover;display:block}
+.cells.n3 .cell:first-child{grid-column:span 2;aspect-ratio:2/1}
+.cell-num{position:absolute;left:8px;bottom:9px;line-height:1;color:#fff;font-style:italic;font-size:.85rem;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.plates{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;width:100%}
+.plates li{display:grid;grid-template-columns:1.6em 1fr;gap:2px}
+.plates .n{font-style:italic;color:var(--muted);font-size:.92rem;line-height:1.3}
+.plates p{margin:0}
+.plates .t{font-style:italic;color:var(--ink-2);font-size:.92rem;line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.plates .d{font-family:var(--sans);font-size:.58rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.end{text-align:center;max-width:22rem;display:flex;flex-direction:column;align-items:center}
+.end p{margin:0 0 4px;color:var(--ink-2)}
+.end .fin{font-style:italic;font-size:2.5rem;line-height:1;color:var(--ink);margin:0}
+.end .ornament{width:36px;height:1px;background:var(--ink);margin:22px auto}
+.end h3{font-weight:400;font-size:1.45rem;line-height:1.2;margin:0 0 8px;overflow-wrap:anywhere}
+.end-actions{display:flex;flex-direction:column;gap:10px;margin-top:30px;width:100%}
+.end .local{margin-top:24px;font-size:.88rem;font-style:italic;color:var(--muted);display:flex;align-items:center;gap:7px;justify-content:center}
+.end .local .ico{width:15px;height:15px}
+
+/* Folhas (diálogos) */
+dialog.sheet{padding:0;border:0;background:var(--paper);color:var(--ink);width:100%;max-width:560px;max-height:min(92dvh,900px);margin:auto auto 0;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);overflow:hidden}
+dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet-in .28s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:rgba(24,22,19,.42)}
+@keyframes sheet-in{from{transform:translateY(28px);opacity:0}}
+@media (min-width:700px){dialog.sheet{margin:auto;border-radius:12px}}
+dialog.sheet.full{max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0;box-shadow:none}
+.sheet-body{overflow-y:auto;padding:8px 22px calc(var(--sab) + 22px);overscroll-behavior:contain;flex:1 1 auto}
+.sheet-grab{width:38px;height:4px;border-radius:2px;background:var(--rule);margin:4px auto 12px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sheet-head .icon-btn{margin-right:-10px}
+.sheet-title{font-weight:400;font-size:1.65rem;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.sheet-text{color:var(--ink-2);margin:0 0 14px}
+.sheet-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-top:22px}
+.sheet-actions .btn{flex:1 1 auto}
+.sheet-actions.col{flex-direction:column;align-items:stretch}
+.field{display:block;margin:0 0 20px;min-width:0}
+.field>span{display:block;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.input{width:100%;font:inherit;font-size:1.1rem;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:8px 0;border-radius:0;min-width:0}
+.input:focus{outline:none;border-bottom-color:var(--ink)}
+.input::placeholder{color:#b3ac9f;font-style:italic}
+.input-title{font-size:1.55rem}
+textarea.input{resize:vertical;min-height:84px;line-height:1.45;font-style:italic}
+input[type=date].input{font-family:var(--sans);font-size:1rem;min-height:44px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.swatches{display:flex;flex-wrap:wrap;gap:11px;padding:4px 2px}
+.swatch{width:34px;height:34px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);position:relative;display:block}
+.swatch.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--ink)}
+.swatch-custom{background:conic-gradient(#c0503a,#c9a227,#5a7a3a,#2f6f7a,#2a3f7a,#7a3a6a,#c0503a);cursor:pointer}
+.swatch-custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
+.pick{display:flex;gap:8px;overflow-x:auto;padding:4px 3px 10px;scrollbar-width:thin}
+.pick button{flex:0 0 62px;height:78px;border-radius:2px;overflow:hidden;background:var(--paper-2);position:relative;line-height:0}
+.pick img{width:100%;height:100%;object-fit:cover}
+.pick button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px}
+.pick .none{display:grid;place-items:center;line-height:1.2;font-family:var(--sans);font-size:.58rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);border:1px dashed var(--ink-2);background:transparent;text-align:center;padding:4px}
+.al-preview{width:128px;margin:0 auto 24px}
+.al-preview .cover{box-shadow:0 14px 26px -14px rgba(0,0,0,.55)}
+.ph-frame{background:var(--paper-2);display:grid;place-items:center;height:min(36dvh,340px);margin:6px 0 20px}
+.ph-frame img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.ph-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ph-tools .wide{grid-column:span 2}
+.menu{display:flex;flex-direction:column}
+.menu-item{display:flex;align-items:center;gap:16px;width:100%;padding:14px 2px;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;text-align:left}
+.menu-item:last-child{border-bottom:0}
+.menu-item.danger{color:var(--danger)}
+.mi-text{display:flex;flex-direction:column;min-width:0}
+.mi-label{font-size:1.12rem;line-height:1.25}
+.menu-item small{font-family:var(--sans);font-size:.74rem;color:var(--muted);margin-top:2px}
+.prose p{margin:0 0 12px;color:var(--ink-2)}
+.prose strong{color:var(--ink);font-weight:600}
+.prose .warn{color:var(--ink);font-style:italic}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid var(--rule);font-size:.98rem}
+.stat span:last-child{text-align:right}
+.version{margin:18px 0 0;text-align:center}
+.ex-file{display:flex;flex-direction:column;gap:4px;padding:14px 16px;background:var(--paper-2);border-radius:2px;margin:0 0 6px}
+.ex-file .name{font-family:var(--sans);font-size:.85rem;word-break:break-all}
+.ex-file .size{font-style:italic;color:var(--muted)}
+.note{font-size:.9rem;font-style:italic;color:var(--muted);display:flex;gap:8px;align-items:flex-start;margin:16px 0 0}
+.note .ico{width:16px;height:16px;margin-top:3px}
+.steps{margin:18px 0 0;padding-left:1.2em;color:var(--ink-2);font-size:.95rem}
+.steps li{margin-bottom:6px}
+/* Apoio: GitHub Sponsors + Liberapay + criptomoedas */
+.sup-section{padding:18px 0 6px;border-top:1px solid var(--rule)}
+.sup-h{margin:0 0 12px;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.sup-note{margin:12px 0 0;font-size:.88rem;font-style:italic;color:var(--muted)}
+.sup-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sup-grid.one{grid-template-columns:1fr}
+.sup-opt{min-width:0}
+.sup-grid .btn{padding:0 10px;font-size:.64rem;letter-spacing:.1em;gap:8px}
+.sup-grid .btn .ico{width:17px;height:17px}
+.sup-meta{margin:7px 0 0;text-align:center;font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+a.btn.is-disabled{opacity:.4;pointer-events:none}
+.tabs{display:flex;border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-height:44px;padding:0 10px;font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.14em;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;text-align:center;transition:color .2s,border-color .2s}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.coin{padding:18px 0 4px}
+.coin-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.coin-name{margin:0;font-size:1.35rem;line-height:1.2}
+.coin-net{margin:0;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.addr{margin:12px 0 14px;padding:14px 16px;background:var(--paper-2);border-radius:2px;font-family:ui-monospace,"SFMono-Regular","Roboto Mono",Menlo,Consolas,monospace;font-size:.86rem;line-height:1.55;word-break:break-all;-webkit-user-select:all;user-select:all;color:var(--ink)}
+.addr.unset{font-family:var(--serif);font-style:italic;color:var(--muted);-webkit-user-select:none;user-select:none}
+.coin-memo{margin:-4px 0 14px;font-size:.92rem;color:var(--ink-2)}
+.btn-copy{transition:background-color .2s,border-color .2s}
+.btn-copy.copied{background:#2f4a3e;border-color:#2f4a3e;color:#fff}
+.coin-warn{margin:12px 0 0;font-size:.86rem;font-style:italic;color:var(--muted)}
+.clip-helper{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.org-bar{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;justify-items:center;padding:var(--sat) 4px 0;height:calc(var(--sat) + 56px);border-bottom:1px solid var(--rule);flex:none}
+.org-bar h2{font-weight:400;font-size:1.3rem;margin:0}
+.org-body{padding-top:18px}
+.org-tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.org-tools .btn{flex:1 1 140px}
+.org-list{list-style:none;margin:16px 0 0;padding:0}
+.org-row{padding:16px 0;border-top:1px solid var(--rule)}
+.org-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.org-num{font-style:italic;font-size:1.05rem;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:2px;overflow:hidden;flex:none}
+.seg button{font-family:var(--sans);font-size:.58rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:0 10px;min-height:36px}
+.seg button+button{border-left:1px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumb{width:64px;height:64px;background:var(--paper-2);overflow:hidden;display:block;line-height:0}
+.thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Ocupado + avisos */
+.busy{position:fixed;inset:0;z-index:50;background:rgba(244,241,234,.95);display:grid;place-items:center;padding:24px}
+.busy-card{width:min(360px,100%);text-align:center}
+.busy-title{font-weight:400;font-size:1.6rem;line-height:1.2;margin:10px 0 20px}
+.bar{height:2px;background:var(--rule);overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.busy-detail{margin:14px 0 8px;font-style:italic;color:var(--ink-2);min-height:1.45em}
+.toast{display:none;position:fixed;inset:auto;left:50%;bottom:calc(var(--sab) + 24px);transform:translateX(-50%);margin:0;border:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.86rem;line-height:1.4;padding:12px 18px;border-radius:3px;max-width:calc(100vw - 32px);width:max-content;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{display:block;animation:toast-in .25s ease-out}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,12px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17.5l5-5 4 4 2.5-2.5 4.5 4.5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-layout" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="16"/><rect x="13" y="4" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v7h14v-7"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 14v5h14v-5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3.5 9h17v3h-17zM12 9v11"/><path d="M12 9C10.5 6 7.5 5.5 7.5 7.4 7.5 9 12 9 12 9zM12 9c1.5-3 4.5-3.5 4.5-1.6C16.5 9 12 9 12 9z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8.5 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2"/></symbol>
+</svg>
+
+<!-- ============ Estante ============ -->
+<main id="view-library" class="library">
+  <header class="masthead">
+    <div>
+      <p class="caps muted">Arquivo pessoal de viagens</p>
+      <h1>Folio</h1>
+      <p class="tagline">Álbuns de fotografias, guardados só aqui.</p>
+    </div>
+    <button type="button" id="btn-lib-menu" class="icon-btn" aria-label="Menu"><svg class="ico"><use href="#i-more"/></svg></button>
+  </header>
+  <div class="rule" role="presentation"></div>
+  <div class="lib-meta caps"><span id="lib-count"></span><span id="lib-date"></span></div>
+  <section id="shelf" class="shelf" aria-label="Álbuns"></section>
+  <section id="lib-empty" class="empty" hidden>
+    <h2>A primeira página<br>está em branco.</h2>
+    <p>Cria um álbum e escolhe fotografias da galeria. Tudo fica guardado apenas neste telemóvel.</p>
+    <div class="actions">
+      <button type="button" id="btn-empty-new" class="btn btn-ink">Criar álbum</button>
+      <button type="button" id="btn-empty-import" class="btn">Importar álbum recebido</button>
+    </div>
+  </section>
+  <footer class="lib-foot">
+    <p class="privacy-note"><svg class="ico"><use href="#i-lock"/></svg>Sem nuvem, sem servidores: só neste telemóvel.</p>
+    <button type="button" id="support-link" class="support" hidden><svg class="ico"><use href="#i-cup"/></svg>Apoiar este projeto</button>
+  </footer>
+</main>
+
+<!-- ============ Leitor ============ -->
+<div id="view-reader" class="reader" hidden>
+  <header class="reader-bar">
+    <button type="button" id="btn-back" class="icon-btn" aria-label="Voltar à estante"><svg class="ico"><use href="#i-back"/></svg></button>
+    <p id="reader-title" class="reader-title caps"></p>
+    <button type="button" id="btn-album-menu" class="icon-btn" aria-label="Opções do álbum"><svg class="ico"><use href="#i-more"/></svg></button>
+  </header>
+  <div id="track" class="track" aria-roledescription="livro" tabindex="-1"></div>
+  <button type="button" id="nav-prev" class="nav nav-prev" aria-label="Página anterior"><svg class="ico"><use href="#i-left"/></svg></button>
+  <button type="button" id="nav-next" class="nav nav-next" aria-label="Página seguinte"><svg class="ico"><use href="#i-right"/></svg></button>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+</div>
+
+<!-- ============ Folhas / diálogos ============ -->
+<dialog id="dlg-album" class="sheet" aria-labelledby="al-heading">
+  <form method="dialog" class="sheet-body" novalidate>
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="al-heading" class="sheet-title">Novo álbum</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="al-preview" class="al-preview" aria-hidden="true"></div>
+    <label class="field"><span>Título</span><input id="al-title" class="input input-title" maxlength="120" autocomplete="off" placeholder="Lisboa na primavera"></label>
+    <label class="field"><span>Local ou subtítulo</span><input id="al-subtitle" class="input" maxlength="160" autocomplete="off" placeholder="Portugal"></label>
+    <div class="row2">
+      <label class="field"><span>Início</span><input id="al-start" class="input" type="date"></label>
+      <label class="field"><span>Fim</span><input id="al-end" class="input" type="date"></label>
+    </div>
+    <div class="field"><span>Cor da capa</span><div id="al-colors" class="swatches" role="group" aria-label="Cor da capa"></div></div>
+    <div class="field" id="al-cover-field"><span>Fotografia na capa</span><div id="al-pick" class="pick"></div></div>
+    <div class="sheet-actions">
+      <button type="submit" value="save" class="btn btn-ink">Guardar</button>
+    </div>
+    <div class="sheet-actions"><button type="button" id="al-delete" class="btn-quiet danger-text">Apagar álbum</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-photo" class="sheet" aria-labelledby="ph-heading">
+  <form method="dialog" class="sheet-body" novalidate>
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="ph-heading" class="sheet-title">Fotografia</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <p id="ph-pos" class="caps muted"></p>
+    <div class="ph-frame"><img id="ph-preview" alt="Pré-visualização da fotografia"></div>
+    <label class="field"><span>Legenda</span><textarea id="ph-caption" class="input" maxlength="500" rows="3" placeholder="Escreve uma legenda…"></textarea></label>
+    <label class="field"><span>Data</span><input id="ph-date" class="input" type="date"></label>
+    <div class="sheet-actions"><button type="submit" value="save" class="btn btn-ink">Guardar</button></div>
+    <div class="ph-tools">
+      <button type="button" id="ph-prev" class="btn" aria-label="Mover para trás">← Para trás</button>
+      <button type="button" id="ph-next" class="btn" aria-label="Mover para a frente">Para a frente →</button>
+      <button type="button" id="ph-cover" class="btn wide">Usar na capa</button>
+      <button type="button" id="ph-delete" class="btn-quiet danger-text wide">Remover do álbum</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-menu" class="sheet" aria-labelledby="mn-title">
+  <div class="sheet-body">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="mn-title" class="sheet-title"></h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="mn-list" class="menu"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-confirm" class="sheet" aria-labelledby="cf-title">
+  <div class="sheet-body">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <h2 id="cf-title" class="sheet-title"></h2>
+    <p id="cf-text" class="sheet-text"></p>
+    <div class="sheet-actions">
+      <button type="button" id="cf-cancel" class="btn" autofocus>Cancelar</button>
+      <button type="button" id="cf-alt" class="btn" hidden></button>
+      <button type="button" id="cf-ok" class="btn btn-ink">OK</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-organize" class="sheet full" aria-labelledby="org-title">
+  <div class="org-bar">
+    <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-back"/></svg></button>
+    <h2 id="org-title">Paginação e ordem</h2>
+    <span></span>
+  </div>
+  <div id="org-body" class="sheet-body org-body">
+    <p class="sheet-text">Escolhe o layout de cada página — as fotografias seguintes reorganizam-se sozinhas. Toca numa miniatura para a mover, legendar ou remover.</p>
+    <p id="org-summary" class="caps muted"></p>
+    <div class="org-tools">
+      <button type="button" id="org-auto" class="btn">Repaginar automaticamente</button>
+      <button type="button" id="org-sort" class="btn">Ordenar por data</button>
+    </div>
+    <ol id="org-list" class="org-list"></ol>
+  </div>
+</dialog>
+
+<dialog id="dlg-export" class="sheet" aria-labelledby="ex-title">
+  <div class="sheet-body">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="ex-title" class="sheet-title">Ficheiro pronto</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="ex-file"><span id="ex-name" class="name"></span><span id="ex-size" class="size"></span></p>
+    <div class="sheet-actions col">
+      <button type="button" id="ex-share" class="btn btn-ink"><svg class="ico"><use href="#i-share"/></svg>Partilhar…</button>
+      <button type="button" id="ex-save" class="btn"><svg class="ico"><use href="#i-import"/></svg>Guardar no telemóvel</button>
+    </div>
+    <ol class="steps">
+      <li>O ficheiro fica na pasta <em>Transferências</em>.</li>
+      <li>Envia-o ao outro telemóvel por WhatsApp (como <em>Documento</em>), Quick Share, Bluetooth ou cabo USB.</li>
+      <li>No outro telemóvel: Folio → ⋯ → <em>Importar álbum</em>.</li>
+    </ol>
+    <p class="note"><svg class="ico"><use href="#i-lock"/></svg>O ficheiro contém as tuas fotografias. Envia-o só a quem confias.</p>
+  </div>
+</dialog>
+
+<dialog id="dlg-info" class="sheet" aria-labelledby="info-title">
+  <div class="sheet-body">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="info-title" class="sheet-title">Privacidade</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="prose">
+      <p><strong>As tuas fotografias nunca saem deste telemóvel.</strong> Ficam na base de dados local do navegador (IndexedDB). Não há servidor, contas, cookies nem estatísticas. A app só descarrega atualizações do seu próprio código, a partir do GitHub Pages.</p>
+      <p>Cada imagem é redesenhada num <em>canvas</em> e recomprimida antes de ser guardada. Assim desaparecem todos os metadados EXIF, incluindo a localização GPS e o modelo da câmara. Só a data da fotografia é lida, para a legenda.</p>
+      <p>Para passar um álbum a outro telemóvel, usa <em>Exportar álbum para partilha</em> e envia o .zip diretamente. Quem tiver esse ficheiro vê as fotografias.</p>
+      <p class="warn">Desinstalar a app ou limpar os dados do Chrome apaga os álbuns. Exporta uma cópia de segurança de vez em quando.</p>
+    </div>
+    <div class="stat"><span class="caps muted">Espaço usado</span><span id="info-usage"></span></div>
+    <div class="stat"><span class="caps muted">Proteção contra limpeza</span><span id="info-persist"></span></div>
+    <div class="sheet-actions"><button type="button" id="info-persist-btn" class="btn" hidden>Ativar proteção</button></div>
+    <p class="caps muted version">Folio · versão <span id="info-version"></span></p>
+  </div>
+</dialog>
+
+<dialog id="dlg-support" class="sheet" aria-labelledby="sup-title">
+  <div class="sheet-body">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sup-title" class="sheet-title">Apoiar este projeto</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="sheet-text">O Folio é gratuito, sem anúncios e não recolhe dados. Se te for útil, podes ajudar a mantê-lo vivo.</p>
+    <section id="sup-pay" class="sup-section" aria-labelledby="sup-pay-h">
+      <p id="sup-pay-h" class="sup-h">Pagamento online</p>
+      <div id="sup-grid" class="sup-grid">
+        <div id="sup-gh" class="sup-opt">
+          <a id="sup-gh-link" class="btn btn-block" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-heart"/></svg>GitHub Sponsors</a>
+          <p id="sup-gh-meta" class="sup-meta"></p>
+        </div>
+        <div id="sup-lp" class="sup-opt">
+          <a id="sup-lp-link" class="btn btn-block" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#i-gift"/></svg>Liberapay</a>
+          <p id="sup-lp-meta" class="sup-meta"></p>
+        </div>
+      </div>
+      <p id="sup-pay-note" class="sup-note">Abre num separador seguro. Esta app nunca vê os teus dados de pagamento.</p>
+    </section>
+    <section id="sup-crypto" class="sup-section" aria-labelledby="sup-crypto-h">
+      <p id="sup-crypto-h" class="sup-h">Doar criptomoedas</p>
+      <div id="sup-tabs" class="tabs" role="tablist" aria-label="Escolher moeda"></div>
+      <div id="sup-panel" class="coin" role="tabpanel"></div>
+    </section>
+    <p id="sup-live" class="sr-only" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<div id="busy" class="busy" hidden role="alertdialog" aria-modal="true" aria-labelledby="busy-title">
+  <div class="busy-card">
+    <p class="caps muted">Um momento</p>
+    <h2 id="busy-title" class="busy-title"></h2>
+    <div class="bar"><span id="busy-bar"></span></div>
+    <p id="busy-detail" class="busy-detail"></p>
+    <button type="button" id="busy-cancel" class="btn-quiet">Cancelar</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
+<input type="file" id="file-photos" accept="image/*" multiple hidden>
+<input type="file" id="file-album" accept=".zip,application/zip" hidden>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   1. CONFIGURAÇÃO
+   ===================================================================== */
+const APP_VERSION = '1.3.0';
+const DB_NAME = 'folio';
+const DB_VERSION = 1;
+const FORMAT_ID = 'folio-album';
+const FORMAT_VERSION = 1;
+
+const MAX_EDGE = 2048;              // lado maior depois de comprimir (px)
+const JPEG_QUALITY = 0.82;          // qualidade ao importar da galeria
+const REIMPORT_QUALITY = 0.9;       // qualidade ao importar um álbum recebido
+const THUMB_SHORT = 480;            // miniaturas: lado menor
+const THUMB_LONG = 1200;            // miniaturas: lado maior (limite)
+const THUMB_QUALITY = 0.72;
+const MAX_INPUT_BYTES = 80 * 1024 * 1024;     // por fotografia da galeria
+const MAX_PIXELS = 120e6;                      // proteção contra "bombas" de descompressão
+const MAX_PHOTOS = 1000;                       // por álbum
+const MAX_IMPORT_BYTES = 1536 * 1024 * 1024;   // ficheiro .zip recebido
+const MAX_ENTRY_BYTES = 40 * 1024 * 1024;      // cada imagem dentro do .zip
+const MAX_JSON_BYTES = 2 * 1024 * 1024;        // album.json
+const MAX_IMPORT_DIM = 8192;
+
+const PAPER = '#f4f1ea';
+const DEFAULT_COLOR = '#1f3047';
+const LAYOUTS = Object.freeze({ hero: 1, duo: 2, grid: 4 });
+const LAYOUT_NAMES = Object.freeze({ hero: 'Destaque', duo: 'Dupla', grid: 'Grelha' });
+const COLORS = Object.freeze([
+  ['#2b2a28', 'Tinta'], ['#1f3047', 'Marinho'], ['#4e5b3a', 'Oliva'], ['#2f4a3e', 'Floresta'],
+  ['#9c4a32', 'Terracota'], ['#6e2a2a', 'Bordéus'], ['#b9893a', 'Ocre'], ['#c9b79a', 'Areia'],
+  ['#d9c3b8', 'Rosa-pó'], ['#e9e4d8', 'Marfim']
+]);
+
+const UID_RE = /^[A-Za-z0-9-]{8,64}$/;
+const ZIP_NAME_RE = /^(album\.json|photos\/\d{4}\.jpg)$/;
+const PHOTO_FILE_RE = /^photos\/\d{4}\.jpg$/;
+const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+const TOP_KEYS = ['format', 'version', 'app', 'exportedAt', 'album', 'photos'];
+const ALBUM_KEYS = ['uid', 'title', 'subtitle', 'startDate', 'endDate', 'color', 'coverIndex', 'layouts'];
+const PHOTO_KEYS = ['file', 'caption', 'date', 'ts'];
+
+/* =====================================================================
+   2. UTILITÁRIOS SEGUROS (nunca innerHTML: só createElement + textContent)
+   ===================================================================== */
+const $ = (sel, root = document) => root.querySelector(sel);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const BLOCKED_PROPS = new Set(['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'srcdoc']);
+
+class UserError extends Error {}     // mensagem pensada para mostrar ao utilizador
+class CancelError extends Error {}
+
+/** Cria elementos de forma segura. Texto vai sempre por textContent / nós de texto. */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props) {
+    for (const [k, v] of Object.entries(props)) {
+      if (v === null || v === undefined || v === false) continue;
+      if (BLOCKED_PROPS.has(k)) throw new Error('Propriedade proibida: ' + k);
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.startsWith('on')) {
+        if (typeof v !== 'function') throw new Error('Handler inválido: ' + k);
+        el.addEventListener(k.slice(2), v);
+      } else el.setAttribute(k, v === true ? '' : String(v));
+    }
+  }
+  for (const kid of kids.flat()) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+function icon(name) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('class', 'ico');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  const use = document.createElementNS(SVG_NS, 'use');
+  use.setAttribute('href', '#i-' + name);
+  svg.append(use);
+  return svg;
+}
+
+function newId() {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+  const x = Array.from(b, v => v.toString(16).padStart(2, '0')).join('');
+  return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}`;
+}
+
+// Remove caracteres de controlo e de inversão de direção (anti-spoofing).
+const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩﻿]/g;
+function cleanText(v, max, multiline = false) {
+  if (typeof v !== 'string') return '';
+  let s = v.normalize('NFC').replace(CTRL_RE, '');
+  s = multiline ? s.replace(/\r\n?/g, '\n').replace(/\t/g, ' ').replace(/\n{3,}/g, '\n\n') : s.replace(/[\r\n\t]+/g, ' ');
+  return s.trim().slice(0, max);
+}
+function validDate(s) {
+  if (typeof s !== 'string') return null;
+  const m = DATE_RE.exec(s);
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  if (y < 1800 || y > 2200) return null;
+  const dt = new Date(y, mo - 1, d);
+  return dt.getFullYear() === y && dt.getMonth() === mo - 1 && dt.getDate() === d ? s : null;
+}
+const toDate = s => { const m = DATE_RE.exec(s); return new Date(+m[1], +m[2] - 1, +m[3]); };
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const validColor = c => (typeof c === 'string' && COLOR_RE.test(c)) ? c.toLowerCase() : null;
+
+/** Cor do texto da capa (tinta ou papel) com o melhor contraste. */
+function onColor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return (L + 0.05) / 0.0617 > 0.93 / (L + 0.05) ? '#1d1c1a' : '#f4f1ea';
+}
+
+const FMT_LONG = new Intl.DateTimeFormat('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+const FMT_MONTH = new Intl.DateTimeFormat('pt-PT', { month: 'long', year: 'numeric' });
+const FMT_HEAD = new Intl.DateTimeFormat('pt-PT', { month: 'long', year: 'numeric' });
+const NF1 = new Intl.NumberFormat('pt-PT', { maximumFractionDigits: 1 });
+const fmtDate = s => (validDate(s) ? FMT_LONG.format(toDate(s)) : '');
+function fmtRange(fmt, a, b) {
+  a = validDate(a); b = validDate(b);
+  if (a && b) {
+    let x = toDate(a), y = toDate(b);
+    if (x > y) [x, y] = [y, x];
+    if (+x === +y) return fmt.format(x);
+    try { return fmt.formatRange(x, y); } catch (_) { return `${fmt.format(x)} – ${fmt.format(y)}`; }
+  }
+  const one = a || b;
+  return one ? fmt.format(toDate(one)) : '';
+}
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+function formatBytes(n) {
+  if (n < 1024 * 1024) return NF1.format(n / 1024) + ' KB';
+  if (n < 1024 ** 3) return NF1.format(n / 1024 / 1024) + ' MB';
+  return NF1.format(n / 1024 ** 3) + ' GB';
+}
+function slugify(s) {
+  const out = String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  return out || 'album';
+}
+function safeHttpsUrl(s) {
+  try { const u = new URL(s); return u.protocol === 'https:' && !u.username && !u.password ? u.href : null; } catch (_) { return null; }
+}
+function explain(e, fallback) {
+  if (e instanceof UserError) return e.message;
+  if (e && e.name === 'QuotaExceededError') return 'Não há espaço livre suficiente no telemóvel para guardar estas fotografias.';
+  return fallback;
+}
+
+let toastTimer = 0;
+function toast(msg, ms = 3600) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.remove('show');
+  if (typeof t.showPopover === 'function') { try { t.hidePopover(); } catch (_) {} try { t.showPopover(); } catch (_) {} }
+  void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    t.classList.remove('show');
+    if (typeof t.hidePopover === 'function') { try { t.hidePopover(); } catch (_) {} }
+  }, ms);
+}
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const setTheme = c => themeMeta.setAttribute('content', validColor(c) || PAPER);
+
+/* =====================================================================
+   3. INDEXEDDB — tudo fica no telemóvel
+   albums: metadados do álbum · photos: metadados das fotos · blobs: imagens
+   ===================================================================== */
+let dbPromise = null;
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) { reject(new UserError('Este navegador não suporta armazenamento local (IndexedDB).')); return; }
+    const r = indexedDB.open(DB_NAME, DB_VERSION);
+    r.onupgradeneeded = () => {
+      const db = r.result;
+      if (!db.objectStoreNames.contains('albums')) db.createObjectStore('albums', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' }).createIndex('albumId', 'albumId');
+      if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs', { keyPath: 'id' });
+    };
+    r.onsuccess = () => {
+      const db = r.result;
+      db.onversionchange = () => { db.close(); dbPromise = null; };
+      resolve(db);
+    };
+    r.onerror = () => { dbPromise = null; reject(r.error); };
+    r.onblocked = () => { dbPromise = null; reject(new UserError('A base de dados está bloqueada. Fecha outros separadores desta app e tenta de novo.')); };
+  });
+  return dbPromise;
+}
+async function tx(stores, mode, fn) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const t = db.transaction(stores, mode);
+    let out;
+    t.oncomplete = () => resolve(out instanceof IDBRequest ? out.result : out);
+    t.onerror = () => reject(t.error);
+    t.onabort = () => reject(t.error || new Error('Transação cancelada'));
+    try { out = fn(t); } catch (e) { try { t.abort(); } catch (_) {} reject(e); }
+  });
+}
+const DB = {
+  albums: () => tx(['albums'], 'readonly', t => t.objectStore('albums').getAll()),
+  album: id => tx(['albums'], 'readonly', t => t.objectStore('albums').get(id)),
+  putAlbum: a => tx(['albums'], 'readwrite', t => { t.objectStore('albums').put(a); }),
+  photosOf: albumId => tx(['photos'], 'readonly', t => t.objectStore('photos').index('albumId').getAll(albumId)),
+  putPhotoMeta: p => tx(['photos'], 'readwrite', t => { t.objectStore('photos').put(p); }),
+  addPhoto: (meta, blobs) => tx(['photos', 'blobs'], 'readwrite', t => {
+    t.objectStore('blobs').put({ id: meta.id, full: blobs.full, thumb: blobs.thumb });
+    t.objectStore('photos').put(meta);
+  }),
+  blobs: id => tx(['blobs'], 'readonly', t => t.objectStore('blobs').get(id)),
+  deletePhotos: ids => tx(['photos', 'blobs'], 'readwrite', t => {
+    for (const id of ids) { t.objectStore('photos').delete(id); t.objectStore('blobs').delete(id); }
+  }),
+  deleteAlbum: id => tx(['albums', 'photos', 'blobs'], 'readwrite', t => {
+    t.objectStore('albums').delete(id);
+    const photos = t.objectStore('photos'), blobs = t.objectStore('blobs');
+    const cur = photos.index('albumId').openKeyCursor(IDBKeyRange.only(id));
+    cur.onsuccess = () => {
+      const c = cur.result;
+      if (!c) return;
+      photos.delete(c.primaryKey); blobs.delete(c.primaryKey);
+      c.continue();
+    };
+  })
+};
+
+const blobCache = new Map();   // id → { full, thumb } (referências, não bytes)
+async function getBlob(id, kind) {
+  let rec = blobCache.get(id);
+  if (!rec) {
+    rec = await DB.blobs(id);
+    if (!rec) throw new Error('Imagem em falta: ' + id);
+    blobCache.set(id, rec);
+    if (blobCache.size > 400) blobCache.delete(blobCache.keys().next().value);
+  }
+  return kind === 'thumb' ? rec.thumb : rec.full;
+}
+
+async function requestPersistence() {
+  try {
+    if (navigator.storage && navigator.storage.persist) {
+      if (await navigator.storage.persisted()) return true;
+      return await navigator.storage.persist();
+    }
+  } catch (_) {}
+  return false;
+}
+
+let wakeSentinel = null;
+async function wakeLock(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !wakeSentinel) wakeSentinel = await navigator.wakeLock.request('screen');
+    else if (!on && wakeSentinel) { const s = wakeSentinel; wakeSentinel = null; await s.release(); }
+  } catch (_) { wakeSentinel = null; }
+}
+
+/* =====================================================================
+   4. IMAGENS — leitura do cabeçalho JPEG, canvas, compressão
+   ===================================================================== */
+/** Lê dimensões (SOF) e a data de captura (EXIF DateTimeOriginal). Nunca lê GPS. */
+function jpegInfo(u8) {
+  try {
+    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    const len = dv.byteLength;
+    if (len < 4 || dv.getUint16(0) !== 0xFFD8) return null;
+    const out = { width: 0, height: 0, date: null, ts: null };
+    let p = 2;
+    while (p + 4 <= len) {
+      if (dv.getUint8(p) !== 0xFF) { p++; continue; }
+      const marker = dv.getUint8(p + 1);
+      if (marker === 0xFF) { p++; continue; }
+      if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD8)) { p += 2; continue; }
+      if (marker === 0xD9 || marker === 0xDA) break;
+      const segLen = dv.getUint16(p + 2);
+      if (segLen < 2) break;
+      const segStart = p + 4, segEnd = p + 2 + segLen;
+      if (marker >= 0xC0 && marker <= 0xCF && marker !== 0xC4 && marker !== 0xC8 && marker !== 0xCC) {
+        if (segStart + 5 <= len) { out.height = dv.getUint16(segStart + 1); out.width = dv.getUint16(segStart + 3); }
+        break;
+      }
+      if (marker === 0xE1 && !out.date && segEnd <= len && segLen > 16 && dv.getUint32(segStart) === 0x45786966 && dv.getUint16(segStart + 4) === 0) {
+        const d = exifDate(dv, segStart + 6, segEnd);
+        if (d) { out.date = d.date; out.ts = d.ts; }
+      }
+      p = segEnd;
+    }
+    return out;
+  } catch (_) { return null; }
+}
+function exifDate(dv, t, end) {
+  try {
+    const bo = dv.getUint16(t);
+    const le = bo === 0x4949;
+    if (!le && bo !== 0x4D4D) return null;
+    const lim = end - t;
+    const u16 = o => { if (o < 0 || o + 2 > lim) throw new RangeError(); return dv.getUint16(t + o, le); };
+    const u32 = o => { if (o < 0 || o + 4 > lim) throw new RangeError(); return dv.getUint32(t + o, le); };
+    if (u16(2) !== 42) return null;
+    const ifd = off => {
+      const n = Math.min(u16(off), 400), m = new Map();
+      for (let i = 0; i < n; i++) { const e = off + 2 + i * 12; if (e + 12 > lim) break; m.set(u16(e), e); }
+      return m;
+    };
+    const ascii = (m, tag) => {
+      const e = m.get(tag);
+      if (e === undefined || u16(e + 2) !== 2) return null;
+      const count = u32(e + 4);
+      if (count < 19 || count > 64) return null;
+      const off = u32(e + 8);
+      if (off + 19 > lim) return null;
+      let s = '';
+      for (let i = 0; i < 19; i++) s += String.fromCharCode(dv.getUint8(t + off + i));
+      return s;
+    };
+    const ifd0 = ifd(u32(4));
+    let s = null;
+    if (ifd0.has(0x8769)) { const sub = ifd(u32(ifd0.get(0x8769) + 8)); s = ascii(sub, 0x9003) || ascii(sub, 0x9004); }
+    if (!s) s = ascii(ifd0, 0x0132);
+    const m = /^(\d{4}):(\d{2}):(\d{2}) (\d{2}):(\d{2}):(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    const date = validDate(`${m[1]}-${m[2]}-${m[3]}`);
+    if (!date) return null;
+    return { date, ts: new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +m[6]).getTime() };
+  } catch (_) { return null; }
+}
+
+let workCanvas = null, thumbCanvas = null;
+function canvases() {
+  if (!workCanvas) { workCanvas = document.createElement('canvas'); thumbCanvas = document.createElement('canvas'); }
+  return [workCanvas, thumbCanvas];
+}
+function releaseCanvases() {
+  for (const c of [workCanvas, thumbCanvas]) if (c) { c.width = 1; c.height = 1; }
+}
+function drawTo(canvas, source, w, ht) {
+  canvas.width = w; canvas.height = ht;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, w, ht);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(source, 0, 0, w, ht);
+}
+function toJpeg(canvas, quality) {
+  return new Promise((resolve, reject) => canvas.toBlob(b => (b && b.type === 'image/jpeg') ? resolve(b) : reject(new Error('Falha ao codificar JPEG')), 'image/jpeg', quality));
+}
+async function decodeImage(blob) {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      const bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+      return { src: bmp, w: bmp.width, h: bmp.height, done: () => bmp.close() };
+    } catch (_) { /* tenta com <img> */ }
+  }
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+  try { await img.decode(); } catch (e) { URL.revokeObjectURL(url); throw new Error('Formato de imagem não suportado'); }
+  return { src: img, w: img.naturalWidth, h: img.naturalHeight, done: () => { img.removeAttribute('src'); URL.revokeObjectURL(url); } };
+}
+/**
+ * Redesenha a imagem num <canvas> e volta a codificá-la em JPEG.
+ * O ficheiro resultante contém apenas píxeis: EXIF, GPS, XMP e afins ficam para trás.
+ */
+async function processImage(blob, quality) {
+  const d = await decodeImage(blob);
+  try {
+    if (!d.w || !d.h) throw new Error('Imagem vazia');
+    if (d.w * d.h > MAX_PIXELS) throw new Error('Imagem com demasiados píxeis');
+    const [work, thumb] = canvases();
+    const s = Math.min(1, MAX_EDGE / Math.max(d.w, d.h));
+    const w = Math.max(1, Math.round(d.w * s)), ht = Math.max(1, Math.round(d.h * s));
+    drawTo(work, d.src, w, ht);
+    const full = await toJpeg(work, quality);
+    const ts = Math.min(1, THUMB_SHORT / Math.min(w, ht), THUMB_LONG / Math.max(w, ht));
+    drawTo(thumb, work, Math.max(1, Math.round(w * ts)), Math.max(1, Math.round(ht * ts)));
+    const small = await toJpeg(thumb, THUMB_QUALITY);
+    return { full, thumb: small, w, h: ht };
+  } finally { d.done(); }
+}
+
+/* =====================================================================
+   5. ZIP (sem compressão — as imagens já são JPEG) — escrita e leitura
+   ===================================================================== */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function dosDateTime(d) {
+  return {
+    time: (d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2),
+    date: ((Math.max(1980, d.getFullYear()) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()
+  };
+}
+async function buildZip(entries, onStep) {
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  const { time, date } = dosDateTime(new Date());
+  let offset = 0;
+  for (let i = 0; i < entries.length; i++) {
+    onStep(i, entries.length);
+    const blob = await entries[i].get();
+    const data = new Uint8Array(await blob.arrayBuffer());
+    const name = enc.encode(entries[i].name);
+    const crc = crc32(data), size = data.length;
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true);
+    lh.setUint32(18, size, true); lh.setUint32(22, size, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(lh, name, blob);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+    ch.setUint16(10, 0, true); ch.setUint16(12, time, true); ch.setUint16(14, date, true); ch.setUint32(16, crc, true);
+    ch.setUint32(20, size, true); ch.setUint32(24, size, true); ch.setUint16(28, name.length, true);
+    ch.setUint32(42, offset, true);
+    central.push(ch, name);
+    offset += 30 + name.length + size;
+    if (offset > 0xFFFFFFF0) throw new UserError('Este álbum é demasiado grande para um único ficheiro (máximo 4 GB).');
+  }
+  onStep(entries.length, entries.length);
+  const cdSize = central.reduce((s, x) => s + x.byteLength, 0);
+  const eocd = new DataView(new ArrayBuffer(22));
+  eocd.setUint32(0, 0x06054b50, true); eocd.setUint16(8, entries.length, true); eocd.setUint16(10, entries.length, true);
+  eocd.setUint32(12, cdSize, true); eocd.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, eocd], { type: 'application/zip' });
+}
+
+/** Lê um .zip de forma defensiva: só aceita a estrutura exata que o Folio produz. */
+async function readZip(file) {
+  const bad = m => new UserError(m || 'O ficheiro está danificado ou não é um álbum exportado pelo Folio.');
+  if (file.size < 22) throw bad();
+  if (file.size > MAX_IMPORT_BYTES) throw bad('O ficheiro é demasiado grande para importar.');
+  const tailLen = Math.min(file.size, 22 + 0xFFFF);
+  const tailStart = file.size - tailLen;
+  const tail = new DataView(await file.slice(tailStart).arrayBuffer());
+  let e = -1;
+  for (let i = tailLen - 22; i >= 0; i--) { if (tail.getUint32(i, true) === 0x06054b50) { e = i; break; } }
+  if (e < 0) throw bad();
+  const count = tail.getUint16(e + 10, true);
+  if (tail.getUint16(e + 4, true) !== 0 || tail.getUint16(e + 6, true) !== 0 || tail.getUint16(e + 8, true) !== count) throw bad();
+  const cdSize = tail.getUint32(e + 12, true), cdOff = tail.getUint32(e + 16, true);
+  if (count < 1 || count > MAX_PHOTOS + 1) throw bad();
+  if (cdOff + cdSize > tailStart + e || cdSize > 1024 * 1024) throw bad();
+  const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
+  const dec = new TextDecoder('utf-8', { fatal: true });
+  const entries = new Map();
+  let p = 0;
+  for (let n = 0; n < count; n++) {
+    if (p + 46 > cdSize || cd.getUint32(p, true) !== 0x02014b50) throw bad();
+    const flags = cd.getUint16(p + 8, true), method = cd.getUint16(p + 10, true);
+    const crc = cd.getUint32(p + 16, true), csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true);
+    const nlen = cd.getUint16(p + 28, true), xlen = cd.getUint16(p + 30, true), clen = cd.getUint16(p + 32, true);
+    const lho = cd.getUint32(p + 42, true);
+    if (nlen === 0 || nlen > 64 || p + 46 + nlen + xlen + clen > cdSize) throw bad();
+    let name;
+    try { name = dec.decode(new Uint8Array(cd.buffer, p + 46, nlen)); } catch (_) { throw bad(); }
+    p += 46 + nlen + xlen + clen;
+    if (flags & 0x0001) throw bad('Ficheiros encriptados não são suportados.');
+    if (method !== 0 || csize !== usize) throw bad('Este .zip foi alterado ou recomprimido por outra app. Usa o ficheiro original exportado pelo Folio.');
+    if (name === 'photos/' && usize === 0) continue;
+    if (!ZIP_NAME_RE.test(name)) throw bad(`O pacote contém um ficheiro inesperado (“${name.slice(0, 40)}”) e foi rejeitado por segurança.`);
+    if (entries.has(name)) throw bad();
+    if (usize === 0 || usize > (name === 'album.json' ? MAX_JSON_BYTES : MAX_ENTRY_BYTES)) throw bad();
+    entries.set(name, { name, crc, size: usize, lho, nlen });
+  }
+  // Os dados de cada entrada têm de estar antes do diretório central e não se podem sobrepor.
+  const sorted = [...entries.values()].sort((a, b) => a.lho - b.lho);
+  let prevEnd = 0;
+  for (const en of sorted) {
+    if (en.lho < prevEnd) throw bad();
+    const lh = new DataView(await file.slice(en.lho, en.lho + 30 + en.nlen).arrayBuffer());
+    if (lh.byteLength < 30 + en.nlen || lh.getUint32(0, true) !== 0x04034b50 || lh.getUint16(8, true) !== 0) throw bad();
+    const ln = lh.getUint16(26, true), lx = lh.getUint16(28, true);
+    if (ln !== en.nlen) throw bad();
+    let lname;
+    try { lname = dec.decode(new Uint8Array(lh.buffer, 30, ln)); } catch (_) { throw bad(); }
+    if (lname !== en.name) throw bad();
+    en.start = en.lho + 30 + ln + lx;
+    en.end = en.start + en.size;
+    if (en.end > cdOff) throw bad();
+    prevEnd = en.end;
+  }
+  return {
+    entries,
+    async bytes(name) {
+      const en = entries.get(name);
+      if (!en) throw bad();
+      const u8 = new Uint8Array(await file.slice(en.start, en.end).arrayBuffer());
+      if (u8.length !== en.size || crc32(u8) !== en.crc) throw bad('O ficheiro está corrompido (falhou a verificação de integridade). Volta a enviá-lo.');
+      return u8;
+    }
+  };
+}
+
+/** Validação estrita do album.json: tipos, tamanhos, chaves permitidas e referências. */
+function validateManifest(raw, entries) {
+  const bad = m => { throw new UserError(m || 'O ficheiro album.json tem uma estrutura inválida.'); };
+  const isPlain = v => v !== null && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype;
+  const obj = (v, keys) => {
+    if (!isPlain(v)) bad();
+    for (const k of Object.keys(v)) if (!keys.includes(k)) bad(`O álbum contém um campo desconhecido (“${String(k).slice(0, 30)}”).`);
+    return v;
+  };
+  const optStr = (v, max, multiline) => {
+    if (v === undefined || v === null || v === '') return '';
+    if (typeof v !== 'string' || v.length > max) bad();
+    return cleanText(v, max, multiline);
+  };
+  const optDate = v => {
+    if (v === undefined || v === null || v === '') return null;
+    return validDate(v) || bad('O álbum contém uma data inválida.');
+  };
+  obj(raw, TOP_KEYS);
+  if (raw.format !== FORMAT_ID) bad('Este ficheiro não é um álbum do Folio.');
+  if (raw.version !== FORMAT_VERSION) bad('Versão de álbum não suportada. Atualiza a app em ambos os telemóveis.');
+  if (raw.app !== undefined && (typeof raw.app !== 'string' || raw.app.length > 60)) bad();
+  if (raw.exportedAt !== undefined && (typeof raw.exportedAt !== 'string' || raw.exportedAt.length > 40)) bad();
+  const a = obj(raw.album, ALBUM_KEYS);
+  if (typeof a.uid !== 'string' || !UID_RE.test(a.uid)) bad();
+  if (typeof a.title !== 'string' || a.title.length > 120) bad();
+  const color = validColor(a.color) || bad('Cor da capa inválida.');
+  if (!Array.isArray(raw.photos) || raw.photos.length > MAX_PHOTOS) bad();
+  if (!Array.isArray(a.layouts) || a.layouts.length > MAX_PHOTOS || !a.layouts.every(l => typeof l === 'string' && Object.hasOwn(LAYOUTS, l))) bad('Paginação inválida.');
+  let coverIndex = null;
+  if (a.coverIndex !== undefined && a.coverIndex !== null) {
+    if (!Number.isInteger(a.coverIndex) || a.coverIndex < 0 || a.coverIndex >= raw.photos.length) bad();
+    coverIndex = a.coverIndex;
+  }
+  const seen = new Set();
+  const photos = raw.photos.map(ph => {
+    obj(ph, PHOTO_KEYS);
+    if (typeof ph.file !== 'string' || !PHOTO_FILE_RE.test(ph.file) || seen.has(ph.file)) bad();
+    if (!entries.has(ph.file)) bad(`Falta a imagem ${ph.file} no pacote.`);
+    seen.add(ph.file);
+    let ts = null;
+    if (ph.ts !== undefined && ph.ts !== null) {
+      if (typeof ph.ts !== 'number' || !Number.isFinite(ph.ts) || ph.ts < 0 || ph.ts > 8.64e15) bad();
+      ts = ph.ts;
+    }
+    return { file: ph.file, caption: optStr(ph.caption, 500, true), date: optDate(ph.date), ts };
+  });
+  for (const name of entries.keys()) if (name !== 'album.json' && !seen.has(name)) bad(`O pacote contém uma imagem que não pertence ao álbum (${name}).`);
+  return {
+    album: {
+      uid: a.uid, title: cleanText(a.title, 120) || 'Sem título', subtitle: optStr(a.subtitle, 160, false),
+      startDate: optDate(a.startDate), endDate: optDate(a.endDate), color, coverIndex, layouts: a.layouts.slice()
+    },
+    photos
+  };
+}
+
+/* =====================================================================
+   6. PAGINAÇÃO — sequência de layouts + distribuição das fotografias
+   ===================================================================== */
+const isPortrait = p => !!p && p.h > p.w * 1.05;
+function autoLayout(next, prev) {
+  const n = next.length;
+  if (n === 1 || prev === undefined) return 'hero';
+  const pair = isPortrait(next[0]) && isPortrait(next[1]);
+  if (prev === 'grid') return pair ? 'duo' : 'hero';
+  if (prev === 'hero') return pair ? 'duo' : (n >= 4 ? 'grid' : 'duo');
+  return pair ? (n >= 4 ? 'grid' : 'duo') : 'hero';
+}
+function paginate(ids, layouts, photos) {
+  const pages = [];
+  let i = 0;
+  while (i < ids.length) {
+    let L = layouts[pages.length];
+    if (typeof L !== 'string' || !Object.hasOwn(LAYOUTS, L)) {
+      L = autoLayout(ids.slice(i, i + 4).map(id => photos.get(id)), pages.length ? pages[pages.length - 1].layout : undefined);
+    }
+    const take = ids.slice(i, i + LAYOUTS[L]);
+    pages.push({ layout: L, ids: take });
+    i += take.length;
+  }
+  return pages;
+}
+
+/* =====================================================================
+   7. CARREGAMENTO PREGUIÇOSO DE IMAGENS (poupa memória no telemóvel)
+   ===================================================================== */
+class Lazy {
+  constructor(root, margin) {
+    this.urls = new Map();
+    this.tokens = new Map();
+    this.dead = false;
+    this.io = new IntersectionObserver(list => {
+      for (const e of list) e.isIntersecting ? this.load(e.target) : this.unload(e.target);
+    }, { root, rootMargin: margin });
+  }
+  observe(img) { this.io.observe(img); }
+  async load(img) {
+    if (this.dead || this.urls.has(img) || this.tokens.has(img)) return;
+    const tok = {};
+    this.tokens.set(img, tok);
+    try {
+      const blob = await getBlob(img.dataset.pid, img.dataset.kind);
+      if (this.dead || this.tokens.get(img) !== tok) return;
+      const url = URL.createObjectURL(blob);
+      this.urls.set(img, url);
+      img.src = url;
+    } catch (e) { console.warn(e); }
+    finally { if (this.tokens.get(img) === tok) this.tokens.delete(img); }
+  }
+  unload(img) {
+    this.tokens.delete(img);
+    const url = this.urls.get(img);
+    if (!url) return;
+    this.urls.delete(img);
+    img.classList.remove('ready');
+    img.removeAttribute('src');
+    URL.revokeObjectURL(url);
+  }
+  destroy() {
+    this.dead = true;
+    this.io.disconnect();
+    for (const [img, url] of this.urls) { img.removeAttribute('src'); URL.revokeObjectURL(url); }
+    this.urls.clear(); this.tokens.clear();
+  }
+}
+function lazyImg(pid, kind, lazy, props = {}) {
+  const img = h('img', { alt: '', decoding: 'async', draggable: 'false', 'data-pid': pid, 'data-kind': kind, ...props });
+  img.addEventListener('load', () => img.classList.add('ready'));
+  lazy.observe(img);
+  return img;
+}
+
+/* =====================================================================
+   8. FOLHAS + BOTÃO "VOLTAR" DO ANDROID (history API)
+   ===================================================================== */
+const openSheets = [];
+function historyBack() {
+  return new Promise(resolve => {
+    let done = false;
+    const finish = () => { if (done) return; done = true; window.removeEventListener('popstate', finish); resolve(); };
+    window.addEventListener('popstate', finish);
+    history.back();
+    setTimeout(finish, 700);
+  });
+}
+function openSheet(dlg) {
+  if (dlg.open) return Promise.resolve('');
+  return new Promise(resolve => {
+    dlg.returnValue = '';
+    dlg.showModal();
+    openSheets.push(dlg);
+    history.pushState({ ...(history.state || { view: 'library' }), sheets: openSheets.map(d => d.id) }, '');
+    const onClose = async () => {
+      dlg.removeEventListener('close', onClose);
+      const i = openSheets.indexOf(dlg);
+      if (i >= 0) openSheets.splice(i, 1);
+      const st = history.state;
+      if (st && Array.isArray(st.sheets) && st.sheets.includes(dlg.id)) await historyBack();
+      resolve(dlg.returnValue);
+    };
+    dlg.addEventListener('close', onClose);
+  });
+}
+async function ask({ title, text = '', ok = 'OK', alt = null, cancel = 'Cancelar', danger = false }) {
+  const d = $('#dlg-confirm');
+  $('#cf-title').textContent = title;
+  $('#cf-text').textContent = text;
+  $('#cf-text').hidden = !text;
+  const okB = $('#cf-ok'), altB = $('#cf-alt'), caB = $('#cf-cancel');
+  okB.textContent = ok;
+  okB.className = 'btn ' + (danger ? 'btn-danger' : 'btn-ink');
+  altB.hidden = !alt; altB.textContent = alt || '';
+  caB.hidden = !cancel; caB.textContent = cancel || '';
+  const r = await openSheet(d);
+  return r === 'ok' || r === 'alt' ? r : null;
+}
+const notify = (title, text) => ask({ title, text, ok: 'Compreendi', cancel: null });
+
+async function actionSheet(title, items) {
+  const d = $('#dlg-menu');
+  $('#mn-title').textContent = title;
+  const list = $('#mn-list');
+  list.replaceChildren(...items.map((it, i) => {
+    const content = [icon(it.icon), h('span', { class: 'mi-text' }, h('span', { class: 'mi-label', text: it.label }), it.hint ? h('small', { text: it.hint }) : null)];
+    if (it.href) return h('a', { class: 'menu-item', href: it.href, target: '_blank', rel: 'noopener noreferrer', onclick: () => d.close('') }, content);
+    return h('button', {
+      type: 'button', class: 'menu-item' + (it.danger ? ' danger' : ''), disabled: !!it.disabled,
+      // "now" corre ainda dentro do toque (necessário para abrir o seletor de ficheiros)
+      onclick: () => { if (it.now) it.now(); d.close(String(i)); }
+    }, content);
+  }));
+  const r = await openSheet(d);
+  list.replaceChildren();
+  const it = r !== '' ? items[Number(r)] : null;
+  if (it && it.run) await it.run();
+}
+
+/* =====================================================================
+   9. ESTADO + VISTAS
+   ===================================================================== */
+const state = { view: 'library', album: null, photos: new Map(), pages: [], pageIdx: 0, lazy: null, libLazy: null, opening: false };
+
+/* ---------- Configuração do apoio (lida do bloco JSON no topo do ficheiro) ---------- */
+const COINS = Object.freeze([
+  { id: 'BTC',  name: 'Bitcoin',  net: 'Bitcoin',           re: /^(bc1[02-9ac-hj-np-z]{11,87}|BC1[02-9AC-HJ-NP-Z]{11,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/ },
+  { id: 'ETH',  name: 'Ethereum', net: 'Ethereum (ERC-20)', re: /^0x[0-9a-fA-F]{40}$/ },
+  { id: 'SOL',  name: 'Solana',   net: 'Solana',            re: /^[1-9A-HJ-NP-Za-km-z]{32,44}$/ },
+  { id: 'CRO',  name: 'Cronos',   net: 'Cronos EVM',        re: /^(0x[0-9a-fA-F]{40}|cro1[02-9ac-hj-np-z]{38,58})$/ },
+  { id: 'DOGE', name: 'Dogecoin', net: 'Dogecoin',          re: /^[DA9][1-9A-HJ-NP-Za-km-z]{25,34}$/ }
+]);
+const PLACEHOLDER_RE = /COLOCA_AQUI|O_TEU_|YOUR_|PLACEHOLDER/i;
+/** Lê e valida a configuração. Tudo o que não passar na validação fica escondido ou desativado. */
+function loadSupportConfig() {
+  const cfg = { sponsors: null, liberapay: null, coins: [] };
+  let raw = null;
+  try {
+    const el = document.getElementById('folio-config');
+    if (el && el.type === 'application/json' && el.textContent.length < 20000) raw = JSON.parse(el.textContent);
+  } catch (e) { console.warn('Configuração do apoio com JSON inválido:', e.message); }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return cfg;
+  // Cada link só é aceite no domínio oficial da plataforma e no formato esperado.
+  const platformLink = (value, hostOk, pathRe, hint) => {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    const url = safeHttpsUrl(value.trim());
+    const u = url ? new URL(url) : null;
+    if (u && hostOk(u.hostname) && pathRe.test(u.pathname) && !u.search && !u.hash) return { url: u.href, ready: !PLACEHOLDER_RE.test(u.pathname) };
+    console.warn('Link inválido — formato esperado: ' + hint);
+    return null;
+  };
+  cfg.sponsors = platformLink(raw.githubSponsors, host => host === 'github.com',
+    /^\/sponsors\/[A-Za-z0-9_-]{1,39}\/?$/, 'https://github.com/sponsors/UTILIZADOR');
+  cfg.liberapay = platformLink(raw.liberapay, host => host === 'liberapay.com' || /^[a-z]{2}(-[a-z]{2,4})?\.liberapay\.com$/.test(host),
+    /^\/[A-Za-z0-9._-]{1,40}(\/donate)?\/?$/, 'https://liberapay.com/UTILIZADOR/donate');
+  const list = raw.crypto && typeof raw.crypto === 'object' && !Array.isArray(raw.crypto) ? raw.crypto : {};
+  for (const c of COINS) {
+    const entry = Object.hasOwn(list, c.id) ? list[c.id] : null;
+    let address = '', network = c.net, memo = '';
+    if (typeof entry === 'string') address = entry;
+    else if (entry && typeof entry === 'object') {
+      if (typeof entry.address === 'string') address = entry.address;
+      if (typeof entry.network === 'string' && entry.network.trim()) network = cleanText(entry.network, 40);
+      if (typeof entry.memo === 'string') memo = cleanText(entry.memo, 64);
+    }
+    address = address.trim();
+    if (!address) continue;                                    // vazio → moeda escondida
+    const status = PLACEHOLDER_RE.test(address) ? 'placeholder' : (c.re.test(address) ? 'ok' : 'invalid');
+    if (status === 'invalid') console.warn(`Endereço ${c.id} com formato inválido — verifica a configuração.`);
+    cfg.coins.push({ id: c.id, name: c.name, network, memo, status, address: status === 'ok' ? address : '' });
+  }
+  return cfg;
+}
+const SUPPORT = loadSupportConfig();
+const HAS_SUPPORT = !!SUPPORT.sponsors || !!SUPPORT.liberapay || SUPPORT.coins.length > 0;
+const Busy = {
+  cancelled: false,
+  show(title, { cancellable = false } = {}) {
+    this.cancelled = false;
+    $('#busy-title').textContent = title;
+    $('#busy-detail').textContent = '';
+    $('#busy-bar').style.width = '0%';
+    $('#busy-cancel').hidden = !cancellable;
+    $('#busy').hidden = false;
+  },
+  progress(done, total, detail) {
+    $('#busy-bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+    if (detail !== undefined && !this.cancelled) $('#busy-detail').textContent = detail;
+  },
+  hide() { $('#busy').hidden = true; releaseCanvases(); wakeLock(false); }
+};
+
+function showView(name) {
+  state.view = name;
+  $('#view-library').hidden = name !== 'library';
+  $('#view-reader').hidden = name !== 'album';
+}
+
+/* ---------- Capa ---------- */
+function buildCover(album, { size = 'card', lazy = null, kind = 'thumb' } = {}) {
+  const hasPhoto = !!(lazy && album.coverPhotoId && Array.isArray(album.photoIds) && album.photoIds.includes(album.coverPhotoId));
+  const inner = h('span', { class: 'cover-in' },
+    h('span', { class: 'cover-eyebrow' }),
+    hasPhoto ? h('span', { class: 'cover-photo' }, lazyImg(album.coverPhotoId, kind, lazy)) : null,
+    h('span', { class: 'cover-title' }),
+    h('span', { class: 'cover-rule', 'aria-hidden': 'true' }),
+    h('span', { class: 'cover-dates' }));
+  const el = h('span', { class: `cover cover-${size}${hasPhoto ? ' has-photo' : ''}` }, inner);
+  fillCover(el, album, size);
+  return el;
+}
+function fillCover(el, album, size = 'card') {
+  const color = validColor(album.color) || DEFAULT_COLOR;
+  el.style.setProperty('--c', color);
+  el.style.setProperty('--on', onColor(color));
+  el.querySelector('.cover-eyebrow').textContent = album.subtitle || 'Caderno de viagem';
+  el.querySelector('.cover-title').textContent = album.title || 'Sem título';
+  el.querySelector('.cover-dates').textContent = fmtRange(size === 'full' ? FMT_LONG : FMT_MONTH, album.startDate, album.endDate);
+}
+
+/* ---------- Estante ---------- */
+async function showLibrary() {
+  if (state.lazy) { state.lazy.destroy(); state.lazy = null; }
+  $('#track').replaceChildren();
+  state.album = null; state.photos = new Map(); state.pages = [];
+  blobCache.clear();
+  showView('library');
+  setTheme(PAPER);
+  await renderLibrary();
+}
+async function renderLibrary() {
+  let albums = [];
+  try { albums = await DB.albums(); }
+  catch (e) { notify('Armazenamento indisponível', explain(e, 'Não foi possível abrir a base de dados local. Confirma que o Chrome não está em modo anónimo.')); }
+  albums.sort((a, b) => (b.startDate || '').localeCompare(a.startDate || '') || (b.updatedAt || 0) - (a.updatedAt || 0));
+  if (state.libLazy) state.libLazy.destroy();
+  state.libLazy = new Lazy(null, '400px 0px');
+  const shelf = $('#shelf');
+  shelf.replaceChildren(
+    ...albums.map(a => h('button', { type: 'button', class: 'book', 'aria-label': `Abrir o álbum ${a.title}`, onclick: () => openAlbum(a.id) },
+      buildCover(a, { size: 'card', lazy: state.libLazy }),
+      h('span', { class: 'book-meta', text: plural((a.photoIds || []).length, 'fotografia', 'fotografias') }))),
+    h('button', { type: 'button', class: 'book book-new', onclick: () => editAlbum(null) },
+      h('span', { class: 'blank' }, icon('plus'), h('span', { class: 'caps', text: 'Novo álbum' }))));
+  shelf.hidden = albums.length === 0;
+  $('#lib-empty').hidden = albums.length > 0;
+  $('#lib-count').textContent = albums.length ? plural(albums.length, 'álbum', 'álbuns') : 'Estante vazia';
+  $('#lib-date').textContent = FMT_HEAD.format(new Date());
+}
+
+/* ---------- Leitor ---------- */
+async function openAlbum(id, { push = true } = {}) {
+  if (state.opening) return;
+  state.opening = true;
+  try {
+    const album = await DB.album(id);
+    if (!album) { toast('Álbum não encontrado.'); if (!push) showLibrary(); return; }
+    const metas = await DB.photosOf(id);
+    const map = new Map(metas.map(p => [p.id, p]));
+    // Auto-reparação: ids sem foto saem, fotos órfãs (ex.: importação interrompida) entram no fim.
+    const seen = new Set(), ids = [];
+    for (const pid of Array.isArray(album.photoIds) ? album.photoIds : []) if (map.has(pid) && !seen.has(pid)) { seen.add(pid); ids.push(pid); }
+    const orphans = metas.filter(p => !seen.has(p.id)).sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(p => p.id);
+    let dirty = orphans.length > 0 || ids.length !== (album.photoIds || []).length;
+    album.photoIds = ids.concat(orphans);
+    if (!Array.isArray(album.layouts)) { album.layouts = []; dirty = true; }
+    if (album.coverPhotoId && !map.has(album.coverPhotoId)) { album.coverPhotoId = null; dirty = true; }
+    if (!UID_RE.test(album.uid || '')) { album.uid = newId(); dirty = true; }
+    if (dirty) await DB.putAlbum(album).catch(() => {});
+    if (state.libLazy) { state.libLazy.destroy(); state.libLazy = null; }
+    blobCache.clear();
+    state.album = album;
+    state.photos = map;
+    if (push) history.pushState({ view: 'album', id, sheets: [] }, '');
+    showView('album');
+    renderReader({ page: album.photoIds.length ? 0 : 1 });
+    if (album.photoIds.length) {
+      let seenHint = false;
+      try { seenHint = localStorage.getItem('folio.hint') === '1'; localStorage.setItem('folio.hint', '1'); } catch (_) {}
+      if (!seenHint) toast('Desliza para virar a página. Toca numa fotografia para a legendar.', 5200);
+    }
+  } catch (e) {
+    notify('Não foi possível abrir o álbum', explain(e, 'Ocorreu um erro ao ler o armazenamento local.'));
+  } finally { state.opening = false; }
+}
+function leaveReader() {
+  if (history.state && history.state.view === 'album') history.back();
+  else showLibrary();
+}
+function renderReader({ page = 0, pid = null } = {}) {
+  const album = state.album;
+  if (!album) return;
+  const reader = $('#view-reader'), track = $('#track');
+  if (state.lazy) state.lazy.destroy();
+  state.lazy = new Lazy(track, '0px 100% 0px 100%');
+  const pages = paginate(album.photoIds, album.layouts, state.photos);
+  state.pages = pages;
+  const norm = pages.map(p => p.layout);
+  if (norm.length !== album.layouts.length || norm.some((l, i) => l !== album.layouts[i])) {
+    album.layouts = norm;
+    DB.putAlbum(album).catch(() => {});
+  }
+  reader.style.setProperty('--on-cover', onColor(validColor(album.color) || DEFAULT_COLOR));
+  $('#reader-title').textContent = album.title;
+  const els = [coverPage(album)];
+  pages.forEach((pg, i) => els.push(photoPage(pg, i)));
+  els.push(pages.length ? endPage(album, pages.length) : emptyPage());
+  track.replaceChildren(...els);
+  let idx = page;
+  if (pid) { const k = pages.findIndex(pg => pg.ids.includes(pid)); if (k >= 0) idx = k + 1; }
+  idx = Math.max(0, Math.min(idx, els.length - 1));
+  state.pageIdx = idx;
+  track.scrollLeft = idx * track.clientWidth;
+  updatePage(true);
+}
+function updatePage(force = false) {
+  const track = $('#track');
+  const w = track.clientWidth || 1, total = track.children.length;
+  const idx = Math.max(0, Math.min(total - 1, Math.round(track.scrollLeft / w)));
+  if (!force && idx === state.pageIdx) return;
+  state.pageIdx = idx;
+  $('#progress-bar').style.width = total > 1 ? (idx / (total - 1) * 100) + '%' : '0%';
+  const onCover = idx === 0;
+  $('#view-reader').classList.toggle('on-cover', onCover);
+  setTheme(onCover && state.album ? state.album.color : PAPER);
+  $('#nav-prev').disabled = idx === 0;
+  $('#nav-next').disabled = idx >= total - 1;
+}
+function turn(dir) {
+  const track = $('#track');
+  track.scrollTo({ left: (state.pageIdx + dir) * track.clientWidth, behavior: 'smooth' });
+}
+
+function coverPage(album) {
+  const page = h('section', { class: 'page page-cover', 'aria-label': 'Capa' });
+  page.style.backgroundColor = validColor(album.color) || DEFAULT_COLOR;
+  const cover = buildCover(album, { size: 'full', lazy: state.lazy, kind: 'full' });
+  const n = album.photoIds.length;
+  cover.firstChild.append(h('span', { class: 'cover-count', text: n ? plural(n, 'fotografia', 'fotografias') : 'Álbum ainda vazio' }));
+  page.append(cover);
+  return page;
+}
+const ratio = p => { const r = p.w / p.h; return Number.isFinite(r) && r > 0 ? Math.min(Math.max(r, 0.2), 5) : 1; };
+function captionEl(p) {
+  if (!p.caption && !p.date) return null;
+  return h('figcaption', { class: 'cap' },
+    p.caption ? h('p', { class: 'cap-text', text: p.caption }) : null,
+    p.date ? h('p', { class: 'cap-date', text: fmtDate(p.date) }) : null);
+}
+function figure(p) {
+  const img = lazyImg(p.id, 'full', state.lazy, { class: 'ph', alt: p.caption || 'Fotografia' });
+  img.style.setProperty('--r', String(ratio(p)));
+  return h('figure', { class: 'fig' },
+    h('button', { type: 'button', class: 'fig-btn', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) }, img),
+    captionEl(p));
+}
+function photoPage(pg, i) {
+  const photos = pg.ids.map(id => state.photos.get(id)).filter(Boolean);
+  let body;
+  if (pg.layout === 'hero' || photos.length === 1) {
+    body = h('div', { class: 'lay lay-hero' }, figure(photos[0]));
+  } else if (pg.layout === 'duo') {
+    const side = photos.every(isPortrait);
+    body = h('div', { class: 'lay ' + (side ? 'lay-side' : 'lay-stack') }, photos.map(figure));
+  } else {
+    const cells = h('div', { class: `cells n${photos.length}` }, photos.map((p, k) =>
+      h('button', { type: 'button', class: 'cell', 'aria-label': `Editar fotografia ${k + 1}`, onclick: () => editPhoto(p.id) },
+        lazyImg(p.id, k === 0 && photos.length === 3 ? 'full' : 'thumb', state.lazy, { alt: p.caption || 'Fotografia' }),
+        h('span', { class: 'cell-num', 'aria-hidden': 'true', text: String(k + 1) }))));
+    const items = photos.map((p, k) => (p.caption || p.date)
+      ? h('li', null, h('span', { class: 'n', text: String(k + 1) }),
+          h('div', null, p.caption ? h('p', { class: 't', text: p.caption }) : null, p.date ? h('p', { class: 'd', text: fmtDate(p.date) }) : null))
+      : null).filter(Boolean);
+    body = h('div', { class: 'lay lay-grid' }, cells, items.length ? h('ol', { class: 'plates' }, items) : null);
+  }
+  return h('section', { class: 'page', 'aria-label': `Página ${i + 1}` }, body, h('p', { class: 'folio', text: String(i + 1) }));
+}
+const pickPhotos = () => $('#file-photos').click();
+function endPage(album, nPages) {
+  const range = fmtRange(FMT_LONG, album.startDate, album.endDate);
+  return h('section', { class: 'page', 'aria-label': 'Fim' },
+    h('div', { class: 'end' },
+      h('p', { class: 'fin', text: 'Fim' }),
+      h('div', { class: 'ornament', 'aria-hidden': 'true' }),
+      h('h3', { text: album.title }),
+      range ? h('p', { text: range }) : null,
+      h('p', { class: 'muted', text: `${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${plural(nPages, 'página', 'páginas')}` }),
+      h('div', { class: 'end-actions' },
+        h('button', { type: 'button', class: 'btn', onclick: pickPhotos }, icon('image'), 'Adicionar fotografias'),
+        h('button', { type: 'button', class: 'btn', onclick: () => exportAlbum(state.album) }, icon('share'), 'Exportar para partilha')),
+      h('p', { class: 'local' }, icon('lock'), 'Guardado apenas neste telemóvel')));
+}
+function emptyPage() {
+  return h('section', { class: 'page', 'aria-label': 'Sem fotografias' },
+    h('div', { class: 'end' },
+      h('p', { class: 'fin', text: 'Em branco' }),
+      h('div', { class: 'ornament', 'aria-hidden': 'true' }),
+      h('p', { text: 'Este álbum ainda não tem fotografias. Escolhe-as na galeria: são comprimidas e limpas de metadados aqui mesmo, no telemóvel.' }),
+      h('div', { class: 'end-actions' },
+        h('button', { type: 'button', class: 'btn btn-ink', onclick: pickPhotos }, icon('image'), 'Adicionar fotografias'))));
+}
+
+/* =====================================================================
+   10. EDIÇÃO — álbum, fotografia, paginação
+   ===================================================================== */
+async function saveAlbum(album) {
+  album.updatedAt = Date.now();
+  try { await DB.putAlbum(album); return true; }
+  catch (e) { toast(explain(e, 'Não foi possível guardar as alterações.')); return false; }
+}
+
+async function editAlbum(album) {
+  const isNew = !album;
+  const d = $('#dlg-album');
+  const draft = isNew
+    ? { title: '', subtitle: '', startDate: null, endDate: null, color: DEFAULT_COLOR, coverPhotoId: null, photoIds: [] }
+    : { ...album };
+  $('#al-heading').textContent = isNew ? 'Novo álbum' : 'Capa e detalhes';
+  const fTitle = $('#al-title'), fSub = $('#al-subtitle'), fStart = $('#al-start'), fEnd = $('#al-end');
+  fTitle.value = draft.title || ''; fSub.value = draft.subtitle || '';
+  fStart.value = draft.startDate || ''; fEnd.value = draft.endDate || '';
+  $('#al-delete').hidden = isNew;
+  $('#al-delete').onclick = () => d.close('delete');
+
+  const lazy = new Lazy(null, '200px');
+  const previewBox = $('#al-preview');
+  let preview = null;
+  const readDraft = () => {
+    draft.title = cleanText(fTitle.value, 120); draft.subtitle = cleanText(fSub.value, 160);
+    draft.startDate = validDate(fStart.value); draft.endDate = validDate(fEnd.value);
+  };
+  const rebuild = () => { readDraft(); preview = buildCover(draft, { size: 'card', lazy }); previewBox.replaceChildren(preview); };
+  const refresh = () => { readDraft(); fillCover(preview, draft); };
+  fTitle.oninput = fSub.oninput = fStart.oninput = fEnd.oninput = refresh;
+
+  const sw = $('#al-colors');
+  const markColor = () => {
+    let known = false;
+    sw.querySelectorAll('[data-color]').forEach(b => { const on = b.dataset.color === draft.color; known = known || on; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+    custom.classList.toggle('on', !known);
+  };
+  const picker = h('input', { type: 'color', 'aria-label': 'Escolher outra cor', value: validColor(draft.color) || DEFAULT_COLOR });
+  picker.addEventListener('input', () => { const c = validColor(picker.value); if (c) { draft.color = c; markColor(); refresh(); } });
+  const custom = h('label', { class: 'swatch swatch-custom', title: 'Outra cor' }, picker);
+  sw.replaceChildren(...COLORS.map(([hex, name]) => {
+    const b = h('button', { type: 'button', class: 'swatch', 'data-color': hex, 'aria-label': name, title: name, onclick: () => { draft.color = hex; markColor(); refresh(); } });
+    b.style.setProperty('--sw', hex);
+    return b;
+  }), custom);
+
+  const pick = $('#al-pick');
+  let pickLazy = null;
+  pick.replaceChildren();
+  if (!isNew && album.photoIds.length) {
+    $('#al-cover-field').hidden = false;
+    pickLazy = new Lazy(pick, '0px 300px');
+    const mark = () => pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pid || null) === (draft.coverPhotoId || null))));
+    pick.append(h('button', { type: 'button', class: 'none', onclick: () => { draft.coverPhotoId = null; mark(); rebuild(); } }, 'Só cor'));
+    for (const pid of album.photoIds) {
+      pick.append(h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Usar esta fotografia na capa', onclick: () => { draft.coverPhotoId = pid; mark(); rebuild(); } }, lazyImg(pid, 'thumb', pickLazy)));
+    }
+    mark();
+  } else $('#al-cover-field').hidden = true;
+
+  rebuild(); markColor();
+  const result = await openSheet(d);
+  lazy.destroy(); if (pickLazy) pickLazy.destroy();
+  previewBox.replaceChildren(); pick.replaceChildren(); sw.replaceChildren();
+  fTitle.oninput = fSub.oninput = fStart.oninput = fEnd.oninput = null;
+
+  if (result === 'save') {
+    readDraft();
+    let { startDate, endDate } = draft;
+    if (startDate && endDate && startDate > endDate) [startDate, endDate] = [endDate, startDate];
+    const fields = { title: draft.title || 'Sem título', subtitle: draft.subtitle, startDate, endDate, color: validColor(draft.color) || DEFAULT_COLOR };
+    if (isNew) {
+      const now = Date.now();
+      const a = { id: newId(), uid: newId(), ...fields, coverPhotoId: null, photoIds: [], layouts: [], createdAt: now, updatedAt: now };
+      try { await DB.putAlbum(a); } catch (e) { notify('Não foi possível criar o álbum', explain(e, 'Erro ao gravar no armazenamento local.')); return; }
+      requestPersistence();
+      await openAlbum(a.id);
+    } else {
+      Object.assign(album, fields, { coverPhotoId: album.photoIds.includes(draft.coverPhotoId) ? draft.coverPhotoId : null });
+      if (await saveAlbum(album)) { renderReader({ page: 0 }); toast('Capa atualizada.'); }
+    }
+  } else if (result === 'delete') await deleteAlbumFlow(album);
+}
+
+async function deleteAlbumFlow(album) {
+  if (!album) return;
+  const n = album.photoIds.length;
+  const what = n === 0 ? '' : n === 1 ? 'A fotografia deste álbum será apagada deste telemóvel. ' : `As ${n} fotografias deste álbum serão apagadas deste telemóvel. `;
+  const r = await ask({ title: `Apagar “${album.title}”?`, text: what + 'Esta ação não pode ser anulada. Se quiseres guardar uma cópia, exporta o álbum primeiro.', ok: 'Apagar', danger: true });
+  if (r !== 'ok') return;
+  try { await DB.deleteAlbum(album.id); }
+  catch (e) { notify('Não foi possível apagar', explain(e, 'Erro ao aceder ao armazenamento local.')); return; }
+  toast('Álbum apagado.');
+  leaveReader();
+}
+
+async function editPhoto(pid, { inOrganize = false } = {}) {
+  const album = state.album, p = state.photos.get(pid);
+  if (!album || !p) return false;
+  const d = $('#dlg-photo');
+  const img = $('#ph-preview');
+  let url = null;
+  img.removeAttribute('src');
+  const idx = album.photoIds.indexOf(pid), n = album.photoIds.length;
+  $('#ph-pos').textContent = `Fotografia ${idx + 1} de ${n}`;
+  $('#ph-caption').value = p.caption || '';
+  $('#ph-date').value = p.date || '';
+  $('#ph-prev').disabled = idx <= 0;
+  $('#ph-next').disabled = idx >= n - 1;
+  const isCover = album.coverPhotoId === pid;
+  $('#ph-cover').disabled = isCover;
+  $('#ph-cover').textContent = isCover ? 'É a fotografia da capa' : 'Usar na capa';
+  for (const [sel, val] of [['#ph-prev', 'prev'], ['#ph-next', 'next'], ['#ph-cover', 'cover'], ['#ph-delete', 'delete']]) $(sel).onclick = () => d.close(val);
+  const pending = openSheet(d);
+  getBlob(pid, 'full').then(b => { if (d.open) { url = URL.createObjectURL(b); img.src = url; } }).catch(() => {});
+  const r = await pending;
+  img.removeAttribute('src');
+  if (url) URL.revokeObjectURL(url);
+  if (!r) return false;
+
+  let changed = false, focus = pid;
+  const caption = cleanText($('#ph-caption').value, 500, true);
+  const date = validDate($('#ph-date').value);
+  if (r !== 'delete' && (caption !== (p.caption || '') || date !== (p.date || null))) {
+    p.caption = caption;
+    if (date !== (p.date || null)) p.ts = date ? toDate(date).getTime() + 12 * 3600e3 : null;
+    p.date = date;
+    try { await DB.putPhotoMeta(p); changed = true; } catch (e) { toast(explain(e, 'Não foi possível guardar a legenda.')); }
+  }
+  if (r === 'prev' || r === 'next') {
+    const j = idx + (r === 'prev' ? -1 : 1);
+    if (j >= 0 && j < n) { [album.photoIds[idx], album.photoIds[j]] = [album.photoIds[j], album.photoIds[idx]]; await saveAlbum(album); changed = true; }
+  } else if (r === 'cover') {
+    album.coverPhotoId = pid; await saveAlbum(album); changed = true; toast('Capa atualizada.');
+  } else if (r === 'delete') {
+    const ok = await ask({ title: 'Remover esta fotografia?', text: 'Será apagada deste telemóvel. Esta ação não pode ser anulada.', ok: 'Remover', danger: true });
+    if (ok === 'ok') {
+      const next = album.photoIds[idx + 1] || album.photoIds[idx - 1] || null;
+      try { await removePhoto(pid); changed = true; focus = next; toast('Fotografia removida.'); }
+      catch (e) { notify('Não foi possível remover', explain(e, 'Erro ao aceder ao armazenamento local.')); }
+    }
+  }
+  if (changed && !inOrganize) renderReader({ page: state.pageIdx, pid: focus });
+  return changed;
+}
+async function removePhoto(pid) {
+  const album = state.album;
+  album.photoIds = album.photoIds.filter(x => x !== pid);
+  if (album.coverPhotoId === pid) album.coverPhotoId = null;
+  album.updatedAt = Date.now();
+  await DB.putAlbum(album);
+  await DB.deletePhotos([pid]);
+  state.photos.delete(pid);
+  blobCache.delete(pid);
+}
+
+async function organize() {
+  const album = state.album;
+  if (!album || !album.photoIds.length) return;
+  const d = $('#dlg-organize'), list = $('#org-list'), body = $('#org-body');
+  let lazy = null;
+  const persist = () => saveAlbum(album);
+  const setLayout = async (i, L) => {
+    if (album.layouts[i] === L) return;
+    const layouts = album.layouts.slice();
+    layouts[i] = L;
+    album.layouts = layouts;
+    await persist(); render();
+  };
+  const render = () => {
+    const keep = body.scrollTop;
+    if (lazy) lazy.destroy();
+    lazy = new Lazy(body, '300px 0px');
+    const pages = paginate(album.photoIds, album.layouts, state.photos);
+    album.layouts = pages.map(pg => pg.layout);
+    $('#org-summary').textContent = `${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${plural(pages.length, 'página', 'páginas')}`;
+    list.replaceChildren(...pages.map((pg, i) => h('li', { class: 'org-row' },
+      h('div', { class: 'org-head' },
+        h('span', { class: 'org-num', text: `Página ${i + 1}` }),
+        h('div', { class: 'seg', role: 'group', 'aria-label': `Layout da página ${i + 1}` },
+          Object.keys(LAYOUTS).map(L => h('button', { type: 'button', 'aria-pressed': String(pg.layout === L), onclick: () => setLayout(i, L) }, LAYOUT_NAMES[L])))),
+      h('div', { class: 'thumbs' }, pg.ids.map(pid =>
+        h('button', { type: 'button', class: 'thumb', 'aria-label': 'Editar fotografia', onclick: async () => { if (await editPhoto(pid, { inOrganize: true })) render(); } },
+          lazyImg(pid, 'thumb', lazy)))))));
+    body.scrollTop = keep;
+  };
+  $('#org-auto').onclick = async () => { album.layouts = []; await persist(); render(); toast('Paginação automática aplicada.'); };
+  $('#org-sort').onclick = async () => {
+    const key = id => { const p = state.photos.get(id); return Number.isFinite(p && p.ts) ? p.ts : (p && p.date ? toDate(p.date).getTime() : 9e15); };
+    album.photoIds = album.photoIds.slice().sort((a, b) => key(a) - key(b));
+    await persist(); render(); toast('Fotografias ordenadas por data.');
+  };
+  body.scrollTop = 0;
+  render();
+  await openSheet(d);
+  if (lazy) lazy.destroy();
+  list.replaceChildren();
+  renderReader({ page: state.pageIdx });
+}
+
+/* =====================================================================
+   11. IMPORTAR DA GALERIA
+   ===================================================================== */
+async function ingestFile(file, albumId) {
+  if (!(file instanceof Blob)) throw new Error('Ficheiro inválido');
+  if (file.type && !file.type.startsWith('image/')) throw new Error('Não é uma imagem');
+  if (file.size === 0 || file.size > MAX_INPUT_BYTES) throw new Error('Tamanho inválido');
+  const head = new Uint8Array(await file.slice(0, 256 * 1024).arrayBuffer());
+  const info = jpegInfo(head);   // null se não for JPEG
+  if (info && info.width * info.height > MAX_PIXELS) throw new Error('Demasiados píxeis');
+  const out = await processImage(file, JPEG_QUALITY);
+  let date = info ? info.date : null, ts = info ? info.ts : null;
+  // Sem EXIF: usa a data do ficheiro, exceto se for "agora" (cópia feita pelo seletor de fotos).
+  if (!date && file.lastModified && Date.now() - file.lastModified > 5 * 60e3) { date = isoDay(new Date(file.lastModified)); ts = file.lastModified; }
+  const meta = { id: newId(), albumId, w: out.w, h: out.h, caption: '', date, ts, addedAt: Date.now(), bytes: out.full.size };
+  await DB.addPhoto(meta, { full: out.full, thumb: out.thumb });
+  return meta;
+}
+async function addPhotos(files) {
+  const album = state.album;
+  if (!album || !files.length) return;
+  const room = MAX_PHOTOS - album.photoIds.length;
+  if (room <= 0) { notify('Álbum cheio', `Cada álbum pode ter até ${MAX_PHOTOS} fotografias. Cria um novo álbum para continuar.`); return; }
+  const list = files.slice(0, room);
+  Busy.show('A preparar as fotografias', { cancellable: true });
+  await wakeLock(true);
+  const added = [];
+  let failed = 0, fatal = null;
+  for (let i = 0; i < list.length; i++) {
+    if (Busy.cancelled) break;
+    Busy.progress(i, list.length, `${i + 1} de ${list.length} · a comprimir e a remover metadados`);
+    try { added.push(await ingestFile(list[i], album.id)); }
+    catch (e) {
+      if (e && e.name === 'QuotaExceededError') { fatal = e; break; }
+      failed++; console.warn('Falha ao importar', e);
+    }
+  }
+  Busy.progress(1, 1, 'A guardar…');
+  if (added.length) {
+    added.sort((a, b) => (a.ts ?? 9e15) - (b.ts ?? 9e15));
+    album.photoIds.push(...added.map(p => p.id));
+    for (const p of added) state.photos.set(p.id, p);
+    if (!album.startDate && !album.endDate) {
+      const dates = added.map(p => p.date).filter(Boolean).sort();
+      if (dates.length) { album.startDate = dates[0]; album.endDate = dates[dates.length - 1]; }
+    }
+    if (!(await saveAlbum(album))) fatal = fatal || new Error('save');
+    requestPersistence();
+  }
+  const wasCancelled = Busy.cancelled;
+  Busy.hide();
+  if (state.view === 'album' && state.album === album) renderReader({ page: state.pageIdx, pid: added.length ? added[0].id : null });
+  if (fatal) notify('Sem espaço suficiente', explain(fatal, 'Não foi possível guardar todas as fotografias.'));
+  else if (added.length === 0 && failed > 0) notify('Não foi possível ler as fotografias', 'O Chrome não conseguiu abrir estes ficheiros (por exemplo, fotografias HEIC). Experimenta escolher fotografias em JPEG, ou muda a câmara para o formato “Mais compatível”.');
+  else if (added.length) {
+    let msg = plural(added.length, 'fotografia adicionada', 'fotografias adicionadas');
+    if (failed) msg += ` · ${failed} não suportada${failed === 1 ? '' : 's'}`;
+    if (files.length > list.length) msg += ` · limite de ${MAX_PHOTOS} atingido`;
+    if (wasCancelled) msg += ' (cancelado)';
+    toast(msg, 4600);
+  }
+}
+
+/* =====================================================================
+   12. EXPORTAR / IMPORTAR ÁLBUM (partilha P2P, sem nuvem)
+   ===================================================================== */
+async function exportAlbum(album) {
+  if (!album) return;
+  if (!album.photoIds.length) { notify('Álbum vazio', 'Adiciona fotografias antes de exportar.'); return; }
+  Busy.show('A preparar o ficheiro de partilha', { cancellable: true });
+  await wakeLock(true);
+  try {
+    const metas = album.photoIds.map(id => state.photos.get(id)).filter(Boolean);
+    const coverIndex = metas.findIndex(p => p.id === album.coverPhotoId);
+    const manifest = {
+      format: FORMAT_ID, version: FORMAT_VERSION, app: 'Folio ' + APP_VERSION, exportedAt: new Date().toISOString(),
+      album: {
+        uid: album.uid, title: album.title, subtitle: album.subtitle || '', startDate: album.startDate || null, endDate: album.endDate || null,
+        color: validColor(album.color) || DEFAULT_COLOR, coverIndex: coverIndex >= 0 ? coverIndex : null,
+        layouts: paginate(metas.map(p => p.id), album.layouts, state.photos).map(pg => pg.layout)
+      },
+      photos: metas.map((p, i) => ({ file: `photos/${String(i + 1).padStart(4, '0')}.jpg`, caption: p.caption || '', date: p.date || null, ts: Number.isFinite(p.ts) ? p.ts : null }))
+    };
+    const json = new Blob([JSON.stringify(manifest, null, 1)], { type: 'application/json' });
+    const entries = [{ name: 'album.json', get: async () => json }]
+      .concat(metas.map((p, i) => ({ name: manifest.photos[i].file, get: () => getBlob(p.id, 'full') })));
+    const zip = await buildZip(entries, (i, n) => {
+      if (Busy.cancelled) throw new CancelError();
+      Busy.progress(i, n, `A juntar ${Math.min(i + 1, n)} de ${n} ficheiros`);
+    });
+    const filename = `folio-${slugify(album.title)}-${isoDay(new Date())}.zip`;
+    Busy.hide();
+    await showExport(zip, filename);
+  } catch (e) {
+    Busy.hide();
+    if (e instanceof CancelError) toast('Exportação cancelada.');
+    else notify('Não foi possível exportar', explain(e, 'Ocorreu um erro ao criar o ficheiro.'));
+  }
+}
+async function showExport(blob, filename) {
+  const d = $('#dlg-export');
+  const file = new File([blob], filename, { type: 'application/zip' });
+  $('#ex-name').textContent = filename;
+  $('#ex-size').textContent = formatBytes(file.size);
+  let canShare = false;
+  try { canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+  $('#ex-share').hidden = !canShare;
+  $('#ex-save').className = canShare ? 'btn' : 'btn btn-ink';
+  const url = URL.createObjectURL(file);
+  $('#ex-save').onclick = () => {
+    const a = h('a', { href: url, download: filename, rel: 'noopener' });
+    document.body.append(a); a.click(); a.remove();
+    d.close('saved');
+  };
+  $('#ex-share').onclick = async () => {
+    try { await navigator.share({ files: [file], title: filename }); d.close('shared'); }
+    catch (e) { if (e && e.name !== 'AbortError') toast('Não foi possível partilhar. Usa “Guardar no telemóvel”.'); }
+  };
+  const r = await openSheet(d);
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+  if (r === 'saved') toast('A guardar em Transferências…', 4200);
+}
+
+async function importAlbumFile(file) {
+  if (!file) return;
+  if (!/\.zip$/i.test(file.name || '') && !/zip/i.test(file.type || '')) {
+    notify('Ficheiro não suportado', 'Escolhe o ficheiro .zip criado com “Exportar álbum para partilha”.');
+    return;
+  }
+  Busy.show('A verificar o ficheiro');
+  let zip, data;
+  try {
+    zip = await readZip(file);
+    if (!zip.entries.has('album.json')) throw new UserError('O pacote não contém album.json — não é um álbum do Folio.');
+    let raw;
+    try { raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(await zip.bytes('album.json'))); }
+    catch (e) { if (e instanceof UserError) throw e; throw new UserError('O ficheiro album.json não é JSON válido.'); }
+    data = validateManifest(raw, zip.entries);
+  } catch (e) {
+    Busy.hide();
+    notify('Importação recusada', explain(e, 'O ficheiro está danificado ou não é um álbum exportado pelo Folio.'));
+    return;
+  }
+  Busy.hide();
+
+  let replace = null;
+  try {
+    const existing = (await DB.albums()).find(a => a.uid === data.album.uid);
+    if (existing) {
+      const c = await ask({ title: 'Este álbum já existe', text: `“${existing.title}” já está neste telemóvel. Queres substituí-lo pela versão que recebeste?`, ok: 'Substituir', alt: 'Manter os dois', cancel: 'Cancelar' });
+      if (!c) return;
+      if (c === 'ok') replace = existing; else data.album.uid = newId();
+    }
+  } catch (e) { notify('Armazenamento indisponível', explain(e, 'Não foi possível ler os álbuns existentes.')); return; }
+
+  Busy.show('A importar o álbum', { cancellable: true });
+  await wakeLock(true);
+  const albumId = newId(), written = [];
+  try {
+    for (let i = 0; i < data.photos.length; i++) {
+      if (Busy.cancelled) throw new CancelError();
+      Busy.progress(i, data.photos.length, `${i + 1} de ${data.photos.length} · a validar e a limpar imagens`);
+      const ph = data.photos[i];
+      const bytes = await zip.bytes(ph.file);
+      const info = jpegInfo(bytes);
+      if (!info) throw new UserError(`${ph.file} não é uma imagem JPEG válida.`);
+      if (!info.width || !info.height || info.width > MAX_IMPORT_DIM || info.height > MAX_IMPORT_DIM) throw new UserError(`${ph.file} tem dimensões inválidas.`);
+      let out;
+      try { out = await processImage(new Blob([bytes], { type: 'image/jpeg' }), REIMPORT_QUALITY); }
+      catch (_) { throw new UserError(`${ph.file} não pôde ser descodificada.`); }
+      const meta = { id: newId(), albumId, w: out.w, h: out.h, caption: ph.caption, date: ph.date, ts: ph.ts, addedAt: Date.now() + i, bytes: out.full.size };
+      await DB.addPhoto(meta, { full: out.full, thumb: out.thumb });
+      written.push(meta.id);
+    }
+    Busy.progress(1, 1, 'A guardar…');
+    const a = data.album, now = Date.now();
+    const album = {
+      id: albumId, uid: a.uid, title: a.title, subtitle: a.subtitle, startDate: a.startDate, endDate: a.endDate, color: a.color,
+      coverPhotoId: a.coverIndex !== null ? written[a.coverIndex] : null, photoIds: written.slice(), layouts: a.layouts, createdAt: now, updatedAt: now
+    };
+    await DB.putAlbum(album);
+    if (replace) await DB.deleteAlbum(replace.id).catch(() => {});
+    Busy.hide();
+    requestPersistence();
+    toast(`Álbum “${album.title}” importado.`);
+    if (state.view === 'album') { history.back(); setTimeout(() => openAlbum(album.id), 300); }
+    else await openAlbum(album.id);
+  } catch (e) {
+    await DB.deletePhotos(written).catch(() => {});
+    Busy.hide();
+    if (e instanceof CancelError) toast('Importação cancelada. Nada foi guardado.');
+    else notify('Importação interrompida', explain(e, 'Ocorreu um erro ao importar. Nada foi guardado.'));
+  }
+}
+
+/* =====================================================================
+   13. MENUS + PRIVACIDADE
+   ===================================================================== */
+function albumMenu() {
+  const a = state.album;
+  if (!a) return;
+  actionSheet(a.title, [
+    { label: 'Adicionar fotografias', hint: 'Da galeria · comprimidas e sem metadados', icon: 'image', now: pickPhotos },
+    { label: 'Capa e detalhes', hint: 'Título, datas, cor e fotografia da capa', icon: 'edit', run: () => editAlbum(state.album) },
+    { label: 'Paginação e ordem', hint: 'Destaque, dupla ou grelha em cada página', icon: 'layout', run: organize, disabled: !a.photoIds.length },
+    { label: 'Exportar álbum para partilha', hint: 'Um ficheiro .zip para enviar ao outro telemóvel', icon: 'share', run: () => exportAlbum(state.album) },
+    { label: 'Apagar álbum', icon: 'trash', danger: true, run: () => deleteAlbumFlow(state.album) }
+  ]);
+}
+function libraryMenu() {
+  const items = [
+    { label: 'Novo álbum', icon: 'plus', run: () => editAlbum(null) },
+    { label: 'Importar álbum', hint: 'Abrir um .zip recebido de outro telemóvel', icon: 'import', now: () => $('#file-album').click() },
+    { label: 'Privacidade e armazenamento', hint: 'Onde ficam as fotografias e quanto espaço ocupam', icon: 'lock', run: showInfo }
+  ];
+  if (HAS_SUPPORT) {
+    const opts = [SUPPORT.sponsors && 'GitHub Sponsors', SUPPORT.liberapay && 'Liberapay', SUPPORT.coins.length && 'criptomoedas'].filter(Boolean);
+    const hint = opts.length > 1 ? opts.slice(0, -1).join(', ') + ' ou ' + opts[opts.length - 1] : opts[0];
+    items.push({ label: 'Apoiar este projeto', hint, icon: 'cup', run: openSupport });
+  }
+  actionSheet('Folio', items);
+}
+async function showInfo() {
+  const d = $('#dlg-info');
+  $('#info-version').textContent = APP_VERSION;
+  $('#info-usage').textContent = 'A calcular…';
+  $('#info-persist').textContent = '…';
+  const btn = $('#info-persist-btn');
+  btn.hidden = true;
+  const setPersist = on => { $('#info-persist').textContent = on ? 'Ativa' : 'Não ativa'; btn.hidden = !!on; };
+  btn.onclick = async () => { const ok = await requestPersistence(); setPersist(ok); if (!ok) toast('O Chrome ainda não autorizou. Instala a app no ecrã principal e tenta de novo.', 5000); };
+  const pending = openSheet(d);
+  try {
+    const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+    $('#info-usage').textContent = est ? `${formatBytes(est.usage || 0)} de ${formatBytes(est.quota || 0)}` : 'Indisponível';
+  } catch (_) { $('#info-usage').textContent = 'Indisponível'; }
+  try { setPersist(navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false); } catch (_) { setPersist(false); }
+  await pending;
+}
+
+/* =====================================================================
+   13b. APOIAR ESTE PROJETO — GitHub Sponsors + Liberapay + criptomoedas
+   ===================================================================== */
+let copyTimer = 0;
+function buildSupport() {
+  const setPlatform = (cfg, wrap, link, meta, readyText) => {
+    $(wrap).hidden = !cfg;
+    if (!cfg) return;
+    const a = $(link);
+    if (cfg.ready) { a.href = cfg.url; $(meta).textContent = readyText; }
+    else {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      a.classList.add('is-disabled');
+      $(meta).textContent = 'Por configurar';
+    }
+  };
+  setPlatform(SUPPORT.sponsors, '#sup-gh', '#sup-gh-link', '#sup-gh-meta', 'Cartão · conta GitHub');
+  setPlatform(SUPPORT.liberapay, '#sup-lp', '#sup-lp-link', '#sup-lp-meta', 'Cartão · PayPal · SEPA');
+  const nPay = [SUPPORT.sponsors, SUPPORT.liberapay].filter(Boolean).length;
+  $('#sup-pay').hidden = nPay === 0;
+  $('#sup-grid').classList.toggle('one', nPay === 1);
+  $('#sup-crypto').hidden = SUPPORT.coins.length === 0;
+  const tabs = $('#sup-tabs');
+  tabs.replaceChildren(...SUPPORT.coins.map((c, i) => h('button', {
+    type: 'button', class: 'tab', role: 'tab', id: 'tab-' + c.id, 'aria-controls': 'sup-panel',
+    'aria-selected': 'false', tabindex: '-1', text: c.id, onclick: () => selectCoin(i)
+  })));
+  tabs.addEventListener('keydown', e => {
+    const n = SUPPORT.coins.length;
+    if (!n || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    e.preventDefault();
+    const cur = SUPPORT.coins.findIndex(c => $('#tab-' + c.id).getAttribute('aria-selected') === 'true');
+    const next = (cur + (e.key === 'ArrowRight' ? 1 : -1) + n) % n;
+    selectCoin(next);
+    $('#tab-' + SUPPORT.coins[next].id).focus();
+  });
+  if (SUPPORT.coins.length) selectCoin(0);
+}
+function selectCoin(i) {
+  const coin = SUPPORT.coins[i];
+  if (!coin) return;
+  SUPPORT.coins.forEach((c, k) => {
+    const t = $('#tab-' + c.id);
+    t.setAttribute('aria-selected', String(k === i));
+    t.tabIndex = k === i ? 0 : -1;
+  });
+  clearTimeout(copyTimer);
+  const ok = coin.status === 'ok';
+  const panel = $('#sup-panel');
+  panel.setAttribute('aria-labelledby', 'tab-' + coin.id);
+  const label = h('span', { text: 'Copiar endereço' });
+  const copyBtn = h('button', { type: 'button', class: 'btn btn-ink btn-block btn-copy', disabled: !ok }, icon('copy'), label);
+  copyBtn.addEventListener('click', () => copyAddress(coin, copyBtn, label));
+  panel.replaceChildren(...[
+    h('div', { class: 'coin-head' },
+      h('p', { class: 'coin-name', text: coin.name }),
+      h('p', { class: 'coin-net', text: 'Rede: ' + coin.network })),
+    h('p', { id: 'sup-addr', class: 'addr' + (ok ? '' : ' unset'),
+      text: ok ? coin.address : coin.status === 'placeholder' ? 'Endereço ainda por configurar.' : 'Endereço com formato inválido — verifica a configuração.' }),
+    coin.memo ? h('p', { class: 'coin-memo' }, 'Memo / tag obrigatório: ', h('strong', { text: coin.memo })) : null,
+    copyBtn,
+    h('p', { class: 'coin-warn', text: `Envia apenas ${coin.id} pela rede ${coin.network}. Transferências em criptomoedas não podem ser anuladas.` })
+  ].filter(Boolean));
+}
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
+  } catch (_) { /* tenta a alternativa */ }
+  // Alternativa: campo temporário dentro do diálogo (fora dele, o conteúdo está inerte).
+  const host = $('#dlg-support');
+  const ta = h('textarea', { class: 'clip-helper', readonly: true, 'aria-hidden': 'true', tabindex: '-1' });
+  ta.value = text;
+  host.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) {}
+  ta.remove();
+  return ok;
+}
+async function copyAddress(coin, btn, label) {
+  if (coin.status !== 'ok') return;
+  const ok = await copyText(coin.address);
+  clearTimeout(copyTimer);
+  if (ok) {
+    btn.classList.add('copied');
+    btn.firstChild.replaceWith(icon('check'));
+    label.textContent = 'Endereço copiado';
+    $('#sup-live').textContent = `Endereço ${coin.name} copiado.`;
+    copyTimer = setTimeout(() => {
+      if (!btn.isConnected) return;
+      btn.classList.remove('copied');
+      btn.firstChild.replaceWith(icon('copy'));
+      label.textContent = 'Copiar endereço';
+    }, 2400);
+  } else {
+    // Sem acesso à área de transferência: seleciona o endereço para copiar à mão.
+    const sel = window.getSelection(), range = document.createRange();
+    range.selectNodeContents($('#sup-addr'));
+    sel.removeAllRanges(); sel.addRange(range);
+    label.textContent = 'Toca em Copiar no menu';
+  }
+}
+function openSupport() {
+  if (!HAS_SUPPORT) return;
+  if (SUPPORT.coins.length) selectCoin(0);
+  return openSheet($('#dlg-support'));
+}
+
+/* =====================================================================
+   14. ARRANQUE
+   ===================================================================== */
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (location.protocol !== 'https:' && !local) return;
+  // Trusted Types: só este URL exato pode ser registado como service worker.
+  let url = './sw.js';
+  if (window.trustedTypes && trustedTypes.createPolicy) {
+    const policy = trustedTypes.createPolicy('folio-sw', {
+      createScriptURL: u => { if (u === './sw.js') return u; throw new TypeError('URL de script bloqueado: ' + u); }
+    });
+    url = policy.createScriptURL('./sw.js');
+  }
+  navigator.serviceWorker.register(url, { scope: './' }).catch(err => console.warn('Service worker:', err));
+}
+
+function init() {
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close('')));
+  document.querySelectorAll('dialog.sheet:not(.full)').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(''); }));
+  $('#cf-ok').addEventListener('click', () => $('#dlg-confirm').close('ok'));
+  $('#cf-alt').addEventListener('click', () => $('#dlg-confirm').close('alt'));
+  $('#cf-cancel').addEventListener('click', () => $('#dlg-confirm').close(''));
+  $('#btn-lib-menu').addEventListener('click', libraryMenu);
+  $('#btn-empty-new').addEventListener('click', () => editAlbum(null));
+  $('#btn-empty-import').addEventListener('click', () => $('#file-album').click());
+  $('#btn-back').addEventListener('click', leaveReader);
+  $('#btn-album-menu').addEventListener('click', albumMenu);
+  $('#nav-prev').addEventListener('click', () => turn(-1));
+  $('#nav-next').addEventListener('click', () => turn(1));
+  $('#busy-cancel').addEventListener('click', () => { Busy.cancelled = true; $('#busy-detail').textContent = 'A cancelar…'; });
+  $('#file-photos').addEventListener('change', e => { const files = Array.from(e.target.files || []); e.target.value = ''; addPhotos(files); });
+  $('#file-album').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; importAlbumFile(f); });
+
+  const track = $('#track');
+  let raf = 0;
+  track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; updatePage(); }); }, { passive: true });
+  new ResizeObserver(() => { if (state.view === 'album') track.scrollLeft = state.pageIdx * track.clientWidth; }).observe(track);
+  document.addEventListener('keydown', e => {
+    if (state.view !== 'album' || openSheets.length || !$('#busy').hidden) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); turn(1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); turn(-1); }
+  });
+
+  const support = $('#support-link');
+  if (HAS_SUPPORT) { support.hidden = false; support.addEventListener('click', openSupport); }
+  buildSupport();
+
+  // Botão/gesto "voltar" do Android: fecha folhas e regressa à estante.
+  window.addEventListener('popstate', e => {
+    const st = e.state || { view: 'library' };
+    const keep = new Set(Array.isArray(st.sheets) ? st.sheets : []);
+    for (const d of openSheets.slice().reverse()) if (!keep.has(d.id)) d.close('');
+    if (st.view === 'album' && typeof st.id === 'string') {
+      if (!(state.view === 'album' && state.album && state.album.id === st.id)) openAlbum(st.id, { push: false });
+    } else if (state.view !== 'library') showLibrary();
+  });
+  window.addEventListener('unhandledrejection', e => { console.error(e.reason); });
+
+  history.replaceState({ view: 'library', sheets: [] }, '');
+  showLibrary();
+  registerServiceWorker();
+}
+
+init();
+})();
+</script>
+</body>
+</html>
