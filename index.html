@@ -11,7 +11,7 @@
   • a página não pode enviar dados para nenhum servidor externo.
   Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-acZSvg5EYm+EKm+GJMYcm3WQWylD7XkBF7U5txx0sP4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sl+IoGmTUzIWwNs1anTwV//rmsn7vAmXiCwjhtXObPs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
   ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
@@ -31,8 +31,7 @@
     "BTC":  { "address": "bc1q8kvfez9xl35ddmp35c4sfyyezwkeuu7l4fly6m",  "network": "Bitcoin" },
     "ETH":  { "address": "0xB213CE251b97c8f7843f6D790c2045a631E71e82",  "network": "Ethereum (ERC-20)" },
     "SOL":  { "address": "FMdVeeiVEuX38aitLh4XmtjJXWZpKrBGGnXUuAgcDGz4",  "network": "Solana" },
-    "CRO":  { "address": "cro1h9ml7dufgcfd9dejwr977jjnnfmzf0v7ln3wa8",  "network": "Cronos EVM" },
-	"CRO":  { "address": "0xB213CE251b97c8f7843f6D790c2045a631E71e82",  "network": "Cronos POS" },
+    "CRO":  { "address": "0xB213CE251b97c8f7843f6D790c2045a631E71e82",  "network": "Cronos EVM" },
     "DOGE": { "address": "DSys8dtDVwLMFpk4tFerSyK7FVJTkSNsPA", "network": "Dogecoin" }
   }
 }
@@ -292,6 +291,95 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .thumb{width:64px;height:64px;background:var(--paper-2);overflow:hidden;display:block;line-height:0}
 .thumb img{width:100%;height:100%;object-fit:cover}
 
+/* Páginas: cores conforme o fundo escolhido */
+.page{color:var(--pg-ink,var(--ink))}
+.cap-text,.plates .t{color:var(--pg-ink2,var(--ink-2))}
+.cap-date,.folio,.plates .n,.plates .d{color:var(--pg-muted,var(--muted))}
+.art{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* Página inteira */
+.page-full{padding:0}
+.full-btn{position:absolute;inset:0;display:block;background:var(--paper-2);line-height:0}
+.full-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+.full-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 7vw calc(var(--sab) + 26px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));pointer-events:none}
+.full-cap .cap-text{color:rgba(255,255,255,.95);-webkit-line-clamp:3}
+.full-cap .cap-date{color:rgba(255,255,255,.78)}
+/* Página de texto */
+.textpage{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(86vw,480px);color:inherit;padding:8px}
+.textpage .tp-art{width:34%;max-width:150px;height:auto;margin-bottom:26px}
+.tp-eyebrow{font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--pg-muted,var(--muted));margin-bottom:12px}
+.tp-title{font-size:clamp(1.9rem,8vw,2.7rem);line-height:1.08;overflow-wrap:anywhere}
+.tp-rule{display:block;width:36px;height:1px;background:currentColor;opacity:.5;margin:22px 0}
+.tp-body{font-style:italic;font-size:1.05rem;line-height:1.55;color:var(--pg-ink2,var(--ink-2));white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:16;overflow:hidden}
+.tp-hint{font-style:italic;color:var(--pg-muted,var(--muted));padding:40px 16px;border:1px dashed currentColor;border-radius:2px}
+/* Capa com ilustração */
+.cover-art{display:flex;flex:1 1 auto;min-height:0;align-items:center;justify-content:center;margin:6cqw 0}
+.cover-art .art{width:72%;max-height:100%;height:auto}
+.has-art .cover-title{margin-top:0;font-size:10.5cqw;-webkit-line-clamp:2}
+.cover-full.has-art .cover-title{font-size:min(11cqw,3.4rem)}
+/* Contracapa */
+.page-back{padding:calc(var(--sat) + 76px) 9vw calc(var(--sab) + 56px)}
+.back-in{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;height:100%;width:100%;max-width:520px;color:inherit;text-align:center}
+.back-text{font-style:italic;font-size:1.1rem;line-height:1.45;max-width:22rem;opacity:.92;min-height:1.4em;white-space:pre-line}
+.back-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:min(70%,300px)}
+.back-grid.n1{grid-template-columns:1fr}
+.back-grid.n3 .back-cell:first-child{grid-column:span 2;aspect-ratio:2/1}
+.back-cell{display:block;aspect-ratio:1;overflow:hidden;background:rgba(0,0,0,.15)}
+.back-cell img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+.back-cell img.ready{opacity:1}
+.back-foot{display:flex;flex-direction:column;align-items:center;gap:12px}
+.back-rule{display:block;width:36px;height:1px;background:currentColor;opacity:.55}
+.back-title{font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
+/* Seletores */
+.swatch-paper{background:var(--paper)}
+.seg-wide{display:flex;width:100%}
+.seg-wide button{flex:1 1 0;padding:0 4px;min-width:0}
+.pick .pick-art-btn{display:grid;place-items:center;background:var(--paper-2);color:var(--ink)}
+.pick .pick-art-btn .art{width:76%;height:auto}
+.pick-n{position:absolute;top:4px;right:4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.6rem;line-height:18px;text-align:center}
+.al-sub{margin:26px 0 14px;padding-top:18px;border-top:1px solid var(--rule)}
+/* Organizador em páginas duplas */
+.org-hint{margin:14px 0 0}
+.org-spreads{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:18px}
+@media (min-width:700px){.org-spreads{grid-template-columns:1fr 1fr}}
+.spread-label{display:block;margin-bottom:6px;color:var(--muted)}
+.spread-pages{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 8px 20px -12px rgba(0,0,0,.4)}
+.mini{position:relative;display:block;aspect-ratio:var(--fmt,1);background:#fff;color:var(--ink);overflow:hidden;line-height:0;border:0;padding:0}
+.mini+.mini{box-shadow:inset 1px 0 0 rgba(0,0,0,.1)}
+.mini-blank{background:repeating-linear-gradient(45deg,var(--paper-2) 0 5px,var(--paper-3) 5px 6px)}
+.mini img{opacity:0;transition:opacity .3s}
+.mini img.ready{opacity:1}
+.mini-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini-box{position:absolute;inset:12% 10% 16%;display:flex;align-items:center;justify-content:center}
+.mini-contain{max-width:100%;max-height:100%;object-fit:contain;display:block;min-width:0;min-height:0}
+.mini-duo{position:absolute;inset:10% 9% 14%;display:flex;flex-direction:column;gap:6%;align-items:center;justify-content:center}
+.mini-duo.side{flex-direction:row}
+.mini-duo img{max-width:100%;max-height:46%}
+.mini-duo.side img{max-width:46%;max-height:100%}
+.mini-grid{position:absolute;left:15%;right:15%;top:12%;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;gap:3%}
+.mini-grid>span{position:relative;overflow:hidden;background:var(--paper-2)}
+.mini-grid.n3>span:first-child{grid-column:span 2}
+.mini-grid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mini-tx{position:absolute;inset:14%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8%;line-height:1.1;text-align:center}
+.mini-tx .art{width:40%;height:auto}
+.mini-title{font-size:.62rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.mini-num{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:.55rem;font-style:italic;line-height:1;color:currentColor;opacity:.55}
+.t-full .mini-num{color:#fff;opacity:.9}
+/* Impressão */
+.pr-status{margin:6px 0 4px;padding:12px 14px;background:var(--paper-2);border-radius:2px}
+.pr-status:empty{display:none}
+.pr-status p{margin:0 0 6px;font-size:.95rem;color:var(--ink-2)}
+.pr-status p:last-child{margin:0}
+.pr-h{margin-top:26px}
+.pr-preview{display:flex;flex-direction:column}
+.pr-label{margin:14px 0 6px}
+.pr-preview canvas{display:block;width:100%;height:auto}
+.pr-cover{box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.pr-spread{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.pr-spread canvas+canvas{box-shadow:inset 1px 0 0 rgba(0,0,0,.1)}
+.pr-blank{display:block;background:repeating-linear-gradient(45deg,var(--paper-2) 0 5px,var(--paper-3) 5px 6px)}
+.prr-gap{margin-top:22px}
+.prr-spec{white-space:pre-line;font-size:.95rem}
+
 /* Ocupado + avisos */
 .busy{position:fixed;inset:0;z-index:50;background:rgba(244,241,234,.95);display:grid;place-items:center;padding:24px}
 .busy-card{width:min(360px,100%);text-align:center}
@@ -322,6 +410,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v6H7z"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3.5 9h17v3h-17zM12 9v11"/><path d="M12 9C10.5 6 7.5 5.5 7.5 7.4 7.5 9 12 9 12 9zM12 9c1.5-3 4.5-3.5 4.5-1.6C16.5 9 12 9 12 9z"/></symbol>
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8.5 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2"/></symbol>
@@ -383,7 +472,11 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <label class="field"><span>Fim</span><input id="al-end" class="input" type="date"></label>
     </div>
     <div class="field"><span>Cor da capa</span><div id="al-colors" class="swatches" role="group" aria-label="Cor da capa"></div></div>
-    <div class="field" id="al-cover-field"><span>Fotografia na capa</span><div id="al-pick" class="pick"></div></div>
+    <div class="field"><span>Imagem da capa</span><div id="al-pick" class="pick" role="group" aria-label="Imagem da capa"></div></div>
+    <div class="field"><span>Formato do livro</span><div id="al-format" class="seg seg-wide" role="group" aria-label="Formato do livro"></div></div>
+    <p class="sup-h al-sub">Contracapa</p>
+    <label class="field"><span>Frase</span><textarea id="al-back-text" class="input" maxlength="220" rows="2" placeholder="Uma frase para a contracapa…"></textarea></label>
+    <div class="field" id="al-back-field"><span>Até 4 fotografias</span><div id="al-back-pick" class="pick" role="group" aria-label="Fotografias da contracapa"></div></div>
     <div class="sheet-actions">
       <button type="submit" value="save" class="btn btn-ink">Guardar</button>
     </div>
@@ -407,6 +500,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <button type="button" id="ph-prev" class="btn" aria-label="Mover para trás">← Para trás</button>
       <button type="button" id="ph-next" class="btn" aria-label="Mover para a frente">Para a frente →</button>
       <button type="button" id="ph-cover" class="btn wide">Usar na capa</button>
+      <button type="button" id="ph-page" class="btn wide">Layout e fundo da página</button>
       <button type="button" id="ph-delete" class="btn-quiet danger-text wide">Remover do álbum</button>
     </div>
   </form>
@@ -439,17 +533,85 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 <dialog id="dlg-organize" class="sheet full" aria-labelledby="org-title">
   <div class="org-bar">
     <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-back"/></svg></button>
-    <h2 id="org-title">Paginação e ordem</h2>
+    <h2 id="org-title">Páginas</h2>
     <span></span>
   </div>
   <div id="org-body" class="sheet-body org-body">
-    <p class="sheet-text">Escolhe o layout de cada página — as fotografias seguintes reorganizam-se sozinhas. Toca numa miniatura para a mover, legendar ou remover.</p>
     <p id="org-summary" class="caps muted"></p>
+    <p id="org-print" class="sup-note"></p>
     <div class="org-tools">
-      <button type="button" id="org-auto" class="btn">Repaginar automaticamente</button>
+      <button type="button" id="org-add" class="btn">+ 2 páginas</button>
+      <button type="button" id="org-auto" class="btn">Repaginar</button>
       <button type="button" id="org-sort" class="btn">Ordenar por data</button>
     </div>
-    <ol id="org-list" class="org-list"></ol>
+    <p class="sheet-text org-hint">Toca numa página para mudar o layout ou o fundo, ou para escrever texto.</p>
+    <ol id="org-list" class="org-spreads"></ol>
+  </div>
+</dialog>
+
+<dialog id="dlg-page" class="sheet" aria-labelledby="pg-heading">
+  <form method="dialog" class="sheet-body" novalidate>
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="pg-heading" class="sheet-title">Página</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="field"><span>Layout</span><div id="pg-layout" class="seg seg-wide" role="group" aria-label="Layout da página"></div></div>
+    <div class="field"><span>Fundo</span><div id="pg-bg" class="swatches" role="group" aria-label="Cor de fundo"></div></div>
+    <div id="pg-text-fields">
+      <label class="field"><span>Antetítulo</span><input id="pg-eyebrow" class="input" maxlength="60" autocomplete="off" placeholder="Dia 3"></label>
+      <label class="field"><span>Título</span><input id="pg-title" class="input input-title" maxlength="80" autocomplete="off" placeholder="Chegada à montanha"></label>
+      <label class="field"><span>Texto</span><textarea id="pg-body" class="input" maxlength="1200" rows="4" placeholder="Escreve sobre este dia…"></textarea></label>
+      <div class="field"><span>Ilustração</span><div id="pg-art" class="pick" role="group" aria-label="Ilustração"></div></div>
+    </div>
+    <div class="field" id="pg-photos-field"><span>Fotografias desta página</span><div id="pg-photos" class="thumbs"></div></div>
+    <div class="sheet-actions"><button type="submit" value="save" class="btn btn-ink">Guardar</button></div>
+    <div class="ph-tools">
+      <button type="button" id="pg-prev" class="btn">← Mover</button>
+      <button type="button" id="pg-next" class="btn">Mover →</button>
+      <button type="button" id="pg-insert" class="btn wide">+ Página de texto a seguir</button>
+      <button type="button" id="pg-delete" class="btn-quiet danger-text wide">Apagar página</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-print" class="sheet full" aria-labelledby="pr-title">
+  <div class="org-bar">
+    <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-back"/></svg></button>
+    <h2 id="pr-title">Imprimir</h2>
+    <span></span>
+  </div>
+  <div id="pr-body" class="sheet-body org-body">
+    <p class="sheet-text">Cria dois PDF prontos para uma gráfica: o <em>miolo</em> (as páginas) e a <em>capa completa</em> (contracapa, lombada e capa), com sangria.</p>
+    <div class="field"><span>Formato</span><div id="pr-format" class="seg seg-wide" role="group" aria-label="Formato"></div></div>
+    <div class="row2">
+      <label class="field"><span>Sangria (mm)</span><input id="pr-bleed" class="input" type="number" inputmode="decimal" min="0" max="10" step="0.5"></label>
+      <label class="field"><span>Lombada (mm)</span><input id="pr-spine" class="input" type="number" inputmode="decimal" min="0" max="80" step="0.5"></label>
+    </div>
+    <div class="field"><span>Resolução</span><div id="pr-dpi" class="seg seg-wide" role="group" aria-label="Resolução"></div></div>
+    <div class="field"><span>Fundo das páginas</span><div id="pr-paper" class="seg seg-wide" role="group" aria-label="Fundo das páginas"></div></div>
+    <p class="sup-note">A sangria e a largura da lombada dependem da gráfica, do papel e do número de páginas: confirma estes dois valores com ela antes de enviar.</p>
+    <div id="pr-status" class="pr-status" aria-live="polite"></div>
+    <div class="sheet-actions"><button type="button" id="pr-go" class="btn btn-ink btn-block"><svg class="ico"><use href="#i-print"/></svg>Gerar PDF para a gráfica</button></div>
+    <p class="sup-h pr-h">Pré-visualização</p>
+    <div id="pr-preview" class="pr-preview"></div>
+  </div>
+</dialog>
+
+<dialog id="dlg-print-ready" class="sheet" aria-labelledby="prr-title">
+  <div class="sheet-body">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="prr-title" class="sheet-title">PDF prontos</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <p class="ex-file"><span id="prr-m-name" class="name"></span><span id="prr-m-size" class="size"></span></p>
+    <div class="sheet-actions col"><button type="button" id="prr-m-save" class="btn btn-ink"><svg class="ico"><use href="#i-import"/></svg>Guardar miolo</button></div>
+    <p class="ex-file prr-gap"><span id="prr-c-name" class="name"></span><span id="prr-c-size" class="size"></span></p>
+    <div class="sheet-actions col"><button type="button" id="prr-c-save" class="btn btn-ink"><svg class="ico"><use href="#i-import"/></svg>Guardar capa</button></div>
+    <p class="sup-h pr-h">Para enviar à gráfica</p>
+    <p id="prr-spec" class="sheet-text prr-spec"></p>
+    <div class="sheet-actions col"><button type="button" id="prr-copy" class="btn">Copiar especificações</button></div>
   </div>
 </dialog>
 
@@ -546,14 +708,14 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 /* =====================================================================
    1. CONFIGURAÇÃO
    ===================================================================== */
-const APP_VERSION = '1.3.0';
+const APP_VERSION = '2.0.0';
 const DB_NAME = 'folio';
 const DB_VERSION = 1;
 const FORMAT_ID = 'folio-album';
-const FORMAT_VERSION = 1;
+const FORMAT_VERSION = 2;
 
-const MAX_EDGE = 2048;              // lado maior depois de comprimir (px)
-const JPEG_QUALITY = 0.82;          // qualidade ao importar da galeria
+const MAX_EDGE = 3200;              // lado maior depois de comprimir (px) — pensado para impressão até 27 × 27 cm
+const JPEG_QUALITY = 0.85;          // qualidade ao importar da galeria
 const REIMPORT_QUALITY = 0.9;       // qualidade ao importar um álbum recebido
 const THUMB_SHORT = 480;            // miniaturas: lado menor
 const THUMB_LONG = 1200;            // miniaturas: lado maior (limite)
@@ -568,8 +730,20 @@ const MAX_IMPORT_DIM = 8192;
 
 const PAPER = '#f4f1ea';
 const DEFAULT_COLOR = '#1f3047';
-const LAYOUTS = Object.freeze({ hero: 1, duo: 2, grid: 4 });
-const LAYOUT_NAMES = Object.freeze({ hero: 'Destaque', duo: 'Dupla', grid: 'Grelha' });
+const LAYOUTS = Object.freeze({ hero: 1, full: 1, duo: 2, grid: 4, text: 0 });   // fotografias por página
+const PHOTO_LAYOUTS = Object.freeze(['hero', 'full', 'duo', 'grid']);
+const V1_LAYOUTS = Object.freeze(['hero', 'duo', 'grid']);
+const LAYOUT_NAMES = Object.freeze({ hero: 'Destaque', full: 'Inteira', duo: 'Dupla', grid: 'Grelha', text: 'Texto' });
+const FORMATS = Object.freeze({                 // formato final do livro, em mm
+  '20x20': Object.freeze({ w: 200, h: 200, short: '20×20', name: '20 × 20 cm' }),
+  '19x27': Object.freeze({ w: 190, h: 270, short: '19×27', name: '19 × 27 cm (vertical)' }),
+  '27x19': Object.freeze({ w: 270, h: 190, short: '27×19', name: '27 × 19 cm (horizontal)' }),
+  '27x27': Object.freeze({ w: 270, h: 270, short: '27×27', name: '27 × 27 cm' })
+});
+const DEFAULT_FORMAT = '20x20';
+const PRINT_MIN_PAGES = 20;                     // mínimo habitual de um fotolivro (sempre em número par)
+const PREVIEW_MAX_PAGES = 40;
+const MAX_PAGES = 600;
 const COLORS = Object.freeze([
   ['#2b2a28', 'Tinta'], ['#1f3047', 'Marinho'], ['#4e5b3a', 'Oliva'], ['#2f4a3e', 'Floresta'],
   ['#9c4a32', 'Terracota'], ['#6e2a2a', 'Bordéus'], ['#b9893a', 'Ocre'], ['#c9b79a', 'Areia'],
@@ -582,7 +756,10 @@ const PHOTO_FILE_RE = /^photos\/\d{4}\.jpg$/;
 const DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const TOP_KEYS = ['format', 'version', 'app', 'exportedAt', 'album', 'photos'];
-const ALBUM_KEYS = ['uid', 'title', 'subtitle', 'startDate', 'endDate', 'color', 'coverIndex', 'layouts'];
+const ALBUM_KEYS_V1 = ['uid', 'title', 'subtitle', 'startDate', 'endDate', 'color', 'coverIndex', 'layouts'];
+const ALBUM_KEYS_V2 = ['uid', 'title', 'subtitle', 'startDate', 'endDate', 'color', 'coverIndex', 'coverArt', 'format', 'back', 'pages'];
+const BACK_KEYS = ['text', 'photoIndexes'];
+const PAGE_KEYS = ['type', 'bg', 'eyebrow', 'title', 'body', 'art'];
 const PHOTO_KEYS = ['file', 'caption', 'date', 'ts'];
 
 /* =====================================================================
@@ -637,7 +814,7 @@ function newId() {
 }
 
 // Remove caracteres de controlo e de inversão de direção (anti-spoofing).
-const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F​-‏‪-‮⁦-⁩﻿]/g;
+const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 function cleanText(v, max, multiline = false) {
   if (typeof v !== 'string') return '';
   let s = v.normalize('NFC').replace(CTRL_RE, '');
@@ -1055,7 +1232,7 @@ async function readZip(file) {
   };
 }
 
-/** Validação estrita do album.json: tipos, tamanhos, chaves permitidas e referências. */
+/** Validação estrita do album.json (versões 1 e 2): tipos, tamanhos, chaves permitidas e referências. */
 function validateManifest(raw, entries) {
   const bad = m => { throw new UserError(m || 'O ficheiro album.json tem uma estrutura inválida.'); };
   const isPlain = v => v !== null && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype;
@@ -1073,21 +1250,61 @@ function validateManifest(raw, entries) {
     if (v === undefined || v === null || v === '') return null;
     return validDate(v) || bad('O álbum contém uma data inválida.');
   };
+  const optArt = v => {
+    if (v === undefined || v === null || v === '') return null;
+    if (typeof v !== 'string' || !Object.hasOwn(ARTS, v)) bad('O álbum usa uma ilustração desconhecida.');
+    return v;
+  };
   obj(raw, TOP_KEYS);
   if (raw.format !== FORMAT_ID) bad('Este ficheiro não é um álbum do Folio.');
-  if (raw.version !== FORMAT_VERSION) bad('Versão de álbum não suportada. Atualiza a app em ambos os telemóveis.');
+  const v = raw.version;
+  if (v !== 1 && v !== 2) bad('Versão de álbum não suportada. Atualiza a app em ambos os telemóveis.');
   if (raw.app !== undefined && (typeof raw.app !== 'string' || raw.app.length > 60)) bad();
   if (raw.exportedAt !== undefined && (typeof raw.exportedAt !== 'string' || raw.exportedAt.length > 40)) bad();
-  const a = obj(raw.album, ALBUM_KEYS);
+  const a = obj(raw.album, v === 1 ? ALBUM_KEYS_V1 : ALBUM_KEYS_V2);
   if (typeof a.uid !== 'string' || !UID_RE.test(a.uid)) bad();
   if (typeof a.title !== 'string' || a.title.length > 120) bad();
   const color = validColor(a.color) || bad('Cor da capa inválida.');
   if (!Array.isArray(raw.photos) || raw.photos.length > MAX_PHOTOS) bad();
-  if (!Array.isArray(a.layouts) || a.layouts.length > MAX_PHOTOS || !a.layouts.every(l => typeof l === 'string' && Object.hasOwn(LAYOUTS, l))) bad('Paginação inválida.');
+  const nPhotos = raw.photos.length;
   let coverIndex = null;
   if (a.coverIndex !== undefined && a.coverIndex !== null) {
-    if (!Number.isInteger(a.coverIndex) || a.coverIndex < 0 || a.coverIndex >= raw.photos.length) bad();
+    if (!Number.isInteger(a.coverIndex) || a.coverIndex < 0 || a.coverIndex >= nPhotos) bad();
     coverIndex = a.coverIndex;
+  }
+  let pages, format = DEFAULT_FORMAT, coverArt = null, back = { text: '', photoIndexes: [] };
+  if (v === 1) {
+    if (!Array.isArray(a.layouts) || a.layouts.length > MAX_PHOTOS || !a.layouts.every(l => typeof l === 'string' && V1_LAYOUTS.includes(l))) bad('Paginação inválida.');
+    pages = a.layouts.map(type => ({ type, bg: null }));
+  } else {
+    if (!Array.isArray(a.pages) || a.pages.length > MAX_PAGES) bad('Paginação inválida.');
+    pages = a.pages.map(pg => {
+      obj(pg, PAGE_KEYS);
+      if (typeof pg.type !== 'string' || !Object.hasOwn(LAYOUTS, pg.type)) bad('Paginação inválida.');
+      if (pg.bg !== undefined && pg.bg !== null && !validColor(pg.bg)) bad('Cor de fundo inválida.');
+      const out = { type: pg.type, bg: validColor(pg.bg) };
+      if (pg.type === 'text') {
+        out.eyebrow = optStr(pg.eyebrow, TEXT_LIMITS.eyebrow);
+        out.title = optStr(pg.title, TEXT_LIMITS.title);
+        out.body = optStr(pg.body, TEXT_LIMITS.body, true);
+        out.art = optArt(pg.art);
+      } else if (['eyebrow', 'title', 'body', 'art'].some(k => pg[k] !== undefined && pg[k] !== null && pg[k] !== '')) bad('Paginação inválida.');
+      return out;
+    });
+    if (a.format !== undefined && a.format !== null) {
+      if (typeof a.format !== 'string' || !Object.hasOwn(FORMATS, a.format)) bad('Formato do livro inválido.');
+      format = a.format;
+    }
+    coverArt = optArt(a.coverArt);
+    if (a.back !== undefined && a.back !== null) {
+      obj(a.back, BACK_KEYS);
+      back.text = optStr(a.back.text, 220, true);
+      if (a.back.photoIndexes !== undefined && a.back.photoIndexes !== null) {
+        const ix = a.back.photoIndexes;
+        if (!Array.isArray(ix) || ix.length > 4 || !ix.every(i => Number.isInteger(i) && i >= 0 && i < nPhotos) || new Set(ix).size !== ix.length) bad();
+        back.photoIndexes = ix.slice();
+      }
+    }
   }
   const seen = new Set();
   const photos = raw.photos.map(ph => {
@@ -1106,37 +1323,161 @@ function validateManifest(raw, entries) {
   return {
     album: {
       uid: a.uid, title: cleanText(a.title, 120) || 'Sem título', subtitle: optStr(a.subtitle, 160, false),
-      startDate: optDate(a.startDate), endDate: optDate(a.endDate), color, coverIndex, layouts: a.layouts.slice()
+      startDate: optDate(a.startDate), endDate: optDate(a.endDate), color, coverIndex, coverArt, format, back, pages
     },
     photos
   };
 }
 
 /* =====================================================================
-   6. PAGINAÇÃO — sequência de layouts + distribuição das fotografias
+   6. PÁGINAS — modelo, paginação automática e ilustrações originais
+   Cada álbum tem uma sequência de páginas (album.pages). As páginas de
+   fotografias recebem as fotografias por ordem, conforme o layout; as
+   páginas de texto ficam no lugar onde foram postas.
    ===================================================================== */
+
+/* Ilustrações originais em traço fino (grelha 100×100). Desenhadas tanto
+   em SVG (ecrã) como em Path2D (impressão), a partir dos mesmos dados. */
+const ARTS = Object.freeze({
+  montanhas: { name: 'Montanhas', d: [
+    'M4 80 H96', 'M8 80 L36 32 L50 52 L62 36 L92 80',
+    'M29 44 L32.5 41 L35.5 45.5 L39 41.5 L44.4 44', 'M55.3 45 L58.5 42.5 L61.5 46 L65 42.5 L68.1 45',
+    'M74 20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0', 'M14 26 q3 -3 6 0 q3 -3 6 0', 'M26 17 q2 -2 4 0 q2 -2 4 0'] },
+  mar: { name: 'Mar', d: [
+    'M4 72 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0', 'M10 82 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0',
+    'M32 64 H68 L61 70 H39 Z', 'M50 64 V22', 'M52 25 L52 60 L72 60 Z', 'M48 30 L48 60 L32 60 Z',
+    'M76 20 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0', 'M14 28 q3 -3 6 0 q3 -3 6 0'] },
+  cidade: { name: 'Cidade', d: [
+    'M4 84 H96', 'M10 84 V52 H22 V84', 'M22 84 V38 H34 V84', 'M34 84 V58 H44 V84',
+    'M46 84 V30 L52 16 L58 30 V84', 'M52 16 V10', 'M58 84 V46 H70 V84', 'M70 84 V60 H78 V84', 'M80 84 V66 A8 8 0 0 1 96 66 V84',
+    'M26 46 H30 M26 54 H30 M26 62 H30 M62 54 H66 M62 62 H66 M13 60 H19 M13 68 H19 M50 40 H54 M50 48 H54',
+    'M84 12 A8 8 0 0 0 84 28 A10 10 0 0 1 84 12'] },
+  praia: { name: 'Praia', d: [
+    'M4 76 H96', 'M64 76 A12 12 0 0 1 88 76', 'M56 84 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0', 'M4 92 q30 -6 60 0',
+    'M26 92 Q30 62 42 40', 'M42 40 Q30 30 16 36', 'M42 40 Q34 24 22 20', 'M42 40 Q48 24 62 22', 'M42 40 Q56 34 66 42', 'M42 40 Q45 50 39 58',
+    'M40.2 43.5 a1.8 1.8 0 1 0 3.6 0 a1.8 1.8 0 1 0 -3.6 0'] },
+  aviao: { name: 'Avião', d: [
+    'M50 12 C54 12 55 18 55 24 V68 C55 76 52 82 50 86 C48 82 45 76 45 68 V24 C45 18 46 12 50 12 Z',
+    'M45 38 L12 56 V61 L45 52', 'M55 38 L88 56 V61 L55 52', 'M46 74 L34 82 V85 L47 81', 'M54 74 L66 82 V85 L53 81',
+    'M28 49 V55 M72 49 V55', 'M48 20 H52'] },
+  bussola: { name: 'Bússola', d: [
+    'M20 50 A30 30 0 1 0 80 50 A30 30 0 1 0 20 50', 'M26 50 A24 24 0 1 0 74 50 A24 24 0 1 0 26 50',
+    'M50 30 L56 50 L50 70 L44 50 Z', 'M44 50 H56', 'M50 14 V20 M50 80 V86 M14 50 H20 M80 50 H86',
+    'M24.5 24.5 L28.8 28.8 M75.5 24.5 L71.2 28.8 M24.5 75.5 L28.8 71.2 M75.5 75.5 L71.2 71.2', 'M47 9 V3 L53 9 V3'] }
+});
+const ART_STROKE = 1.5;
+function artSvg(name, cls = 'art') {
+  const a = Object.hasOwn(ARTS, name) ? ARTS[name] : null;
+  if (!a) return null;
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('class', cls);
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+  for (const d of a.d) { const p = document.createElementNS(SVG_NS, 'path'); p.setAttribute('d', d); svg.append(p); }
+  return svg;
+}
+function drawArt(ctx, name, x, y, size, color) {
+  const a = Object.hasOwn(ARTS, name) ? ARTS[name] : null;
+  if (!a) return;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 100, size / 100);
+  ctx.strokeStyle = color; ctx.lineWidth = ART_STROKE; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const d of a.d) ctx.stroke(new Path2D(d));
+  ctx.restore();
+}
+
 const isPortrait = p => !!p && p.h > p.w * 1.05;
 function autoLayout(next, prev) {
   const n = next.length;
-  if (n === 1 || prev === undefined) return 'hero';
+  if (prev === undefined) return n && next[0] && !isPortrait(next[0]) ? 'full' : 'hero';
+  if (n === 1) return 'hero';
   const pair = isPortrait(next[0]) && isPortrait(next[1]);
-  if (prev === 'grid') return pair ? 'duo' : 'hero';
+  if (prev === 'grid' || prev === 'full') return pair ? 'duo' : 'hero';
   if (prev === 'hero') return pair ? 'duo' : (n >= 4 ? 'grid' : 'duo');
   return pair ? (n >= 4 ? 'grid' : 'duo') : 'hero';
 }
-function paginate(ids, layouts, photos) {
-  const pages = [];
-  let i = 0;
-  while (i < ids.length) {
-    let L = layouts[pages.length];
-    if (typeof L !== 'string' || !Object.hasOwn(LAYOUTS, L)) {
-      L = autoLayout(ids.slice(i, i + 4).map(id => photos.get(id)), pages.length ? pages[pages.length - 1].layout : undefined);
-    }
-    const take = ids.slice(i, i + LAYOUTS[L]);
-    pages.push({ layout: L, ids: take });
-    i += take.length;
+const TEXT_LIMITS = Object.freeze({ eyebrow: 60, title: 80, body: 1200 });
+/** Normaliza uma página guardada (defensivo: nunca confia na forma dos dados). */
+function sanitizePage(p) {
+  if (!p || typeof p !== 'object') return null;
+  const type = typeof p.type === 'string' && Object.hasOwn(LAYOUTS, p.type) ? p.type : null;
+  const out = { id: typeof p.id === 'string' && UID_RE.test(p.id) ? p.id : newId(), type, bg: validColor(p.bg) };
+  if (type === 'text') {
+    out.eyebrow = cleanText(p.eyebrow, TEXT_LIMITS.eyebrow);
+    out.title = cleanText(p.title, TEXT_LIMITS.title);
+    out.body = cleanText(p.body, TEXT_LIMITS.body, true);
+    out.art = typeof p.art === 'string' && Object.hasOwn(ARTS, p.art) ? p.art : null;
   }
-  return pages;
+  return out;
+}
+const blankTextPage = () => ({ id: newId(), type: 'text', bg: null, eyebrow: '', title: '', body: '', art: null });
+
+/** Distribui as fotografias pelas páginas. Devolve páginas com .ids preenchido. */
+function paginate(album, photos) {
+  const ids = album.photoIds;
+  const out = [];
+  let i = 0, prev;
+  for (const pg of album.pages) {
+    if (pg.type === 'text') { out.push({ ...pg, ids: [] }); continue; }
+    if (i >= ids.length) continue;                       // página de fotografias sem fotografias → sai
+    const type = PHOTO_LAYOUTS.includes(pg.type) ? pg.type : autoLayout(ids.slice(i, i + 4).map(id => photos.get(id)), prev);
+    const take = ids.slice(i, i + LAYOUTS[type]);
+    i += take.length; prev = type;
+    out.push({ ...pg, type, ids: take });
+  }
+  while (i < ids.length) {                               // fotografias novas → páginas automáticas no fim
+    const type = autoLayout(ids.slice(i, i + 4).map(id => photos.get(id)), prev);
+    const take = ids.slice(i, i + LAYOUTS[type]);
+    i += take.length; prev = type;
+    out.push({ id: newId(), type, bg: null, ids: take });
+  }
+  return out;
+}
+const storedPage = pg => { const { ids, ...rest } = pg; return sanitizePage(rest); };
+function syncPages(album, pages) {
+  const next = pages.map(storedPage);
+  if (JSON.stringify(next) === JSON.stringify(album.pages)) return false;
+  album.pages = next;
+  return true;
+}
+function clampNum(v, min, max, def) {
+  const n = typeof v === 'number' ? v : parseFloat(v);
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n * 2) / 2)) : def;
+}
+/** Migra e repara um álbum guardado (versões antigas incluídas). Devolve true se mudou. */
+function normalizeAlbum(album, map) {
+  let dirty = false;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const seen = new Set(), ids = [];
+  for (const pid of Array.isArray(album.photoIds) ? album.photoIds : []) if (map.has(pid) && !seen.has(pid)) { seen.add(pid); ids.push(pid); }
+  const orphans = [...map.values()].filter(p => !seen.has(p.id)).sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(p => p.id);
+  if (orphans.length || ids.length !== (Array.isArray(album.photoIds) ? album.photoIds.length : -1)) dirty = true;
+  album.photoIds = ids.concat(orphans);
+  if (!Array.isArray(album.pages)) {                     // álbuns da versão 1: "layouts" → "pages"
+    album.pages = (Array.isArray(album.layouts) ? album.layouts : [])
+      .filter(t => typeof t === 'string' && PHOTO_LAYOUTS.includes(t)).map(type => ({ id: newId(), type, bg: null }));
+    dirty = true;
+  }
+  if ('layouts' in album) { delete album.layouts; dirty = true; }
+  const pages = album.pages.map(sanitizePage).filter(Boolean);
+  if (!same(pages, album.pages)) { album.pages = pages; dirty = true; }
+  if (!Object.hasOwn(FORMATS, album.format)) { album.format = DEFAULT_FORMAT; dirty = true; }
+  const art = typeof album.coverArt === 'string' && Object.hasOwn(ARTS, album.coverArt) ? album.coverArt : null;
+  if (album.coverArt !== art) { album.coverArt = art; dirty = true; }
+  if (album.coverPhotoId && !map.has(album.coverPhotoId)) { album.coverPhotoId = null; dirty = true; }
+  const b = album.back && typeof album.back === 'object' ? album.back : {};
+  const back = {
+    text: cleanText(b.text, 220, true),
+    photoIds: (Array.isArray(b.photoIds) ? b.photoIds : []).filter((id, i, arr) => map.has(id) && arr.indexOf(id) === i).slice(0, 4)
+  };
+  if (!same(back, album.back)) { album.back = back; dirty = true; }
+  const pr = album.print && typeof album.print === 'object' ? album.print : {};
+  const print = { bleed: clampNum(pr.bleed, 0, 10, 3), spine: clampNum(pr.spine, 0, 80, 8), dpi: pr.dpi === 200 ? 200 : 300, paper: pr.paper === 'cream' ? 'cream' : 'white' };
+  if (!same(print, album.print)) { album.print = print; dirty = true; }
+  if (!UID_RE.test(album.uid || '')) { album.uid = newId(); dirty = true; }
+  return dirty;
 }
 
 /* =====================================================================
@@ -1256,7 +1597,7 @@ async function actionSheet(title, items) {
 /* =====================================================================
    9. ESTADO + VISTAS
    ===================================================================== */
-const state = { view: 'library', album: null, photos: new Map(), pages: [], pageIdx: 0, lazy: null, libLazy: null, opening: false };
+const state = { view: 'library', album: null, photos: new Map(), pages: [], pageIdx: 0, backIdx: -1, lazy: null, libLazy: null, opening: false, orgRender: null };
 
 /* ---------- Configuração do apoio (lida do bloco JSON no topo do ficheiro) ---------- */
 const COINS = Object.freeze([
@@ -1335,13 +1676,15 @@ function showView(name) {
 /* ---------- Capa ---------- */
 function buildCover(album, { size = 'card', lazy = null, kind = 'thumb' } = {}) {
   const hasPhoto = !!(lazy && album.coverPhotoId && Array.isArray(album.photoIds) && album.photoIds.includes(album.coverPhotoId));
+  const art = !hasPhoto && typeof album.coverArt === 'string' && Object.hasOwn(ARTS, album.coverArt) ? album.coverArt : null;
   const inner = h('span', { class: 'cover-in' },
     h('span', { class: 'cover-eyebrow' }),
     hasPhoto ? h('span', { class: 'cover-photo' }, lazyImg(album.coverPhotoId, kind, lazy)) : null,
+    art ? h('span', { class: 'cover-art' }, artSvg(art)) : null,
     h('span', { class: 'cover-title' }),
     h('span', { class: 'cover-rule', 'aria-hidden': 'true' }),
     h('span', { class: 'cover-dates' }));
-  const el = h('span', { class: `cover cover-${size}${hasPhoto ? ' has-photo' : ''}` }, inner);
+  const el = h('span', { class: `cover cover-${size}${hasPhoto ? ' has-photo' : ''}${art ? ' has-art' : ''}` }, inner);
   fillCover(el, album, size);
   return el;
 }
@@ -1393,29 +1736,21 @@ async function openAlbum(id, { push = true } = {}) {
     if (!album) { toast('Álbum não encontrado.'); if (!push) showLibrary(); return; }
     const metas = await DB.photosOf(id);
     const map = new Map(metas.map(p => [p.id, p]));
-    // Auto-reparação: ids sem foto saem, fotos órfãs (ex.: importação interrompida) entram no fim.
-    const seen = new Set(), ids = [];
-    for (const pid of Array.isArray(album.photoIds) ? album.photoIds : []) if (map.has(pid) && !seen.has(pid)) { seen.add(pid); ids.push(pid); }
-    const orphans = metas.filter(p => !seen.has(p.id)).sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(p => p.id);
-    let dirty = orphans.length > 0 || ids.length !== (album.photoIds || []).length;
-    album.photoIds = ids.concat(orphans);
-    if (!Array.isArray(album.layouts)) { album.layouts = []; dirty = true; }
-    if (album.coverPhotoId && !map.has(album.coverPhotoId)) { album.coverPhotoId = null; dirty = true; }
-    if (!UID_RE.test(album.uid || '')) { album.uid = newId(); dirty = true; }
-    if (dirty) await DB.putAlbum(album).catch(() => {});
+    if (normalizeAlbum(album, map)) await DB.putAlbum(album).catch(() => {});
     if (state.libLazy) { state.libLazy.destroy(); state.libLazy = null; }
     blobCache.clear();
     state.album = album;
     state.photos = map;
     if (push) history.pushState({ view: 'album', id, sheets: [] }, '');
     showView('album');
-    renderReader({ page: album.photoIds.length ? 0 : 1 });
+    renderReader({ page: album.photoIds.length || album.pages.length ? 0 : 1 });
     if (album.photoIds.length) {
       let seenHint = false;
       try { seenHint = localStorage.getItem('folio.hint') === '1'; localStorage.setItem('folio.hint', '1'); } catch (_) {}
       if (!seenHint) toast('Desliza para virar a página. Toca numa fotografia para a legendar.', 5200);
     }
   } catch (e) {
+    console.error(e);
     notify('Não foi possível abrir o álbum', explain(e, 'Ocorreu um erro ao ler o armazenamento local.'));
   } finally { state.opening = false; }
 }
@@ -1423,27 +1758,28 @@ function leaveReader() {
   if (history.state && history.state.view === 'album') history.back();
   else showLibrary();
 }
-function renderReader({ page = 0, pid = null } = {}) {
+function renderReader({ page = 0, pid = null, pageId = null } = {}) {
   const album = state.album;
   if (!album) return;
   const reader = $('#view-reader'), track = $('#track');
   if (state.lazy) state.lazy.destroy();
   state.lazy = new Lazy(track, '0px 100% 0px 100%');
-  const pages = paginate(album.photoIds, album.layouts, state.photos);
+  const pages = paginate(album, state.photos);
   state.pages = pages;
-  const norm = pages.map(p => p.layout);
-  if (norm.length !== album.layouts.length || norm.some((l, i) => l !== album.layouts[i])) {
-    album.layouts = norm;
-    DB.putAlbum(album).catch(() => {});
-  }
+  if (syncPages(album, pages)) DB.putAlbum(album).catch(() => {});
   reader.style.setProperty('--on-cover', onColor(validColor(album.color) || DEFAULT_COLOR));
   $('#reader-title').textContent = album.title;
   const els = [coverPage(album)];
-  pages.forEach((pg, i) => els.push(photoPage(pg, i)));
-  els.push(pages.length ? endPage(album, pages.length) : emptyPage());
+  pages.forEach((pg, i) => els.push(pageEl(pg, i)));
+  state.backIdx = -1;
+  if (pages.length) {
+    state.backIdx = els.length;
+    els.push(backCoverPage(album), endPage(album, pages.length));
+  } else els.push(emptyPage());
   track.replaceChildren(...els);
   let idx = page;
   if (pid) { const k = pages.findIndex(pg => pg.ids.includes(pid)); if (k >= 0) idx = k + 1; }
+  if (pageId) { const k = pages.findIndex(pg => pg.id === pageId); if (k >= 0) idx = k + 1; }
   idx = Math.max(0, Math.min(idx, els.length - 1));
   state.pageIdx = idx;
   track.scrollLeft = idx * track.clientWidth;
@@ -1456,7 +1792,7 @@ function updatePage(force = false) {
   if (!force && idx === state.pageIdx) return;
   state.pageIdx = idx;
   $('#progress-bar').style.width = total > 1 ? (idx / (total - 1) * 100) + '%' : '0%';
-  const onCover = idx === 0;
+  const onCover = idx === 0 || idx === state.backIdx;
   $('#view-reader').classList.toggle('on-cover', onCover);
   setTheme(onCover && state.album ? state.album.color : PAPER);
   $('#nav-prev').disabled = idx === 0;
@@ -1476,6 +1812,28 @@ function coverPage(album) {
   page.append(cover);
   return page;
 }
+function backCoverPage(album) {
+  const color = validColor(album.color) || DEFAULT_COLOR;
+  const page = h('section', { class: 'page page-back', 'aria-label': 'Contracapa' });
+  page.style.backgroundColor = color;
+  page.style.color = onColor(color);
+  const ids = album.back.photoIds.filter(id => state.photos.has(id)).slice(0, 4);
+  page.append(h('button', { type: 'button', class: 'back-in', 'aria-label': 'Editar contracapa', onclick: () => editAlbum(state.album, { focus: 'back' }) },
+    h('span', { class: 'back-text', text: album.back.text || '' }),
+    ids.length ? h('span', { class: `back-grid n${ids.length}` }, ids.map(id => h('span', { class: 'back-cell' }, lazyImg(id, 'thumb', state.lazy)))) : null,
+    h('span', { class: 'back-foot' }, h('span', { class: 'back-rule' }), h('span', { class: 'back-title', text: album.title || '' }))));
+  return page;
+}
+/** Cores do texto de uma página conforme o fundo. */
+function paintPageBg(el, bg) {
+  const c = validColor(bg);
+  if (!c) return;
+  const on = onColor(c), rgb = on === '#1d1c1a' ? '29,28,26' : '244,241,234';
+  el.style.backgroundColor = c;
+  el.style.setProperty('--pg-ink', on);
+  el.style.setProperty('--pg-ink2', `rgba(${rgb},.85)`);
+  el.style.setProperty('--pg-muted', `rgba(${rgb},.6)`);
+}
 const ratio = p => { const r = p.w / p.h; return Number.isFinite(r) && r > 0 ? Math.min(Math.max(r, 0.2), 5) : 1; };
 function captionEl(p) {
   if (!p.caption && !p.date) return null;
@@ -1490,14 +1848,35 @@ function figure(p) {
     h('button', { type: 'button', class: 'fig-btn', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) }, img),
     captionEl(p));
 }
-function photoPage(pg, i) {
+function textBlock(pg) {
+  const empty = !pg.title && !pg.body && !pg.eyebrow && !pg.art;
+  return h('button', { type: 'button', class: 'textpage' + (empty ? ' is-empty' : ''), 'aria-label': 'Editar página de texto', onclick: () => editPage(pg.id) },
+    pg.art ? artSvg(pg.art, 'art tp-art') : null,
+    pg.eyebrow ? h('span', { class: 'tp-eyebrow', text: pg.eyebrow }) : null,
+    pg.title ? h('span', { class: 'tp-title', text: pg.title }) : null,
+    (pg.title || pg.eyebrow) && pg.body ? h('span', { class: 'tp-rule', 'aria-hidden': 'true' }) : null,
+    pg.body ? h('span', { class: 'tp-body', text: pg.body }) : null,
+    empty ? h('span', { class: 'tp-hint', text: 'Página em branco — toca para escrever' }) : null);
+}
+function pageEl(pg, i) {
+  const section = h('section', { class: 'page page-' + pg.type, 'aria-label': `Página ${i + 1}` });
+  paintPageBg(section, pg.bg);
   const photos = pg.ids.map(id => state.photos.get(id)).filter(Boolean);
-  let body;
-  if (pg.layout === 'hero' || photos.length === 1) {
-    body = h('div', { class: 'lay lay-hero' }, figure(photos[0]));
-  } else if (pg.layout === 'duo') {
+  if (pg.type === 'text') {
+    section.append(textBlock(pg));
+  } else if (pg.type === 'full' && photos.length) {
+    const p = photos[0];
+    section.append(h('button', { type: 'button', class: 'full-btn', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
+      lazyImg(p.id, 'full', state.lazy, { class: 'full-img', alt: p.caption || 'Fotografia' })));
+    if (p.caption || p.date) section.append(h('div', { class: 'full-cap' },
+      p.caption ? h('p', { class: 'cap-text', text: p.caption }) : null,
+      p.date ? h('p', { class: 'cap-date', text: fmtDate(p.date) }) : null));
+    return section;                                       // página inteira: sem número
+  } else if (pg.type === 'hero' || photos.length === 1) {
+    section.append(h('div', { class: 'lay lay-hero' }, figure(photos[0])));
+  } else if (pg.type === 'duo') {
     const side = photos.every(isPortrait);
-    body = h('div', { class: 'lay ' + (side ? 'lay-side' : 'lay-stack') }, photos.map(figure));
+    section.append(h('div', { class: 'lay ' + (side ? 'lay-side' : 'lay-stack') }, photos.map(figure)));
   } else {
     const cells = h('div', { class: `cells n${photos.length}` }, photos.map((p, k) =>
       h('button', { type: 'button', class: 'cell', 'aria-label': `Editar fotografia ${k + 1}`, onclick: () => editPhoto(p.id) },
@@ -1507,9 +1886,10 @@ function photoPage(pg, i) {
       ? h('li', null, h('span', { class: 'n', text: String(k + 1) }),
           h('div', null, p.caption ? h('p', { class: 't', text: p.caption }) : null, p.date ? h('p', { class: 'd', text: fmtDate(p.date) }) : null))
       : null).filter(Boolean);
-    body = h('div', { class: 'lay lay-grid' }, cells, items.length ? h('ol', { class: 'plates' }, items) : null);
+    section.append(h('div', { class: 'lay lay-grid' }, cells, items.length ? h('ol', { class: 'plates' }, items) : null));
   }
-  return h('section', { class: 'page', 'aria-label': `Página ${i + 1}` }, body, h('p', { class: 'folio', text: String(i + 1) }));
+  section.append(h('p', { class: 'folio', text: String(i + 1) }));
+  return section;
 }
 const pickPhotos = () => $('#file-photos').click();
 function endPage(album, nPages) {
@@ -1523,6 +1903,7 @@ function endPage(album, nPages) {
       h('p', { class: 'muted', text: `${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${plural(nPages, 'página', 'páginas')}` }),
       h('div', { class: 'end-actions' },
         h('button', { type: 'button', class: 'btn', onclick: pickPhotos }, icon('image'), 'Adicionar fotografias'),
+        h('button', { type: 'button', class: 'btn', onclick: () => printDialog() }, icon('print'), 'Imprimir para gráfica'),
         h('button', { type: 'button', class: 'btn', onclick: () => exportAlbum(state.album) }, icon('share'), 'Exportar para partilha')),
       h('p', { class: 'local' }, icon('lock'), 'Guardado apenas neste telemóvel')));
 }
@@ -1537,24 +1918,60 @@ function emptyPage() {
 }
 
 /* =====================================================================
-   10. EDIÇÃO — álbum, fotografia, paginação
+   10. EDIÇÃO — álbum, capa e contracapa, fotografia, páginas
    ===================================================================== */
 async function saveAlbum(album) {
   album.updatedAt = Date.now();
   try { await DB.putAlbum(album); return true; }
   catch (e) { toast(explain(e, 'Não foi possível guardar as alterações.')); return false; }
 }
+/** Botões de seleção única (formato, layout, resolução…). */
+function segmented(container, options, current, onPick) {
+  container.replaceChildren(...options.map(([v, label]) => h('button', {
+    type: 'button', 'aria-pressed': String(v === current),
+    onclick: e => {
+      container.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget)));
+      onPick(v);
+    }
+  }, label)));
+}
+/** Paleta de cores (com "Papel" e "Branco" opcionais) + cor personalizada. */
+function swatchPicker(container, value, onPick, { withPaper = false } = {}) {
+  let current = validColor(value);
+  const opts = (withPaper ? [[null, 'Papel'], ['#ffffff', 'Branco']] : []).concat(COLORS);
+  const picker = h('input', { type: 'color', 'aria-label': 'Escolher outra cor', value: current || DEFAULT_COLOR });
+  const custom = h('label', { class: 'swatch swatch-custom', title: 'Outra cor' }, picker);
+  const mark = () => {
+    let known = false;
+    container.querySelectorAll('button[data-color]').forEach(b => {
+      const on = (b.dataset.color || null) === current;
+      if (on) known = true;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    custom.classList.toggle('on', !known);
+  };
+  picker.addEventListener('input', () => { const c = validColor(picker.value); if (c) { current = c; mark(); onPick(c); } });
+  container.replaceChildren(...opts.map(([hex, name]) => {
+    const b = h('button', { type: 'button', class: 'swatch' + (hex ? '' : ' swatch-paper'), 'data-color': hex || '', 'aria-label': name, title: name,
+      onclick: () => { current = hex; mark(); onPick(hex); } });
+    if (hex) b.style.setProperty('--sw', hex);
+    return b;
+  }), custom);
+  mark();
+}
 
-async function editAlbum(album) {
+async function editAlbum(album, { focus = null } = {}) {
   const isNew = !album;
   const d = $('#dlg-album');
   const draft = isNew
-    ? { title: '', subtitle: '', startDate: null, endDate: null, color: DEFAULT_COLOR, coverPhotoId: null, photoIds: [] }
-    : { ...album };
-  $('#al-heading').textContent = isNew ? 'Novo álbum' : 'Capa e detalhes';
-  const fTitle = $('#al-title'), fSub = $('#al-subtitle'), fStart = $('#al-start'), fEnd = $('#al-end');
+    ? { title: '', subtitle: '', startDate: null, endDate: null, color: DEFAULT_COLOR, coverPhotoId: null, coverArt: null, format: DEFAULT_FORMAT, back: { text: '', photoIds: [] }, photoIds: [] }
+    : { ...album, back: { text: album.back.text, photoIds: album.back.photoIds.slice() } };
+  $('#al-heading').textContent = isNew ? 'Novo álbum' : 'Capa e contracapa';
+  const fTitle = $('#al-title'), fSub = $('#al-subtitle'), fStart = $('#al-start'), fEnd = $('#al-end'), fBack = $('#al-back-text');
   fTitle.value = draft.title || ''; fSub.value = draft.subtitle || '';
   fStart.value = draft.startDate || ''; fEnd.value = draft.endDate || '';
+  fBack.value = draft.back.text || '';
   $('#al-delete').hidden = isNew;
   $('#al-delete').onclick = () => d.close('delete');
 
@@ -1564,60 +1981,86 @@ async function editAlbum(album) {
   const readDraft = () => {
     draft.title = cleanText(fTitle.value, 120); draft.subtitle = cleanText(fSub.value, 160);
     draft.startDate = validDate(fStart.value); draft.endDate = validDate(fEnd.value);
+    draft.back.text = cleanText(fBack.value, 220, true);
   };
   const rebuild = () => { readDraft(); preview = buildCover(draft, { size: 'card', lazy }); previewBox.replaceChildren(preview); };
   const refresh = () => { readDraft(); fillCover(preview, draft); };
   fTitle.oninput = fSub.oninput = fStart.oninput = fEnd.oninput = refresh;
 
-  const sw = $('#al-colors');
-  const markColor = () => {
-    let known = false;
-    sw.querySelectorAll('[data-color]').forEach(b => { const on = b.dataset.color === draft.color; known = known || on; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-    custom.classList.toggle('on', !known);
-  };
-  const picker = h('input', { type: 'color', 'aria-label': 'Escolher outra cor', value: validColor(draft.color) || DEFAULT_COLOR });
-  picker.addEventListener('input', () => { const c = validColor(picker.value); if (c) { draft.color = c; markColor(); refresh(); } });
-  const custom = h('label', { class: 'swatch swatch-custom', title: 'Outra cor' }, picker);
-  sw.replaceChildren(...COLORS.map(([hex, name]) => {
-    const b = h('button', { type: 'button', class: 'swatch', 'data-color': hex, 'aria-label': name, title: name, onclick: () => { draft.color = hex; markColor(); refresh(); } });
-    b.style.setProperty('--sw', hex);
-    return b;
-  }), custom);
+  swatchPicker($('#al-colors'), draft.color, c => { draft.color = c; refresh(); });
+  segmented($('#al-format'), Object.entries(FORMATS).map(([k, f]) => [k, f.short]), draft.format, v => { draft.format = v; });
 
+  // Imagem da capa: só cor, uma ilustração ou uma fotografia do álbum
   const pick = $('#al-pick');
-  let pickLazy = null;
-  pick.replaceChildren();
-  if (!isNew && album.photoIds.length) {
-    $('#al-cover-field').hidden = false;
-    pickLazy = new Lazy(pick, '0px 300px');
-    const mark = () => pick.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.pid || null) === (draft.coverPhotoId || null))));
-    pick.append(h('button', { type: 'button', class: 'none', onclick: () => { draft.coverPhotoId = null; mark(); rebuild(); } }, 'Só cor'));
-    for (const pid of album.photoIds) {
-      pick.append(h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Usar esta fotografia na capa', onclick: () => { draft.coverPhotoId = pid; mark(); rebuild(); } }, lazyImg(pid, 'thumb', pickLazy)));
-    }
-    mark();
-  } else $('#al-cover-field').hidden = true;
+  const pickLazy = new Lazy(pick, '0px 300px');
+  const markCover = () => pick.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.pid ? b.dataset.pid === draft.coverPhotoId : b.dataset.art ? !draft.coverPhotoId && b.dataset.art === draft.coverArt : !draft.coverPhotoId && !draft.coverArt;
+    b.setAttribute('aria-pressed', String(on));
+  });
+  pick.replaceChildren(
+    h('button', { type: 'button', class: 'none', onclick: () => { draft.coverPhotoId = null; draft.coverArt = null; markCover(); rebuild(); } }, 'Só cor'),
+    ...Object.entries(ARTS).map(([key, a]) => h('button', { type: 'button', class: 'pick-art-btn', 'data-art': key, 'aria-label': 'Ilustração: ' + a.name, title: a.name,
+      onclick: () => { draft.coverPhotoId = null; draft.coverArt = key; markCover(); rebuild(); } }, artSvg(key))),
+    ...(isNew ? [] : album.photoIds.map(pid => h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Usar esta fotografia na capa',
+      onclick: () => { draft.coverPhotoId = pid; draft.coverArt = null; markCover(); rebuild(); } }, lazyImg(pid, 'thumb', pickLazy)))));
+  markCover();
 
-  rebuild(); markColor();
-  const result = await openSheet(d);
-  lazy.destroy(); if (pickLazy) pickLazy.destroy();
-  previewBox.replaceChildren(); pick.replaceChildren(); sw.replaceChildren();
+  // Contracapa: até 4 fotografias
+  const backPick = $('#al-back-pick');
+  let backLazy = null;
+  backPick.replaceChildren();
+  const markBack = () => backPick.querySelectorAll('button').forEach(b => {
+    const k = draft.back.photoIds.indexOf(b.dataset.pid);
+    b.setAttribute('aria-pressed', String(k >= 0));
+    const badge = b.querySelector('.pick-n');
+    badge.textContent = k >= 0 ? String(k + 1) : '';
+    badge.hidden = k < 0;
+  });
+  if (!isNew && album.photoIds.length) {
+    $('#al-back-field').hidden = false;
+    backLazy = new Lazy(backPick, '0px 300px');
+    for (const pid of album.photoIds) {
+      backPick.append(h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Fotografia da contracapa', onclick: () => {
+        const k = draft.back.photoIds.indexOf(pid);
+        if (k >= 0) draft.back.photoIds.splice(k, 1);
+        else if (draft.back.photoIds.length >= 4) { toast('A contracapa leva até 4 fotografias.'); return; }
+        else draft.back.photoIds.push(pid);
+        markBack();
+      } }, lazyImg(pid, 'thumb', backLazy), h('span', { class: 'pick-n', hidden: true })));
+    }
+    markBack();
+  } else $('#al-back-field').hidden = true;
+
+  rebuild();
+  const pending = openSheet(d);
+  if (focus === 'back') requestAnimationFrame(() => fBack.scrollIntoView({ block: 'center' }));
+  const result = await pending;
+  lazy.destroy(); pickLazy.destroy(); if (backLazy) backLazy.destroy();
+  previewBox.replaceChildren(); pick.replaceChildren(); backPick.replaceChildren(); $('#al-colors').replaceChildren();
   fTitle.oninput = fSub.oninput = fStart.oninput = fEnd.oninput = null;
 
   if (result === 'save') {
     readDraft();
     let { startDate, endDate } = draft;
     if (startDate && endDate && startDate > endDate) [startDate, endDate] = [endDate, startDate];
-    const fields = { title: draft.title || 'Sem título', subtitle: draft.subtitle, startDate, endDate, color: validColor(draft.color) || DEFAULT_COLOR };
+    const fields = {
+      title: draft.title || 'Sem título', subtitle: draft.subtitle, startDate, endDate,
+      color: validColor(draft.color) || DEFAULT_COLOR,
+      coverArt: Object.hasOwn(ARTS, draft.coverArt || '') ? draft.coverArt : null,
+      format: Object.hasOwn(FORMATS, draft.format) ? draft.format : DEFAULT_FORMAT
+    };
     if (isNew) {
       const now = Date.now();
-      const a = { id: newId(), uid: newId(), ...fields, coverPhotoId: null, photoIds: [], layouts: [], createdAt: now, updatedAt: now };
+      const a = { id: newId(), uid: newId(), ...fields, coverPhotoId: null, back: { text: draft.back.text, photoIds: [] }, photoIds: [], pages: [], createdAt: now, updatedAt: now };
       try { await DB.putAlbum(a); } catch (e) { notify('Não foi possível criar o álbum', explain(e, 'Erro ao gravar no armazenamento local.')); return; }
       requestPersistence();
       await openAlbum(a.id);
     } else {
-      Object.assign(album, fields, { coverPhotoId: album.photoIds.includes(draft.coverPhotoId) ? draft.coverPhotoId : null });
-      if (await saveAlbum(album)) { renderReader({ page: 0 }); toast('Capa atualizada.'); }
+      Object.assign(album, fields, {
+        coverPhotoId: album.photoIds.includes(draft.coverPhotoId) ? draft.coverPhotoId : null,
+        back: { text: draft.back.text, photoIds: draft.back.photoIds.filter(id => album.photoIds.includes(id)).slice(0, 4) }
+      });
+      if (await saveAlbum(album)) { renderReader({ page: focus === 'back' ? state.backIdx : 0 }); toast('Capa e contracapa atualizadas.'); }
     }
   } else if (result === 'delete') await deleteAlbumFlow(album);
 }
@@ -1650,7 +2093,7 @@ async function editPhoto(pid, { inOrganize = false } = {}) {
   const isCover = album.coverPhotoId === pid;
   $('#ph-cover').disabled = isCover;
   $('#ph-cover').textContent = isCover ? 'É a fotografia da capa' : 'Usar na capa';
-  for (const [sel, val] of [['#ph-prev', 'prev'], ['#ph-next', 'next'], ['#ph-cover', 'cover'], ['#ph-delete', 'delete']]) $(sel).onclick = () => d.close(val);
+  for (const [sel, val] of [['#ph-prev', 'prev'], ['#ph-next', 'next'], ['#ph-cover', 'cover'], ['#ph-delete', 'delete'], ['#ph-page', 'page']]) $(sel).onclick = () => d.close(val);
   const pending = openSheet(d);
   getBlob(pid, 'full').then(b => { if (d.open) { url = URL.createObjectURL(b); img.src = url; } }).catch(() => {});
   const r = await pending;
@@ -1671,7 +2114,7 @@ async function editPhoto(pid, { inOrganize = false } = {}) {
     const j = idx + (r === 'prev' ? -1 : 1);
     if (j >= 0 && j < n) { [album.photoIds[idx], album.photoIds[j]] = [album.photoIds[j], album.photoIds[idx]]; await saveAlbum(album); changed = true; }
   } else if (r === 'cover') {
-    album.coverPhotoId = pid; await saveAlbum(album); changed = true; toast('Capa atualizada.');
+    album.coverPhotoId = pid; album.coverArt = null; await saveAlbum(album); changed = true; toast('Capa atualizada.');
   } else if (r === 'delete') {
     const ok = await ask({ title: 'Remover esta fotografia?', text: 'Será apagada deste telemóvel. Esta ação não pode ser anulada.', ok: 'Remover', danger: true });
     if (ok === 'ok') {
@@ -1681,12 +2124,17 @@ async function editPhoto(pid, { inOrganize = false } = {}) {
     }
   }
   if (changed && !inOrganize) renderReader({ page: state.pageIdx, pid: focus });
+  if (r === 'page') {
+    const pg = state.pages.find(x => x.ids.includes(pid));
+    if (pg) return (await editPage(pg.id)) || changed;
+  }
   return changed;
 }
 async function removePhoto(pid) {
   const album = state.album;
   album.photoIds = album.photoIds.filter(x => x !== pid);
   if (album.coverPhotoId === pid) album.coverPhotoId = null;
+  album.back.photoIds = album.back.photoIds.filter(x => x !== pid);
   album.updatedAt = Date.now();
   await DB.putAlbum(album);
   await DB.deletePhotos([pid]);
@@ -1694,45 +2142,151 @@ async function removePhoto(pid) {
   blobCache.delete(pid);
 }
 
+/* ---------- Página (layout, fundo, texto) ---------- */
+function afterPagesChanged(focusPageId) {
+  if (state.orgRender) state.orgRender();          // organizador aberto: atualiza-o (o leitor atualiza ao fechar)
+  else renderReader({ page: state.pageIdx, pageId: focusPageId });
+}
+async function editPage(pageId) {
+  const album = state.album;
+  if (!album) return false;
+  const idx = album.pages.findIndex(p => p.id === pageId);
+  if (idx < 0) return false;
+  const stored = album.pages[idx];
+  const shown = state.pages.find(p => p.id === pageId);
+  const num = shown ? state.pages.indexOf(shown) + 1 : idx + 1;
+  const d = $('#dlg-page');
+  const draft = {
+    type: shown ? shown.type : (stored.type || 'hero'), bg: stored.bg || null,
+    eyebrow: stored.eyebrow || '', title: stored.title || '', body: stored.body || '', art: stored.art || null
+  };
+  const isText = stored.type === 'text';
+  $('#pg-heading').textContent = `Página ${num}`;
+  const showFields = () => { $('#pg-text-fields').hidden = draft.type !== 'text'; };
+  segmented($('#pg-layout'), Object.keys(LAYOUTS).map(k => [k, LAYOUT_NAMES[k]]), draft.type, v => { draft.type = v; showFields(); });
+  swatchPicker($('#pg-bg'), draft.bg, c => { draft.bg = c; }, { withPaper: true });
+  $('#pg-eyebrow').value = draft.eyebrow; $('#pg-title').value = draft.title; $('#pg-body').value = draft.body;
+  const artBox = $('#pg-art');
+  const markArt = () => artBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.art || null) === draft.art)));
+  artBox.replaceChildren(
+    h('button', { type: 'button', class: 'none', 'data-art': '', onclick: () => { draft.art = null; markArt(); } }, 'Nenhuma'),
+    ...Object.entries(ARTS).map(([key, a]) => h('button', { type: 'button', class: 'pick-art-btn', 'data-art': key, 'aria-label': a.name, title: a.name,
+      onclick: () => { draft.art = key; markArt(); } }, artSvg(key))));
+  markArt();
+  // Fotografias desta página (toca para legendar ou mudar de posição)
+  const thumbs = $('#pg-photos');
+  const tLazy = new Lazy(thumbs, '0px 200px');
+  const ids = shown ? shown.ids : [];
+  thumbs.replaceChildren(...ids.map(pid => h('button', { type: 'button', class: 'thumb', 'aria-label': 'Editar fotografia', onclick: () => d.close('photo:' + pid) }, lazyImg(pid, 'thumb', tLazy))));
+  $('#pg-photos-field').hidden = !ids.length;
+  $('#pg-prev').hidden = $('#pg-next').hidden = $('#pg-delete').hidden = !isText;
+  $('#pg-prev').disabled = idx === 0;
+  $('#pg-next').disabled = idx >= album.pages.length - 1;
+  for (const [sel, val] of [['#pg-prev', 'prev'], ['#pg-next', 'next'], ['#pg-insert', 'insert'], ['#pg-delete', 'delete']]) $(sel).onclick = () => d.close(val);
+  showFields();
+  const r = await openSheet(d);
+  tLazy.destroy(); thumbs.replaceChildren(); artBox.replaceChildren(); $('#pg-bg').replaceChildren();
+  if (!r) return false;
+  if (r.startsWith('photo:')) return editPhoto(r.slice(6), { inOrganize: !!state.orgRender });
+  if (r === 'delete') {
+    const ok = await ask({ title: 'Apagar esta página?', text: 'O texto desta página será apagado. As fotografias não são afetadas.', ok: 'Apagar', danger: true });
+    if (ok !== 'ok') return false;
+    album.pages.splice(idx, 1);
+    await saveAlbum(album);
+    afterPagesChanged(null);
+    toast('Página apagada.');
+    return true;
+  }
+  const next = { id: stored.id, type: draft.type, bg: validColor(draft.bg) };
+  if (draft.type === 'text') Object.assign(next, {
+    eyebrow: cleanText($('#pg-eyebrow').value, TEXT_LIMITS.eyebrow), title: cleanText($('#pg-title').value, TEXT_LIMITS.title),
+    body: cleanText($('#pg-body').value, TEXT_LIMITS.body, true), art: draft.art
+  });
+  album.pages[idx] = sanitizePage(next);
+  let focusId = stored.id, newId_ = null;
+  if (r === 'prev' || r === 'next') {
+    const j = idx + (r === 'prev' ? -1 : 1);
+    if (j >= 0 && j < album.pages.length) [album.pages[idx], album.pages[j]] = [album.pages[j], album.pages[idx]];
+  } else if (r === 'insert') {
+    const np = blankTextPage();
+    album.pages.splice(idx + 1, 0, np);
+    focusId = newId_ = np.id;
+  }
+  await saveAlbum(album);
+  afterPagesChanged(focusId);
+  if (newId_) { toast('Página de texto acrescentada.'); await editPage(newId_); }
+  return true;
+}
+
+/* ---------- Organizador em páginas duplas ---------- */
+function miniPage(pg, num, lazy) {
+  const el = h('button', { type: 'button', class: `mini t-${pg.type}`, 'aria-label': `Página ${num}: ${LAYOUT_NAMES[pg.type] || ''}`, onclick: () => editPage(pg.id) });
+  const bg = validColor(pg.bg);
+  if (bg) { el.style.backgroundColor = bg; el.style.color = onColor(bg); }
+  const photos = pg.ids.map(id => state.photos.get(id)).filter(Boolean);
+  const im = (p, cls) => lazyImg(p.id, 'thumb', lazy, { class: cls });
+  if (pg.type === 'text') {
+    el.append(h('span', { class: 'mini-tx' }, pg.art ? artSvg(pg.art) : null,
+      h('span', { class: 'mini-title', text: pg.title || pg.eyebrow || (pg.body ? '¶' : '') })));
+  } else if (pg.type === 'full' && photos.length) el.append(im(photos[0], 'mini-cover'));
+  else if (pg.type === 'hero' || photos.length === 1) el.append(h('span', { class: 'mini-box' }, im(photos[0], 'mini-contain')));
+  else if (pg.type === 'duo') el.append(h('span', { class: 'mini-duo' + (photos.every(isPortrait) ? ' side' : '') }, photos.map(p => im(p, 'mini-contain'))));
+  else el.append(h('span', { class: `mini-grid n${photos.length}` }, photos.map(p => h('span', null, im(p, 'mini-cover')))));
+  el.append(h('span', { class: 'mini-num', text: String(num) }));
+  return el;
+}
 async function organize() {
   const album = state.album;
-  if (!album || !album.photoIds.length) return;
+  if (!album) return;
   const d = $('#dlg-organize'), list = $('#org-list'), body = $('#org-body');
   let lazy = null;
-  const persist = () => saveAlbum(album);
-  const setLayout = async (i, L) => {
-    if (album.layouts[i] === L) return;
-    const layouts = album.layouts.slice();
-    layouts[i] = L;
-    album.layouts = layouts;
-    await persist(); render();
-  };
   const render = () => {
     const keep = body.scrollTop;
     if (lazy) lazy.destroy();
     lazy = new Lazy(body, '300px 0px');
-    const pages = paginate(album.photoIds, album.layouts, state.photos);
-    album.layouts = pages.map(pg => pg.layout);
-    $('#org-summary').textContent = `${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${plural(pages.length, 'página', 'páginas')}`;
-    list.replaceChildren(...pages.map((pg, i) => h('li', { class: 'org-row' },
-      h('div', { class: 'org-head' },
-        h('span', { class: 'org-num', text: `Página ${i + 1}` }),
-        h('div', { class: 'seg', role: 'group', 'aria-label': `Layout da página ${i + 1}` },
-          Object.keys(LAYOUTS).map(L => h('button', { type: 'button', 'aria-pressed': String(pg.layout === L), onclick: () => setLayout(i, L) }, LAYOUT_NAMES[L])))),
-      h('div', { class: 'thumbs' }, pg.ids.map(pid =>
-        h('button', { type: 'button', class: 'thumb', 'aria-label': 'Editar fotografia', onclick: async () => { if (await editPhoto(pid, { inOrganize: true })) render(); } },
-          lazyImg(pid, 'thumb', lazy)))))));
+    const pages = paginate(album, state.photos);
+    state.pages = pages;
+    if (syncPages(album, pages)) saveAlbum(album);
+    const n = pages.length, fmt = FORMATS[album.format];
+    list.style.setProperty('--fmt', `${fmt.w} / ${fmt.h}`);
+    $('#org-summary').textContent = `${plural(n, 'página', 'páginas')} · ${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${fmt.name}`;
+    const need = Math.max(PRINT_MIN_PAGES, n + (n % 2)) - n;
+    $('#org-print').textContent = need
+      ? `Para imprimir são precisas pelo menos ${PRINT_MIN_PAGES} páginas, em número par: faltam ${need}. Podes acrescentá-las aqui; se não, entram em branco no fim do PDF.`
+      : 'Pronto para imprimir: número de páginas par e acima do mínimo.';
+    const blank = () => h('span', { class: 'mini mini-blank', 'aria-hidden': 'true' });
+    const spreads = n ? [[null, 0]] : [];
+    for (let i = 1; i < n; i += 2) spreads.push([i, i + 1 < n ? i + 1 : null]);
+    list.replaceChildren(...spreads.map(([l, r]) => {
+      const label = l === null ? '1' : r === null ? String(l + 1) : `${l + 1}–${r + 1}`;
+      return h('li', { class: 'spread' },
+        h('span', { class: 'spread-label caps', text: label }),
+        h('div', { class: 'spread-pages' },
+          l === null ? blank() : miniPage(pages[l], l + 1, lazy),
+          r === null ? blank() : miniPage(pages[r], r + 1, lazy)));
+    }));
     body.scrollTop = keep;
   };
-  $('#org-auto').onclick = async () => { album.layouts = []; await persist(); render(); toast('Paginação automática aplicada.'); };
+  $('#org-add').onclick = async () => {
+    album.pages.push(blankTextPage(), blankTextPage());
+    await saveAlbum(album); render();
+    toast('2 páginas acrescentadas no fim. Toca numa delas para escrever ou mudar o fundo.');
+    body.scrollTop = body.scrollHeight;
+  };
+  $('#org-auto').onclick = async () => {
+    album.pages = album.pages.map(p => p.type === 'text' ? p : { ...p, type: null });
+    await saveAlbum(album); render(); toast('Paginação automática aplicada.');
+  };
   $('#org-sort').onclick = async () => {
     const key = id => { const p = state.photos.get(id); return Number.isFinite(p && p.ts) ? p.ts : (p && p.date ? toDate(p.date).getTime() : 9e15); };
     album.photoIds = album.photoIds.slice().sort((a, b) => key(a) - key(b));
-    await persist(); render(); toast('Fotografias ordenadas por data.');
+    await saveAlbum(album); render(); toast('Fotografias ordenadas por data.');
   };
+  state.orgRender = render;
   body.scrollTop = 0;
   render();
   await openSheet(d);
+  state.orgRender = null;
   if (lazy) lazy.destroy();
   list.replaceChildren();
   renderReader({ page: state.pageIdx });
@@ -1817,7 +2371,9 @@ async function exportAlbum(album) {
       album: {
         uid: album.uid, title: album.title, subtitle: album.subtitle || '', startDate: album.startDate || null, endDate: album.endDate || null,
         color: validColor(album.color) || DEFAULT_COLOR, coverIndex: coverIndex >= 0 ? coverIndex : null,
-        layouts: paginate(metas.map(p => p.id), album.layouts, state.photos).map(pg => pg.layout)
+        coverArt: album.coverArt || null, format: album.format,
+        back: { text: album.back.text || '', photoIndexes: album.back.photoIds.map(id => metas.findIndex(p => p.id === id)).filter(i => i >= 0) },
+        pages: paginate(album, state.photos).map(storedPage).map(({ id, ...rest }) => rest)
       },
       photos: metas.map((p, i) => ({ file: `photos/${String(i + 1).padStart(4, '0')}.jpg`, caption: p.caption || '', date: p.date || null, ts: Number.isFinite(p.ts) ? p.ts : null }))
     };
@@ -1916,7 +2472,9 @@ async function importAlbumFile(file) {
     const a = data.album, now = Date.now();
     const album = {
       id: albumId, uid: a.uid, title: a.title, subtitle: a.subtitle, startDate: a.startDate, endDate: a.endDate, color: a.color,
-      coverPhotoId: a.coverIndex !== null ? written[a.coverIndex] : null, photoIds: written.slice(), layouts: a.layouts, createdAt: now, updatedAt: now
+      coverPhotoId: a.coverIndex !== null ? written[a.coverIndex] : null, coverArt: a.coverArt, format: a.format,
+      back: { text: a.back.text, photoIds: a.back.photoIndexes.map(i => written[i]).filter(Boolean) },
+      photoIds: written.slice(), pages: a.pages.map(pg => sanitizePage({ ...pg, id: newId() })).filter(Boolean), createdAt: now, updatedAt: now
     };
     await DB.putAlbum(album);
     if (replace) await DB.deleteAlbum(replace.id).catch(() => {});
@@ -1934,6 +2492,493 @@ async function importAlbumFile(file) {
 }
 
 /* =====================================================================
+   12b. IMPRESSÃO — paginação em mm, desenho em canvas e PDF para gráfica
+   Tudo é calculado em milímetros e desenhado num <canvas> à resolução
+   escolhida. Cada página vira uma imagem JPEG dentro do PDF, com
+   MediaBox/BleedBox (com sangria) e TrimBox (formato final).
+   ===================================================================== */
+const SERIF = '"Cormorant Garamond","EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif","Droid Serif",serif';
+const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+const MPX = 10;                       // px por mm ao medir texto
+let measureCanvas = null;
+const mctx = () => (measureCanvas || (measureCanvas = document.createElement('canvas'))).getContext('2d');
+const fontStr = (f, k) => `${f.italic ? 'italic ' : ''}${f.weight || 400} ${(f.size * k).toFixed(2)}px ${f.family === 'sans' ? SANS : SERIF}`;
+function setLetter(ctx, px) { if ('letterSpacing' in ctx) ctx.letterSpacing = (px > 0 ? px.toFixed(2) : '0') + 'px'; }
+function wrapText(ctx, text, maxW, maxLines) {
+  const lines = [];
+  for (const para of String(text).split('\n')) {
+    const words = para.split(/\s+/).filter(Boolean);
+    if (!words.length) { lines.push(''); continue; }
+    let line = '';
+    for (let w of words) {
+      while (ctx.measureText(w).width > maxW && w.length > 1) {          // palavras enormes partem-se
+        let cut = w.length - 1;
+        while (cut > 1 && ctx.measureText(w.slice(0, cut)).width > maxW) cut--;
+        if (line) { lines.push(line); line = ''; }
+        lines.push(w.slice(0, cut)); w = w.slice(cut);
+      }
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width <= maxW) line = t;
+      else { lines.push(line); line = w; }
+    }
+    lines.push(line);
+  }
+  while (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
+  if (lines.length <= maxLines) return lines;
+  const out = lines.slice(0, Math.max(1, maxLines));
+  let last = out[out.length - 1];
+  while (last && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+  out[out.length - 1] = last.trimEnd() + '…';
+  return out;
+}
+function measureLines(text, f, maxW, maxLines) {
+  const ctx = mctx();
+  ctx.font = fontStr(f, MPX);
+  setLetter(ctx, (f.letter || 0) * MPX);
+  return wrapText(ctx, f.caps ? String(text).toUpperCase() : String(text), maxW * MPX, maxLines);
+}
+const linesOp = (lines, f, x, y, { align = 'left', color = '#000', lineH = 1.3, shadow = false } = {}) => ({ t: 'lines', lines, f, x, y, align, color, lh: f.size * lineH, shadow });
+const blockH = (lines, f, lineH = 1.3) => lines.length ? (lines.length - 1) * f.size * lineH + f.size : 0;
+function inkSet(bg) {
+  const on = onColor(bg), rgb = on === '#1d1c1a' ? '29,28,26' : '244,241,234';
+  return { ink: on, ink2: `rgba(${rgb},0.85)`, muted: `rgba(${rgb},0.55)` };
+}
+const printFonts = s => ({
+  cap: { family: 'serif', italic: true, size: 3.6 * s },
+  date: { family: 'sans', weight: 500, size: 2.0 * s, letter: 0.4 * s, caps: true },
+  folio: { family: 'serif', italic: true, size: 3.0 * s },
+  plate: { family: 'serif', italic: true, size: 3.1 * s },
+  eyebrow: { family: 'sans', weight: 500, size: 2.3 * s, letter: 0.55 * s, caps: true },
+  title: { family: 'serif', size: 9.5 * s },
+  body: { family: 'serif', italic: true, size: 4.1 * s }
+});
+const fitContain = (p, bw, bh) => { const r = ratio(p); let w = bw, hh = bw / r; if (hh > bh) { hh = bh; w = bh * r; } return { w: Math.max(1, w), h: Math.max(1, hh) }; };
+
+/** Paginação de uma página interior, em mm (origem = canto da sangria). */
+function layoutInterior(pg, num, spec) {
+  const { fmt, b, photos, paperBg } = spec;
+  const W = fmt.w, H = fmt.h, S = Math.min(W, H), s = S / 200;
+  const bg = validColor(pg.bg) || paperBg;
+  const ops = [{ t: 'rect', x: 0, y: 0, w: W + 2 * b, h: H + 2 * b, fill: bg }];
+  if (pg.blank) return ops;
+  const ink = inkSet(bg), F = printFonts(s);
+  const right = num % 2 === 1;                          // páginas ímpares ficam à direita
+  const m = { top: 0.08 * S, bottom: 0.11 * S, outer: 0.07 * S, inner: 0.09 * S };
+  const cb = { x: b + (right ? m.inner : m.outer), y: b + m.top, w: W - m.inner - m.outer, h: H - m.top - m.bottom };
+  const list = pg.ids.map(id => photos.get(id)).filter(Boolean);
+  const gap = 4 * s;
+  const capBlock = (p, w, maxLines, colors = ink) => {
+    const lines = p.caption ? measureLines(p.caption, F.cap, w, maxLines) : [];
+    const date = p.date ? fmtDate(p.date) : '';
+    const hLines = blockH(lines, F.cap, 1.32);
+    const dGap = lines.length && date ? 1.8 * s : 0;
+    return {
+      h: hLines + (date ? dGap + F.date.size : 0),
+      emit: (x, y, align = 'left') => [
+        ...(lines.length ? [linesOp(lines, F.cap, x, y, { color: colors.ink2, lineH: 1.32, align })] : []),
+        ...(date ? [linesOp([date], F.date, x, y + hLines + dGap, { color: colors.muted, align })] : [])
+      ]
+    };
+  };
+  const img = (p, x, y, w, hh, mode = 'contain') => ({ t: 'img', pid: p.id, mode, x, y, w, h: hh });
+
+  if (pg.type === 'text') {
+    const cx = cb.x + cb.w / 2, colW = cb.w * 0.86;
+    const parts = [];
+    if (pg.art) { const size = Math.min(cb.w * 0.3, 48 * s); parts.push({ h: size, after: 8 * s, emit: y => [{ t: 'art', name: pg.art, x: cx - size / 2, y, size, color: ink.ink }] }); }
+    if (pg.eyebrow) { const l = measureLines(pg.eyebrow, F.eyebrow, colW, 2); parts.push({ h: blockH(l, F.eyebrow, 1.4), after: 4.5 * s, emit: y => [linesOp(l, F.eyebrow, cx, y, { align: 'center', color: ink.muted, lineH: 1.4 })] }); }
+    if (pg.title) { const l = measureLines(pg.title, F.title, colW, 3); parts.push({ h: blockH(l, F.title, 1.1), after: 0, emit: y => [linesOp(l, F.title, cx, y, { align: 'center', color: ink.ink, lineH: 1.1 })] }); }
+    if ((pg.title || pg.eyebrow) && pg.body) parts.push({ h: 0, before: 7 * s, after: 7 * s, emit: y => [{ t: 'line', x1: cx - 6 * s, x2: cx + 6 * s, y1: y, y2: y, color: ink.muted, width: 0.25 * s }] });
+    if (pg.body) {
+      const used = parts.reduce((a, p) => a + p.h + (p.before || 0) + (p.after || 0), 0);
+      const maxLines = Math.max(1, Math.floor((cb.h - used) / (F.body.size * 1.55)));
+      const l = measureLines(pg.body, F.body, colW, maxLines);
+      parts.push({ h: blockH(l, F.body, 1.55), after: 0, emit: y => [linesOp(l, F.body, cx, y, { align: 'center', color: ink.ink2, lineH: 1.55 })] });
+    }
+    const total = parts.reduce((a, p) => a + p.h + (p.before || 0) + (p.after || 0), 0);
+    let y = cb.y + Math.max(0, (cb.h - total) / 2);
+    for (const p of parts) { y += p.before || 0; ops.push(...p.emit(y)); y += p.h + (p.after || 0); }
+  } else if (!list.length) {
+    return ops;
+  } else if (pg.type === 'full') {
+    const p = list[0];
+    ops.push(img(p, 0, 0, W + 2 * b, H + 2 * b, 'cover'));
+    if (p.caption || p.date) {
+      const white = { ink: '#ffffff', ink2: 'rgba(255,255,255,0.95)', muted: 'rgba(255,255,255,0.8)' };
+      const c = capBlock(p, Math.min(cb.w, 110 * s), 2, white);
+      const y = b + H - m.outer - c.h;
+      ops.push({ t: 'grad', x: 0, y: y - 22 * s, w: W + 2 * b, h: H + 2 * b - (y - 22 * s) });
+      ops.push(...c.emit(cb.x, y));
+    }
+    return ops;                                           // página inteira: sem número
+  } else if (pg.type === 'hero' || list.length === 1) {
+    const p = list[0];
+    let cap = capBlock(p, cb.w, 3);
+    const capGap = cap.h ? 4 * s : 0;
+    let sz = fitContain(p, cb.w, cb.h - cap.h - capGap);
+    cap = capBlock(p, Math.max(sz.w, Math.min(cb.w, 70 * s)), 3);
+    sz = fitContain(p, cb.w, cb.h - cap.h - capGap);
+    const x = cb.x + (cb.w - sz.w) / 2, y = cb.y + (cb.h - (sz.h + capGap + cap.h)) / 2;
+    ops.push(img(p, x, y, sz.w, sz.h), ...cap.emit(x, y + sz.h + capGap));
+  } else if (pg.type === 'duo') {
+    if (list.every(isPortrait) || W > H * 1.1) {          // lado a lado: duas verticais, ou página horizontal
+      const colW = (cb.w - gap * 1.5) / 2;
+      const caps = list.map(p => capBlock(p, colW, 2));
+      const capH = Math.max(...caps.map(c => c.h)), capGap = capH ? 3.5 * s : 0;
+      const sizes = list.map(p => fitContain(p, colW, cb.h - capH - capGap));
+      const y0 = cb.y + (cb.h - (Math.max(...sizes.map(z => z.h)) + capGap + capH)) / 2;
+      list.forEach((p, k) => {
+        const x = cb.x + k * (colW + gap * 1.5) + (colW - sizes[k].w) / 2;
+        ops.push(img(p, x, y0, sizes[k].w, sizes[k].h), ...caps[k].emit(x, y0 + sizes[k].h + capGap));
+      });
+    } else {
+      const capGap = 3 * s;
+      const est = list.map(p => capBlock(p, cb.w, 1));
+      const capsH = est.reduce((a, c) => a + c.h + (c.h ? capGap : 0), 0);
+      const rowH = (cb.h - capsH - gap * 1.5) / 2;
+      const sizes = list.map(p => fitContain(p, cb.w, rowH));
+      let y = cb.y + (cb.h - (sizes.reduce((a, z) => a + z.h, 0) + capsH + gap * 1.5)) / 2;
+      list.forEach((p, k) => {
+        const x = cb.x + (cb.w - sizes[k].w) / 2;
+        ops.push(img(p, x, y, sizes[k].w, sizes[k].h));
+        y += sizes[k].h;
+        if (est[k].h) { y += capGap; ops.push(...capBlock(p, Math.max(sizes[k].w, Math.min(cb.w, 70 * s)), 1).emit(x, y)); y += est[k].h; }
+        y += gap * 1.5;
+      });
+    }
+  } else {                                                 // grelha
+    const n = list.length;
+    const items = list.map((p, k) => ({ p, k })).filter(it => it.p.caption || it.p.date);
+    const lineH = F.plate.size * 1.3;
+    const itemH = it => Math.max(it.p.caption ? lineH : 0, F.plate.size) + (it.p.date ? (it.p.caption ? 1.2 * s : 0) + F.date.size : 0);
+    const platesH = items.length ? 5 * s + items.reduce((a, it) => a + itemH(it) + 2.2 * s, 0) : 0;
+    const side = Math.max(20, Math.min(cb.w, cb.h - platesH));
+    const g = 2 * s, cell = (side - g) / 2;
+    const gridH = n === 2 ? cell : side;
+    const x0 = cb.x + (cb.w - side) / 2, y0 = cb.y + (cb.h - gridH - platesH) / 2;
+    const rects = n === 2 ? [[0, 0, cell, cell], [cell + g, 0, cell, cell]]
+      : n === 3 ? [[0, 0, side, cell], [0, cell + g, cell, cell], [cell + g, cell + g, cell, cell]]
+      : [[0, 0, cell, cell], [cell + g, 0, cell, cell], [0, cell + g, cell, cell], [cell + g, cell + g, cell, cell]];
+    list.forEach((p, k) => {
+      const [rx, ry, rw, rh] = rects[k];
+      ops.push(img(p, x0 + rx, y0 + ry, rw, rh, 'cover'));
+      ops.push(linesOp([String(k + 1)], F.plate, x0 + rx + 2.5 * s, y0 + ry + rh - 2.5 * s - F.plate.size, { color: '#ffffff', shadow: true }));
+    });
+    let py = y0 + gridH + 5 * s;
+    for (const it of items) {
+      ops.push(linesOp([String(it.k + 1)], F.plate, x0, py, { color: ink.muted }));
+      const tx = x0 + 6 * s, tw = side - 6 * s;
+      let yy = py;
+      if (it.p.caption) { ops.push(linesOp(measureLines(it.p.caption, F.plate, tw, 1), F.plate, tx, yy, { color: ink.ink2 })); yy += lineH + 1.2 * s; }
+      if (it.p.date) ops.push(linesOp([fmtDate(it.p.date)], F.date, tx, yy, { color: ink.muted }));
+      py += itemH(it) + 2.2 * s;
+    }
+  }
+  ops.push(linesOp([String(num)], F.folio, b + W / 2, b + H - m.bottom / 2 - F.folio.size / 2, { align: 'center', color: ink.muted }));
+  return ops;
+}
+
+/** Capa completa: contracapa | lombada | capa (em mm, com sangria à volta). */
+function layoutCoverSpread(album, spec) {
+  const { fmt, b, spine, photos } = spec;
+  const W = fmt.w, H = fmt.h, S = Math.min(W, H), cq = S / 100;
+  const color = validColor(album.color) || DEFAULT_COLOR, ink = inkSet(color);
+  const total = { w: 2 * W + spine + 2 * b, h: H + 2 * b };
+  const ops = [{ t: 'rect', x: 0, y: 0, w: total.w, h: total.h, fill: color }];
+  const backX = b, spineX = b + W, frontX = b + W + spine, top = b;
+  const pad = { t: 10 * cq, s: 9 * cq, b: 9 * cq };
+  // Capa (frente)
+  const fx = frontX + pad.s, fw = W - 2 * pad.s;
+  const hasPhoto = !!(album.coverPhotoId && album.photoIds.includes(album.coverPhotoId) && photos.has(album.coverPhotoId));
+  const art = !hasPhoto && Object.hasOwn(ARTS, album.coverArt || '') ? album.coverArt : null;
+  const eyebrowF = { family: 'sans', weight: 500, size: 3.0 * cq, letter: 0.65 * cq, caps: true };
+  const titleF = { family: 'serif', size: (hasPhoto || art ? 10.5 : 12.5) * cq };
+  const datesF = { family: 'sans', weight: 500, size: 2.7 * cq, letter: 0.5 * cq, caps: true };
+  ops.push(linesOp(measureLines(album.subtitle || 'Caderno de viagem', eyebrowF, fw, 1), eyebrowF, fx, top + pad.t, { color: ink.ink2 }));
+  const titleL = measureLines(album.title || 'Sem título', titleF, fw, hasPhoto || art ? 2 : 4);
+  const titleH = blockH(titleL, titleF, 1.04);
+  const dates = fmtRange(FMT_LONG, album.startDate, album.endDate);
+  const bottomY = top + H - pad.b - (titleH + 9 * cq + datesF.size);
+  ops.push(linesOp(titleL, titleF, fx, bottomY, { color: ink.ink, lineH: 1.04 }));
+  const ry = bottomY + titleH + 5 * cq;
+  ops.push({ t: 'line', x1: fx, x2: fx + 14 * cq, y1: ry, y2: ry, color: ink.muted, width: 0.3 });
+  if (dates) ops.push(linesOp([dates], datesF, fx, ry + 4 * cq, { color: ink.ink2 }));
+  const areaY = top + pad.t + eyebrowF.size + 7 * cq, areaH = bottomY - 6 * cq - areaY;
+  if (hasPhoto && areaH > 10) ops.push({ t: 'img', pid: album.coverPhotoId, mode: 'cover', x: fx, y: areaY, w: fw, h: areaH });
+  else if (art && areaH > 10) { const size = Math.min(fw * 0.8, areaH * 0.95); ops.push({ t: 'art', name: art, x: fx + (fw - size) / 2, y: areaY + (areaH - size) / 2, size, color: ink.ink }); }
+  // Lombada
+  if (spine >= 5) {
+    const year = (album.startDate || album.endDate || '').slice(0, 4);
+    ops.push({ t: 'spine', text: (album.title || 'Sem título') + (year ? '  ·  ' + year : ''), f: { family: 'serif', size: Math.min(spine * 0.42, 5.5) },
+      cx: spineX + spine / 2, cy: top + H / 2, maxLen: H - 24, color: ink.ink });
+  }
+  // Contracapa
+  const bcx = backX + W / 2;
+  let by = top + pad.t;
+  if (album.back.text) {
+    const bf = { family: 'serif', italic: true, size: 4.2 * cq };
+    const l = measureLines(album.back.text, bf, fw, 4);
+    ops.push(linesOp(l, bf, bcx, by, { align: 'center', color: ink.ink2, lineH: 1.4 }));
+    by += blockH(l, bf, 1.4);
+  }
+  const footF = { family: 'sans', weight: 500, size: 2.3 * cq, letter: 0.55 * cq, caps: true };
+  const footY = top + H - pad.b - footF.size;
+  ops.push({ t: 'line', x1: bcx - 5 * cq, x2: bcx + 5 * cq, y1: footY - 4 * cq, y2: footY - 4 * cq, color: ink.muted, width: 0.3 });
+  ops.push(linesOp(measureLines(album.title || '', footF, fw, 1), footF, bcx, footY, { align: 'center', color: ink.ink2 }));
+  const bp = album.back.photoIds.filter(id => photos.has(id)).slice(0, 4);
+  if (bp.length) {
+    const areaTop = by + 8 * cq, areaBot = footY - 10 * cq;
+    const side = Math.max(10, Math.min(fw * 0.7, areaBot - areaTop));
+    const n = bp.length, g = 1.5 * cq, cell = (side - g) / 2;
+    const gh = n === 2 ? cell : side;
+    const gx = backX + (W - side) / 2, gy = areaTop + (areaBot - areaTop - gh) / 2;
+    const rects = n === 1 ? [[0, 0, side, side]] : n === 2 ? [[0, 0, cell, cell], [cell + g, 0, cell, cell]]
+      : n === 3 ? [[0, 0, side, cell], [0, cell + g, cell, cell], [cell + g, cell + g, cell, cell]]
+      : [[0, 0, cell, cell], [cell + g, 0, cell, cell], [0, cell + g, cell, cell], [cell + g, cell + g, cell, cell]];
+    bp.forEach((id, k) => { const [rx, ry2, rw, rh] = rects[k]; ops.push({ t: 'img', pid: id, mode: 'cover', x: gx + rx, y: gy + ry2, w: rw, h: rh }); });
+  }
+  return { ops, w: total.w, h: total.h };
+}
+
+/** Executa as operações num canvas, a k píxeis por mm. */
+async function paintOps(canvas, ops, wMm, hMm, k, kind) {
+  canvas.width = Math.max(1, Math.round(wMm * k));
+  canvas.height = Math.max(1, Math.round(hMm * k));
+  const ctx = canvas.getContext('2d', { alpha: false });
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  for (const op of ops) {
+    if (op.t === 'rect') { ctx.fillStyle = op.fill; ctx.fillRect(op.x * k, op.y * k, op.w * k, op.h * k); }
+    else if (op.t === 'img') {
+      const dx = op.x * k, dy = op.y * k, dw = op.w * k, dh = op.h * k;
+      let bmp = null;
+      try { bmp = await createImageBitmap(await getBlob(op.pid, kind)); }
+      catch (_) { ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(dx, dy, dw, dh); continue; }
+      if (op.mode === 'cover') {
+        const sc = Math.max(dw / bmp.width, dh / bmp.height), sw = dw / sc, sh = dh / sc;
+        ctx.drawImage(bmp, (bmp.width - sw) / 2, (bmp.height - sh) / 2, sw, sh, dx, dy, dw, dh);
+      } else ctx.drawImage(bmp, dx, dy, dw, dh);
+      bmp.close();
+    } else if (op.t === 'lines') {
+      ctx.font = fontStr(op.f, k);
+      setLetter(ctx, (op.f.letter || 0) * k);
+      ctx.fillStyle = op.color; ctx.textAlign = op.align; ctx.textBaseline = 'alphabetic';
+      if (op.shadow) { ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 0.8 * k; }
+      op.lines.forEach((line, i) => ctx.fillText(op.f.caps ? line.toUpperCase() : line, op.x * k, (op.y + op.f.size * 0.8 + i * op.lh) * k));
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0;
+    } else if (op.t === 'line') {
+      ctx.strokeStyle = op.color; ctx.lineWidth = Math.max(1, op.width * k);
+      ctx.beginPath(); ctx.moveTo(op.x1 * k, op.y1 * k); ctx.lineTo(op.x2 * k, op.y2 * k); ctx.stroke();
+    } else if (op.t === 'art') drawArt(ctx, op.name, op.x * k, op.y * k, op.size * k, op.color);
+    else if (op.t === 'grad') {
+      const g = ctx.createLinearGradient(0, op.y * k, 0, (op.y + op.h) * k);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+      ctx.fillStyle = g; ctx.fillRect(op.x * k, op.y * k, op.w * k, op.h * k);
+    } else if (op.t === 'spine') {
+      let size = op.f.size;
+      setLetter(ctx, 0);
+      ctx.font = fontStr({ ...op.f, size }, k);
+      while (ctx.measureText(op.text).width > op.maxLen * k && size > 1.5) { size *= 0.92; ctx.font = fontStr({ ...op.f, size }, k); }
+      ctx.save(); ctx.translate(op.cx * k, op.cy * k); ctx.rotate(Math.PI / 2);
+      ctx.fillStyle = op.color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(op.text, 0, 0); ctx.restore();
+    }
+  }
+}
+
+/** Resolução efetiva de cada fotografia no papel (dpi), a partir do tamanho original guardado. */
+function dpiReport(opsList, photos) {
+  const worst = new Map();
+  for (const ops of opsList) for (const op of ops) {
+    if (op.t !== 'img') continue;
+    const p = photos.get(op.pid);
+    if (!p || !p.w || !p.h) continue;
+    const dpi = op.mode === 'cover' ? 25.4 / Math.max(op.w / p.w, op.h / p.h) : p.w / (op.w / 25.4);
+    worst.set(op.pid, Math.min(worst.has(op.pid) ? worst.get(op.pid) : Infinity, dpi));
+  }
+  const v = [...worst.values()];
+  return { low: v.filter(x => x < 150).length, fair: v.filter(x => x >= 150 && x < 200).length, total: v.length };
+}
+
+/* ---------- PDF (escrito à mão, sem bibliotecas) ---------- */
+const PT_PER_MM = 72 / 25.4;
+const pdfNum = n => (Math.round(n * 1000) / 1000).toString();
+function pdfText(s) {                                       // texto em UTF-16BE (aceita acentos)
+  let hex = 'FEFF';
+  for (const ch of String(s)) {
+    const c = ch.codePointAt(0);
+    if (c > 0xFFFF) { const v = c - 0x10000; hex += (0xD800 + (v >> 10)).toString(16).padStart(4, '0') + (0xDC00 + (v & 0x3FF)).toString(16).padStart(4, '0'); }
+    else hex += c.toString(16).padStart(4, '0');
+  }
+  return '<' + hex.toUpperCase() + '>';
+}
+function pdfDate(d = new Date()) {
+  const p = n => String(n).padStart(2, '0');
+  return `D:${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;
+}
+/** pages: [{ jpeg: Blob, pxW, pxH, wMm, hMm, bleed }] → Blob application/pdf */
+function buildPdf(pages, title) {
+  const enc = new TextEncoder();
+  const parts = [], offsets = [];
+  let offset = 0;
+  const push = x => { const v = typeof x === 'string' ? enc.encode(x) : x; parts.push(v); offset += v instanceof Blob ? v.size : v.byteLength; };
+  const obj = (n, ...body) => { offsets[n] = offset; push(`${n} 0 obj\n`); body.forEach(push); push('\nendobj\n'); };
+  push(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));  // %PDF-1.4 + linha binária
+  const n = pages.length;
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, `<< /Type /Pages /Kids [${pages.map((_, i) => `${4 + 3 * i} 0 R`).join(' ')}] /Count ${n} >>`);
+  obj(3, `<< /Title ${pdfText(title)} /Creator ${pdfText('Folio ' + APP_VERSION)} /Producer ${pdfText('Folio')} /CreationDate (${pdfDate()}) >>`);
+  pages.forEach((p, i) => {
+    const pn = 4 + 3 * i;
+    const W = p.wMm * PT_PER_MM, H = p.hMm * PT_PER_MM, B = p.bleed * PT_PER_MM;
+    obj(pn, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pdfNum(W)} ${pdfNum(H)}] /BleedBox [0 0 ${pdfNum(W)} ${pdfNum(H)}] ` +
+      `/TrimBox [${pdfNum(B)} ${pdfNum(B)} ${pdfNum(W - B)} ${pdfNum(H - B)}] /Resources << /XObject << /Im0 ${pn + 2} 0 R >> /ProcSet [/PDF /ImageC] >> /Contents ${pn + 1} 0 R >>`);
+    const cs = `q ${pdfNum(W)} 0 0 ${pdfNum(H)} 0 0 cm /Im0 Do Q`;
+    obj(pn + 1, `<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);
+    obj(pn + 2, `<< /Type /XObject /Subtype /Image /Width ${p.pxW} /Height ${p.pxH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.jpeg.size} >>\nstream\n`, p.jpeg, '\nendstream');
+  });
+  const xrefAt = offset, size = 4 + 3 * n;
+  let xref = `xref\n0 ${size}\n0000000000 65535 f \n`;
+  for (let k = 1; k < size; k++) xref += String(offsets[k]).padStart(10, '0') + ' 00000 n \n';
+  push(xref);
+  push(`trailer\n<< /Size ${size} /Root 1 0 R /Info 3 0 R >>\nstartxref\n${xrefAt}\n%%EOF\n`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+/* ---------- Diálogo de impressão ---------- */
+function printSpec(album, { preview = false } = {}) {
+  const pr = album.print;
+  return {
+    fmt: FORMATS[album.format], b: preview ? 0 : pr.bleed, spine: pr.spine, photos: state.photos,
+    paperBg: pr.paper === 'cream' ? PAPER : '#ffffff'
+  };
+}
+function printPlan(album) {
+  const pages = paginate(album, state.photos);
+  const n = pages.length, total = Math.max(PRINT_MIN_PAGES, n + (n % 2));
+  const list = pages.concat(Array.from({ length: total - n }, () => ({ blank: true, type: 'blank', bg: null, ids: [] })));
+  return { pages, n, total, pad: total - n, list };
+}
+async function printDialog() {
+  const album = state.album;
+  if (!album) return;
+  if (!paginate(album, state.photos).length) { notify('Álbum vazio', 'Adiciona fotografias ou páginas antes de imprimir.'); return; }
+  const d = $('#dlg-print'), pr = album.print, preview = $('#pr-preview'), body = $('#pr-body');
+  let token = 0, timer = 0;
+  const persist = () => saveAlbum(album);
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(update, 250); };
+  segmented($('#pr-format'), Object.entries(FORMATS).map(([k, f]) => [k, f.short]), album.format, v => { album.format = v; persist(); schedule(); });
+  segmented($('#pr-dpi'), [[300, '300 dpi'], [200, '200 dpi (mais leve)']], pr.dpi, v => { pr.dpi = v; persist(); schedule(); });
+  segmented($('#pr-paper'), [['white', 'Branco'], ['cream', 'Creme (como no ecrã)']], pr.paper, v => { pr.paper = v; persist(); schedule(); });
+  const bleedIn = $('#pr-bleed'), spineIn = $('#pr-spine');
+  bleedIn.value = String(pr.bleed); spineIn.value = String(pr.spine);
+  bleedIn.onchange = () => { pr.bleed = clampNum(bleedIn.value, 0, 10, 3); bleedIn.value = String(pr.bleed); persist(); schedule(); };
+  spineIn.onchange = () => { pr.spine = clampNum(spineIn.value, 0, 80, 8); spineIn.value = String(pr.spine); persist(); schedule(); };
+  $('#pr-go').onclick = () => d.close('go');
+
+  async function update() {
+    const my = ++token;
+    const plan = printPlan(album), spec = printSpec(album), fmt = spec.fmt;
+    state.pages = plan.pages;
+    const rep = dpiReport(plan.pages.map((pg, i) => layoutInterior(pg, i + 1, spec)).concat([layoutCoverSpread(album, spec).ops]), state.photos);
+    const lines = [`Miolo: ${plan.total} páginas · ${fmt.name} · ${pr.dpi} dpi · sangria ${NF1.format(pr.bleed)} mm`];
+    if (plan.pad) lines.push(`Vão entrar ${plural(plan.pad, 'página', 'páginas')} em branco no fim (mínimo ${PRINT_MIN_PAGES}, número par). Podes acrescentar páginas em “Páginas”.`);
+    if (rep.low) lines.push(`⚠ ${plural(rep.low, 'fotografia tem', 'fotografias têm')} resolução baixa para este tamanho (menos de 150 dpi). Escolhe um layout mais pequeno para ${rep.low === 1 ? 'ela' : 'elas'}.`);
+    if (rep.fair) lines.push(`${plural(rep.fair, 'fotografia fica', 'fotografias ficam')} entre 150 e 200 dpi: deve ficar bem, mas menos nítida.`);
+    if (!rep.low && !rep.fair && rep.total) lines.push('✓ Todas as fotografias têm resolução suficiente para este formato.');
+    $('#pr-status').replaceChildren(...lines.map(t => h('p', { text: t })));
+    // Pré-visualização (miniaturas, sem sangria)
+    preview.replaceChildren();
+    const pspec = printSpec(album, { preview: true });
+    const k = Math.min(3, 640 / fmt.w);
+    const cover = h('canvas', { class: 'pr-cover', 'aria-label': 'Pré-visualização da capa completa' });
+    preview.append(h('p', { class: 'caps muted pr-label', text: 'Capa completa · contracapa · lombada · capa' }), cover);
+    const cov = layoutCoverSpread(album, pspec);
+    await paintOps(cover, cov.ops, cov.w, cov.h, k, 'thumb');
+    const shown = plan.list.slice(0, PREVIEW_MAX_PAGES);
+    const spreads = [[null, 0]];
+    for (let i = 1; i < shown.length; i += 2) spreads.push([i, i + 1 < shown.length ? i + 1 : null]);
+    for (const [l, r] of spreads) {
+      if (my !== token || !d.open) return;
+      const label = l === null ? '1' : r === null ? String(l + 1) : `${l + 1}–${r + 1}`;
+      const row = h('div', { class: 'pr-spread' });
+      preview.append(h('p', { class: 'caps muted pr-label', text: label }), row);
+      for (const idx of [l, r]) {
+        if (idx === null) { row.append(h('span', { class: 'pr-blank', 'aria-hidden': 'true' })); continue; }
+        const c = h('canvas', { 'aria-label': `Página ${idx + 1}` });
+        row.append(c);
+        await paintOps(c, layoutInterior(shown[idx], idx + 1, pspec), fmt.w, fmt.h, k, 'thumb');
+        if (my !== token) return;
+      }
+    }
+    if (plan.list.length > shown.length) preview.append(h('p', { class: 'sup-note', text: `Pré-visualização das primeiras ${PREVIEW_MAX_PAGES} páginas. O PDF inclui todas.` }));
+  }
+  const pending = openSheet(d);
+  body.scrollTop = 0;
+  update().catch(e => console.warn(e));
+  const r = await pending;
+  token++; clearTimeout(timer);
+  preview.querySelectorAll('canvas').forEach(c => { c.width = 1; c.height = 1; });
+  preview.replaceChildren();
+  renderReader({ page: state.pageIdx });
+  if (r === 'go') await generatePrint(album);
+}
+async function generatePrint(album) {
+  const plan = printPlan(album), spec = printSpec(album), pr = album.print, fmt = spec.fmt;
+  const k = pr.dpi / 25.4;
+  Busy.show('A preparar o PDF para a gráfica', { cancellable: true });
+  await wakeLock(true);
+  const canvas = document.createElement('canvas');
+  try {
+    const interior = [];
+    const steps = plan.list.length + 1;
+    const wMm = fmt.w + 2 * spec.b, hMm = fmt.h + 2 * spec.b;
+    for (let i = 0; i < plan.list.length; i++) {
+      if (Busy.cancelled) throw new CancelError();
+      Busy.progress(i, steps, `Página ${i + 1} de ${plan.list.length}`);
+      await paintOps(canvas, layoutInterior(plan.list[i], i + 1, spec), wMm, hMm, k, 'full');
+      interior.push({ jpeg: await toJpeg(canvas, 0.92), pxW: canvas.width, pxH: canvas.height, wMm, hMm, bleed: spec.b });
+    }
+    if (Busy.cancelled) throw new CancelError();
+    Busy.progress(plan.list.length, steps, 'Capa completa');
+    const cov = layoutCoverSpread(album, spec);
+    await paintOps(canvas, cov.ops, cov.w, cov.h, k, 'full');
+    const coverPage = { jpeg: await toJpeg(canvas, 0.92), pxW: canvas.width, pxH: canvas.height, wMm: cov.w, hMm: cov.h, bleed: spec.b };
+    canvas.width = canvas.height = 1;
+    const base = `folio-${slugify(album.title)}`;
+    const miolo = { blob: buildPdf(interior, `${album.title} — miolo`), name: `${base}-miolo-${album.format}.pdf` };
+    const capa = { blob: buildPdf([coverPage], `${album.title} — capa`), name: `${base}-capa-${album.format}.pdf` };
+    Busy.hide();
+    const cm = mm => NF1.format(mm / 10);
+    const specText =
+      `Miolo: ${plan.total} páginas, formato final ${cm(fmt.w)} × ${cm(fmt.h)} cm, sangria de ${NF1.format(spec.b)} mm em cada lado, ${pr.dpi} dpi, RGB (sRGB).\n` +
+      `Capa: contracapa + lombada de ${NF1.format(spec.spine)} mm + capa = ${cm(2 * fmt.w + spec.spine)} × ${cm(fmt.h)} cm, mais ${NF1.format(spec.b)} mm de sangria.`;
+    await showPrintReady(miolo, capa, specText);
+  } catch (e) {
+    canvas.width = canvas.height = 1;
+    Busy.hide();
+    if (e instanceof CancelError) toast('Impressão cancelada.');
+    else { console.error(e); notify('Não foi possível criar o PDF', explain(e, 'O telemóvel pode ter ficado sem memória. Experimenta 200 dpi ou um formato mais pequeno.')); }
+  }
+}
+function downloadBlob(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const a = h('a', { href: url, download: name, rel: 'noopener' });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 120000);
+}
+async function showPrintReady(miolo, capa, specText) {
+  const d = $('#dlg-print-ready');
+  $('#prr-m-name').textContent = miolo.name; $('#prr-m-size').textContent = formatBytes(miolo.blob.size);
+  $('#prr-c-name').textContent = capa.name; $('#prr-c-size').textContent = formatBytes(capa.blob.size);
+  $('#prr-spec').textContent = specText;
+  $('#prr-m-save').onclick = () => { downloadBlob(miolo.blob, miolo.name); toast('Miolo a guardar em Transferências…'); };
+  $('#prr-c-save').onclick = () => { downloadBlob(capa.blob, capa.name); toast('Capa a guardar em Transferências…'); };
+  $('#prr-copy').onclick = async () => { toast(await copyText(specText) ? 'Especificações copiadas.' : 'Não foi possível copiar.'); };
+  await openSheet(d);
+}
+
+/* =====================================================================
    13. MENUS + PRIVACIDADE
    ===================================================================== */
 function albumMenu() {
@@ -1941,8 +2986,9 @@ function albumMenu() {
   if (!a) return;
   actionSheet(a.title, [
     { label: 'Adicionar fotografias', hint: 'Da galeria · comprimidas e sem metadados', icon: 'image', now: pickPhotos },
-    { label: 'Capa e detalhes', hint: 'Título, datas, cor e fotografia da capa', icon: 'edit', run: () => editAlbum(state.album) },
-    { label: 'Paginação e ordem', hint: 'Destaque, dupla ou grelha em cada página', icon: 'layout', run: organize, disabled: !a.photoIds.length },
+    { label: 'Capa e contracapa', hint: 'Título, datas, cor, formato, ilustração e contracapa', icon: 'edit', run: () => editAlbum(state.album) },
+    { label: 'Páginas', hint: 'Páginas duplas, layouts, texto e fundos', icon: 'layout', run: organize },
+    { label: 'Imprimir', hint: 'PDF para gráfica: miolo e capa com lombada', icon: 'print', run: printDialog, disabled: !state.pages.length },
     { label: 'Exportar álbum para partilha', hint: 'Um ficheiro .zip para enviar ao outro telemóvel', icon: 'share', run: () => exportAlbum(state.album) },
     { label: 'Apagar álbum', icon: 'trash', danger: true, run: () => deleteAlbumFlow(state.album) }
   ]);
@@ -2048,7 +3094,7 @@ async function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
   } catch (_) { /* tenta a alternativa */ }
   // Alternativa: campo temporário dentro do diálogo (fora dele, o conteúdo está inerte).
-  const host = $('#dlg-support');
+  const host = openSheets[openSheets.length - 1] || document.body;
   const ta = h('textarea', { class: 'clip-helper', readonly: true, 'aria-hidden': 'true', tabindex: '-1' });
   ta.value = text;
   host.append(ta);
