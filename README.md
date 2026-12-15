@@ -6,10 +6,15 @@
 
 ## O que faz
 
-- **Álbuns** com capa personalizável: título, subtítulo, datas, cor, fotografia ou ilustração.
+- **Álbum automático:** escolhes o estilo e as fotografias, e o Folio monta o álbum sozinho (título pelas datas, capa, contracapa e páginas pela ordem das fotografias). No fim abre o livro em 3D.
+- **Álbuns** com capa personalizável: título, subtítulo, datas, cor, fotografia ou ilustração, em estilo **clássico** ou com **título grande**.
 - **Contracapa** com texto e até 4 fotografias.
 - **Importação da galeria** de várias fotografias de uma vez, com compressão automática.
-- **Layouts de página:** Destaque, Inteira, Duas fotos, Grelha, Página dupla e Texto, com cor de fundo à escolha.
+- **Layouts de página:** Destaque, Inteira, Duas fotos, Grelha, Página dupla, Frase e foto, e Texto, com cor de fundo à escolha.
+- **Páginas com margens ou de ponta a ponta:** no estilo ponta a ponta, as fotografias ocupam a página toda, até ao corte.
+- **Letras:** seis tipos de letra (Clássica, Garamond, Editorial, Moderna, Cartaz e Manuscrita) e três tamanhos de texto, por álbum. As letras vêm com a app, por isso o PDF sai igual em qualquer aparelho.
+- **Enquadramento:** em cada fotografia escolhes o ponto que tem de ficar à vista quando a página a corta. Nas fotografias altas (telemóvel na vertical, 16:9, 20:9) o corte automático fica um pouco acima do centro.
+- **Legendas:** um ecrã para escrever legendas só nas fotografias que escolheres, e mostrar ou esconder as datas.
 - **Páginas de texto** com antetítulo, título, texto e ilustrações originais.
 - **Organizador** em páginas duplas, para ver o livro como vai ficar.
 - **Trocar fotografia** com outra do álbum, ou por uma nova da galeria.
@@ -19,6 +24,10 @@
 - **Palavra-passe (opcional):** cifra os álbuns, as legendas e as fotografias neste aparelho. A app bloqueia-se sozinha ao fim de 5 minutos em segundo plano, e há também **Bloquear agora** no menu.
 - **Funciona sem internet** depois da primeira visita.
 - **Aviso de atualização:** quando há uma versão nova, aparece “Há uma versão nova do Folio” com o botão **Atualizar**. Também podes procurar em **Privacidade e armazenamento → Procurar atualizações**.
+
+## Fotografias de telemóveis diferentes
+
+As fotografias guardam a proporção original (4:3, 16:9, 20:9…). São reduzidas para cerca de 7,7 megapíxeis: uma 4:3 fica com 3200 × 2400 e uma 20:9 com cerca de 1860 × 4130, o que chega para imprimir uma página inteira até 20 × 20 cm. Nos layouts Destaque e Duas fotos (com margens) a fotografia aparece inteira; nas páginas inteiras, de ponta a ponta, na grelha e na capa é cortada para encher o espaço, e o enquadramento decide o que fica à vista. Fotografias HEIC/HEIF não abrem no Chrome: no telemóvel, escolhe JPEG nas definições da câmara.
 
 ## Privacidade
 
@@ -47,7 +56,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 
 ## Segurança
 
-- **Zero dependências externas:** HTML, CSS e JavaScript puro, sem bibliotecas nem CDNs.
+- **Zero dependências externas:** HTML, CSS e JavaScript puro, sem bibliotecas nem CDNs. As letras estão na pasta `fonts/` do próprio site.
 - **Content Security Policy** restritiva: só recursos do próprio site, `data:` e `blob:` para imagens. O script é autorizado por hash e os Trusted Types estão ativos.
 - **Sem `innerHTML`** com dados do utilizador ou de ficheiros importados: o texto entra sempre com `textContent` e os elementos são criados com `document.createElement`.
 - **Cifra opcional:** AES-GCM de 256 bits com WebCrypto. A chave dos dados é aleatória e fica protegida por uma chave derivada da palavra-passe (PBKDF2-SHA-256, 600 000 iterações). A palavra-passe nunca é guardada e a chave só existe em memória enquanto a app está desbloqueada.
@@ -61,6 +70,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 | `sw.js` | Service worker: guarda a app para funcionar sem internet |
 | `manifest.json` | Nome, ícones e cores da app instalada |
 | `icon-*.png` | Ícones da app |
+| `fonts/` | Tipos de letra (WOFF, licença SIL Open Font License — ver `fonts/OFL.txt`) |
 
 ## Publicar uma nova versão
 
