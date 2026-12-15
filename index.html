@@ -11,7 +11,7 @@
   • a página não pode enviar dados para nenhum servidor externo.
   Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5HrrfR4ZVirZ+5pldiGbZZDzFp72GgSOtHjRETO3DRs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fflyhmEfRKiBxGNfMNN8h2GleoYrEUOJybXZ7XbTLyw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
   ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
@@ -432,6 +432,11 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .toast{display:none;position:fixed;inset:auto;left:50%;bottom:calc(var(--sab) + 24px);transform:translateX(-50%);margin:0;border:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.86rem;line-height:1.4;padding:12px 18px;border-radius:3px;max-width:calc(100vw - 32px);width:max-content;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .toast.show{display:block;animation:toast-in .25s ease-out}
 @keyframes toast-in{from{opacity:0;transform:translate(-50%,12px)}}
+.update-bar{position:fixed;inset:auto;left:50%;bottom:calc(var(--sab) + 24px);transform:translateX(-50%);margin:0;border:0;width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;background:var(--ink);color:var(--paper);border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:toast-in .25s ease-out;z-index:101}
+.update-bar[hidden]{display:none}
+.ub-text{flex:1;margin:0;font-family:var(--sans);font-size:.86rem;line-height:1.35}
+.ub-btn{flex:none;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);padding:0 12px;min-height:40px;border-radius:2px}
+.ub-go{background:var(--paper);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -729,12 +734,14 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <p><strong>As tuas fotografias nunca saem deste telemóvel.</strong> Ficam na base de dados local do navegador (IndexedDB). Não há servidor, contas, cookies nem estatísticas. A app só descarrega atualizações do seu próprio código, a partir do GitHub Pages.</p>
       <p>Cada imagem é redesenhada num <em>canvas</em> e recomprimida antes de ser guardada. Assim desaparecem todos os metadados EXIF, incluindo a localização GPS e o modelo da câmara. Só a data da fotografia é lida, para a legenda.</p>
       <p>Para passar um álbum a outro telemóvel, usa <em>Exportar álbum para partilha</em> e envia o .zip diretamente. Quem tiver esse ficheiro vê as fotografias.</p>
+      <p>Num computador partilhado, quem usar o mesmo navegador na mesma conta do computador consegue abrir estes álbuns. Usa o Folio só num aparelho e numa conta que sejam teus.</p>
       <p class="warn">Desinstalar a app ou limpar os dados do Chrome apaga os álbuns. Exporta uma cópia de segurança de vez em quando.</p>
     </div>
     <div class="stat"><span class="caps muted">Espaço usado</span><span id="info-usage"></span></div>
     <div class="stat"><span class="caps muted">Proteção contra limpeza</span><span id="info-persist"></span></div>
     <div class="sheet-actions"><button type="button" id="info-persist-btn" class="btn" hidden>Ativar proteção</button></div>
     <p class="caps muted version">Folio · versão <span id="info-version"></span></p>
+    <div class="sheet-actions"><button type="button" id="info-update-btn" class="btn">Procurar atualizações</button></div>
   </div>
 </dialog>
 
@@ -780,6 +787,11 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
+<div id="update-bar" class="update-bar" role="status" aria-live="polite" popover="manual" hidden>
+  <p class="ub-text">Há uma versão nova do Folio.</p>
+  <button type="button" id="ub-later" class="ub-btn">Depois</button>
+  <button type="button" id="ub-go" class="ub-btn ub-go">Atualizar</button>
+</div>
 <input type="file" id="file-photos" accept="image/*" multiple hidden>
 <input type="file" id="file-album" accept=".zip,application/zip" hidden>
 <input type="file" id="file-replace" accept="image/*" hidden>
@@ -791,7 +803,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 /* =====================================================================
    1. CONFIGURAÇÃO
    ===================================================================== */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 const DB_NAME = 'folio';
 const DB_VERSION = 1;
 const FORMAT_ID = 'folio-album';
@@ -3613,6 +3625,41 @@ function openSupport() {
 /* =====================================================================
    14. ARRANQUE
    ===================================================================== */
+/* ---------- Atualizações da app ----------
+   Um service worker novo instala-se sozinho (skipWaiting) e passa a controlar a página.
+   Quando isso acontece numa página que já estava a ser servida pela versão antiga,
+   aparece o aviso "Há uma versão nova" com o botão Atualizar. */
+const UPDATE_EVERY = 30 * 60e3;                 // ao voltar à app, procura de novo no máximo a cada 30 min
+let swReg = null, updateReady = false, lastUpdateCheck = 0;
+function updateBusy() { return !$('#busy').hidden; }
+function applyUpdate() {
+  if (updateBusy()) { toast('Espera que termine o que está a decorrer e toca outra vez em Atualizar.'); return; }
+  location.reload();
+}
+function showUpdateBar() {
+  updateReady = true;
+  const ib = $('#info-update-btn');
+  ib.textContent = 'Instalar a versão nova';
+  ib.className = 'btn btn-ink';
+  const bar = $('#update-bar');
+  bar.hidden = false;
+  if (typeof bar.showPopover === 'function') { try { bar.hidePopover(); } catch (_) {} try { bar.showPopover(); } catch (_) {} }
+}
+function hideUpdateBar() {
+  const bar = $('#update-bar');
+  if (typeof bar.hidePopover === 'function') { try { bar.hidePopover(); } catch (_) {} }
+  bar.hidden = true;
+}
+async function checkForUpdate({ manual = false } = {}) {
+  if (updateReady) { if (manual) applyUpdate(); return; }
+  if (!swReg) { if (manual) toast('Este navegador não permite atualizar a app sozinho. Recarrega a página.'); return; }
+  lastUpdateCheck = Date.now();
+  try { await swReg.update(); }
+  catch (_) { if (manual) toast('Sem ligação à internet: não foi possível procurar atualizações.'); return; }
+  if (swReg.installing || swReg.waiting) { if (manual) toast('Há uma versão nova. A descarregar…'); return; }
+  if (manual) toast(`O Folio está atualizado (versão ${APP_VERSION}).`);
+}
+
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
@@ -3625,7 +3672,16 @@ function registerServiceWorker() {
     });
     url = policy.createScriptURL('./sw.js');
   }
-  navigator.serviceWorker.register(url, { scope: './' }).catch(err => console.warn('Service worker:', err));
+  let controlled = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (controlled) showUpdateBar();          // na primeira instalação não há nada para atualizar
+    controlled = true;
+  });
+  lastUpdateCheck = Date.now();               // o navegador já procura atualizações ao abrir a app
+  navigator.serviceWorker.register(url, { scope: './' }).then(reg => { swReg = reg; }).catch(err => console.warn('Service worker:', err));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastUpdateCheck > UPDATE_EVERY) checkForUpdate();
+  });
 }
 
 function init() {
@@ -3644,6 +3700,9 @@ function init() {
   $('#busy-cancel').addEventListener('click', () => { Busy.cancelled = true; $('#busy-detail').textContent = 'A cancelar…'; });
   $('#file-photos').addEventListener('change', e => { const files = Array.from(e.target.files || []); e.target.value = ''; addPhotos(files); });
   $('#file-album').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; importAlbumFile(f); });
+  $('#ub-go').addEventListener('click', applyUpdate);
+  $('#ub-later').addEventListener('click', hideUpdateBar);
+  $('#info-update-btn').addEventListener('click', () => checkForUpdate({ manual: true }));
   $('#file-replace').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; const pid = state.replaceTarget; if (pid && f) replaceWithFile(pid, f); else state.replaceTarget = null; });
 
   const track = $('#track');

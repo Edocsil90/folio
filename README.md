@@ -17,12 +17,14 @@
 - **Imprimir para gráfica:** gera dois PDF, o miolo e a capa completa (contracapa, lombada e capa), com sangria. Formatos 20×20, 19×27, 27×19 e 27×27 cm; encadernação de abertura plana, tradicional ou capa mole.
 - **Partilha entre telemóveis** num único ficheiro `.zip`, sem passar por nenhuma nuvem.
 - **Funciona sem internet** depois da primeira visita.
+- **Aviso de atualização:** quando há uma versão nova, aparece “Há uma versão nova do Folio” com o botão **Atualizar**. Também podes procurar em **Privacidade e armazenamento → Procurar atualizações**.
 
 ## Privacidade
 
 - As fotografias **nunca** são enviadas para o GitHub, servidores externos ou nuvem. Ficam no armazenamento local do telemóvel (IndexedDB).
 - Ao importar, cada fotografia é redesenhada num `<canvas>`. Isto **remove os metadados** (EXIF, localização GPS, modelo da câmara).
 - A app não tem contas, publicidade, estatísticas nem cookies.
+- Os álbuns ficam no navegador onde foram criados. Num **computador partilhado**, quem usar o mesmo navegador na mesma conta do computador consegue abri-los: usa o Folio só num aparelho e numa conta que sejam teus.
 
 Para levar um álbum para outro telemóvel, usa **Exportar álbum para partilha** e envia o ficheiro como quiseres (cabo, Bluetooth, Quick Share…).
 
@@ -61,11 +63,11 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 ## Publicar uma nova versão
 
 1. Substitui os ficheiros alterados neste repositório.
-2. Em `sw.js`, muda o número em `VERSION` (por exemplo `folio-v2.1.0` → `folio-v2.1.1`). Assim os telemóveis descarregam a versão nova.
+2. Em `sw.js`, muda o número em `VERSION` (por exemplo `folio-v2.2.0` → `folio-v2.2.1`) e, no `index.html`, o `APP_VERSION`. Sem a mudança no `sw.js`, os telemóveis não descarregam a versão nova.
 3. Se alterares o JavaScript do `index.html`, atualiza também o hash `sha256-…` em `script-src`, na `Content-Security-Policy` no topo do ficheiro. Sem isso, a app não arranca. A consola do Chrome mostra o hash correto na mensagem de erro.
 4. O bloco `<script type="application/json" id="folio-config">` (opções de apoio) pode ser editado sem mudar o hash.
 
-Depois de publicar, abre a app, fecha-a e volta a abri-la: a versão nova aparece na segunda abertura.
+Depois de publicar, quem tiver a app aberta vê o aviso “Há uma versão nova do Folio” e toca em **Atualizar**. Quem a abrir mais tarde recebe a versão nova na abertura seguinte.
 
 ## Apoiar o projeto
 
