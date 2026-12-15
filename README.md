@@ -16,6 +16,7 @@
 - **Livro 3D** para folhear o álbum: frente, lombada, perfil e contracapa.
 - **Imprimir para gráfica:** gera dois PDF, o miolo e a capa completa (contracapa, lombada e capa), com sangria. Formatos 20×20, 19×27, 27×19 e 27×27 cm; encadernação de abertura plana, tradicional ou capa mole.
 - **Partilha entre telemóveis** num único ficheiro `.zip`, sem passar por nenhuma nuvem.
+- **Palavra-passe (opcional):** cifra os álbuns, as legendas e as fotografias neste aparelho. A app bloqueia-se sozinha ao fim de 5 minutos em segundo plano, e há também **Bloquear agora** no menu.
 - **Funciona sem internet** depois da primeira visita.
 - **Aviso de atualização:** quando há uma versão nova, aparece “Há uma versão nova do Folio” com o botão **Atualizar**. Também podes procurar em **Privacidade e armazenamento → Procurar atualizações**.
 
@@ -24,7 +25,7 @@
 - As fotografias **nunca** são enviadas para o GitHub, servidores externos ou nuvem. Ficam no armazenamento local do telemóvel (IndexedDB).
 - Ao importar, cada fotografia é redesenhada num `<canvas>`. Isto **remove os metadados** (EXIF, localização GPS, modelo da câmara).
 - A app não tem contas, publicidade, estatísticas nem cookies.
-- Os álbuns ficam no navegador onde foram criados. Num **computador partilhado**, quem usar o mesmo navegador na mesma conta do computador consegue abri-los: usa o Folio só num aparelho e numa conta que sejam teus.
+- Os álbuns ficam no navegador onde foram criados. Num **computador partilhado**, quem usar o mesmo navegador na mesma conta do computador consegue abri-los, a não ser que ligues a palavra-passe em **Privacidade e armazenamento**. Com ela, os álbuns ficam cifrados; sem ela, não há forma de os recuperar.
 
 Para levar um álbum para outro telemóvel, usa **Exportar álbum para partilha** e envia o ficheiro como quiseres (cabo, Bluetooth, Quick Share…).
 
@@ -49,6 +50,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 - **Zero dependências externas:** HTML, CSS e JavaScript puro, sem bibliotecas nem CDNs.
 - **Content Security Policy** restritiva: só recursos do próprio site, `data:` e `blob:` para imagens. O script é autorizado por hash e os Trusted Types estão ativos.
 - **Sem `innerHTML`** com dados do utilizador ou de ficheiros importados: o texto entra sempre com `textContent` e os elementos são criados com `document.createElement`.
+- **Cifra opcional:** AES-GCM de 256 bits com WebCrypto. A chave dos dados é aleatória e fica protegida por uma chave derivada da palavra-passe (PBKDF2-SHA-256, 600 000 iterações). A palavra-passe nunca é guardada e a chave só existe em memória enquanto a app está desbloqueada.
 - **Importação validada:** estrutura do `.zip`, nomes dos ficheiros, tamanhos, CRC e todos os campos do `album.json` são verificados antes de guardar.
 
 ## Ficheiros

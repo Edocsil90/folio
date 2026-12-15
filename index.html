@@ -11,7 +11,7 @@
   • a página não pode enviar dados para nenhum servidor externo.
   Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fflyhmEfRKiBxGNfMNN8h2GleoYrEUOJybXZ7XbTLyw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xyVFfsMaXhG9LbEgjheZ2sGuoX+ktTqsyk+TG3wN6H0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
   ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
@@ -432,6 +432,18 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .toast{display:none;position:fixed;inset:auto;left:50%;bottom:calc(var(--sab) + 24px);transform:translateX(-50%);margin:0;border:0;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.86rem;line-height:1.4;padding:12px 18px;border-radius:3px;max-width:calc(100vw - 32px);width:max-content;z-index:100;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .toast.show{display:block;animation:toast-in .25s ease-out}
 @keyframes toast-in{from{opacity:0;transform:translate(-50%,12px)}}
+.lockv{min-height:100dvh;display:grid;place-items:center;padding:calc(var(--sat) + 24px) 24px calc(var(--sab) + 24px)}
+.lockv[hidden]{display:none}
+.lk-card{width:min(380px,100%);text-align:center}
+.lk-title{font-weight:400;font-size:clamp(3rem,14vw,4.2rem);line-height:1;margin:6px 0 14px;letter-spacing:-.01em}
+.lk-text{font-style:italic;color:var(--ink-2);margin:0 0 30px}
+.lk-card .field{text-align:left}
+.lk-card .btn-quiet{margin-top:10px}
+.lk-err{color:var(--danger);font-family:var(--sans);font-size:.82rem;margin:-8px 0 14px;text-align:left}
+.lk-local{display:flex;align-items:center;gap:7px;justify-content:center;margin-top:30px;font-size:.88rem;font-style:italic;color:var(--muted)}
+.check{display:flex;gap:12px;align-items:flex-start;margin:4px 0 18px;font-size:.95rem;color:var(--ink-2);line-height:1.4}
+.check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+.info-lock{flex-wrap:wrap}
 .update-bar{position:fixed;inset:auto;left:50%;bottom:calc(var(--sab) + 24px);transform:translateX(-50%);margin:0;border:0;width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;background:var(--ink);color:var(--paper);border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:toast-in .25s ease-out;z-index:101}
 .update-bar[hidden]{display:none}
 .ub-text{flex:1;margin:0;font-family:var(--sans);font-size:.86rem;line-height:1.35}
@@ -466,7 +478,21 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 </svg>
 
 <!-- ============ Estante ============ -->
-<main id="view-library" class="library">
+<main id="view-lock" class="lockv" hidden>
+  <form id="lk-form" class="lk-card" novalidate>
+    <p class="caps muted">Arquivo pessoal de viagens</p>
+    <h1 class="lk-title">Folio</h1>
+    <p class="lk-text">Os álbuns estão protegidos com palavra-passe.</p>
+    <input type="text" name="username" autocomplete="username" value="Folio" hidden readonly>
+    <label class="field"><span>Palavra-passe</span><input id="lk-pass" class="input" type="password" autocomplete="current-password" enterkeyhint="go"></label>
+    <p id="lk-err" class="lk-err" role="alert" hidden></p>
+    <button type="submit" id="lk-go" class="btn btn-ink btn-block">Desbloquear</button>
+    <button type="button" id="lk-forgot" class="btn-quiet">Esqueci-me da palavra-passe</button>
+    <p class="local lk-local"><svg class="ico"><use href="#i-lock"/></svg>Cifrado neste aparelho</p>
+  </form>
+</main>
+
+<main id="view-library" class="library" hidden>
   <header class="masthead">
     <div>
       <p class="caps muted">Arquivo pessoal de viagens</p>
@@ -625,6 +651,24 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
   </form>
 </dialog>
 
+<dialog id="dlg-pass" class="sheet" aria-labelledby="pw-title">
+  <form id="pw-form" class="sheet-body" novalidate>
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="pw-title" class="sheet-title">Palavra-passe</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <p id="pw-text" class="sheet-text"></p>
+    <input type="text" name="username" autocomplete="username" value="Folio" hidden readonly>
+    <label class="field" id="pw-cur-f"><span>Palavra-passe atual</span><input id="pw-cur" class="input" type="password" autocomplete="current-password"></label>
+    <label class="field" id="pw-new-f"><span>Nova palavra-passe</span><input id="pw-new" class="input" type="password" autocomplete="new-password"></label>
+    <label class="field" id="pw-rep-f"><span>Repetir a nova palavra-passe</span><input id="pw-rep" class="input" type="password" autocomplete="new-password"></label>
+    <label class="check" id="pw-ack-f"><input id="pw-ack" type="checkbox"><span>Percebo que, se me esquecer da palavra-passe, as fotografias deste aparelho não podem ser recuperadas.</span></label>
+    <p id="pw-err" class="lk-err" role="alert" hidden></p>
+    <div class="sheet-actions"><button type="submit" id="pw-go" class="btn btn-ink">Ativar</button></div>
+  </form>
+</dialog>
+
 <dialog id="dlg-swap" class="sheet" aria-labelledby="sw-title">
   <div class="sheet-body">
     <div class="sheet-grab" aria-hidden="true"></div>
@@ -734,12 +778,18 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <p><strong>As tuas fotografias nunca saem deste telemóvel.</strong> Ficam na base de dados local do navegador (IndexedDB). Não há servidor, contas, cookies nem estatísticas. A app só descarrega atualizações do seu próprio código, a partir do GitHub Pages.</p>
       <p>Cada imagem é redesenhada num <em>canvas</em> e recomprimida antes de ser guardada. Assim desaparecem todos os metadados EXIF, incluindo a localização GPS e o modelo da câmara. Só a data da fotografia é lida, para a legenda.</p>
       <p>Para passar um álbum a outro telemóvel, usa <em>Exportar álbum para partilha</em> e envia o .zip diretamente. Quem tiver esse ficheiro vê as fotografias.</p>
-      <p>Num computador partilhado, quem usar o mesmo navegador na mesma conta do computador consegue abrir estes álbuns. Usa o Folio só num aparelho e numa conta que sejam teus.</p>
+      <p>Num computador partilhado, quem usar o mesmo navegador na mesma conta do computador consegue abrir estes álbuns, a não ser que estejam protegidos com palavra-passe. Com ela, ficam cifrados neste aparelho.</p>
       <p class="warn">Desinstalar a app ou limpar os dados do Chrome apaga os álbuns. Exporta uma cópia de segurança de vez em quando.</p>
     </div>
     <div class="stat"><span class="caps muted">Espaço usado</span><span id="info-usage"></span></div>
     <div class="stat"><span class="caps muted">Proteção contra limpeza</span><span id="info-persist"></span></div>
     <div class="sheet-actions"><button type="button" id="info-persist-btn" class="btn" hidden>Ativar proteção</button></div>
+    <div class="stat"><span class="caps muted">Palavra-passe</span><span id="info-lock"></span></div>
+    <div class="sheet-actions info-lock">
+      <button type="button" id="info-lock-on" class="btn">Proteger com palavra-passe</button>
+      <button type="button" id="info-lock-change" class="btn">Mudar</button>
+      <button type="button" id="info-lock-off" class="btn">Desligar</button>
+    </div>
     <p class="caps muted version">Folio · versão <span id="info-version"></span></p>
     <div class="sheet-actions"><button type="button" id="info-update-btn" class="btn">Procurar atualizações</button></div>
   </div>
@@ -803,9 +853,9 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 /* =====================================================================
    1. CONFIGURAÇÃO
    ===================================================================== */
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.3.0';
 const DB_NAME = 'folio';
-const DB_VERSION = 1;
+const DB_VERSION = 2;                     // 2: + meta (palavra-passe)
 const FORMAT_ID = 'folio-album';
 const FORMAT_VERSION = 2;
 
@@ -1004,6 +1054,7 @@ function openDB() {
       if (!db.objectStoreNames.contains('albums')) db.createObjectStore('albums', { keyPath: 'id' });
       if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' }).createIndex('albumId', 'albumId');
       if (!db.objectStoreNames.contains('blobs')) db.createObjectStore('blobs', { keyPath: 'id' });
+      if (!db.objectStoreNames.contains('meta')) db.createObjectStore('meta', { keyPath: 'id' });
     };
     r.onsuccess = () => {
       const db = r.result;
@@ -1026,17 +1077,19 @@ async function tx(stores, mode, fn) {
     try { out = fn(t); } catch (e) { try { t.abort(); } catch (_) {} reject(e); }
   });
 }
+/* Todas as leituras e escritas passam por aqui: com a palavra-passe ligada, cifra ao gravar e decifra ao ler. */
+const readTx = (store, fn) => tx([store], 'readonly', fn);
 const DB = {
-  albums: () => tx(['albums'], 'readonly', t => t.objectStore('albums').getAll()),
-  album: id => tx(['albums'], 'readonly', t => t.objectStore('albums').get(id)),
-  putAlbum: a => tx(['albums'], 'readwrite', t => { t.objectStore('albums').put(a); }),
-  photosOf: albumId => tx(['photos'], 'readonly', t => t.objectStore('photos').index('albumId').getAll(albumId)),
-  putPhotoMeta: p => tx(['photos'], 'readwrite', t => { t.objectStore('photos').put(p); }),
-  addPhoto: (meta, blobs) => tx(['photos', 'blobs'], 'readwrite', t => {
-    t.objectStore('blobs').put({ id: meta.id, full: blobs.full, thumb: blobs.thumb });
-    t.objectStore('photos').put(meta);
-  }),
-  blobs: id => tx(['blobs'], 'readonly', t => t.objectStore('blobs').get(id)),
+  albums: async () => Promise.all((await readTx('albums', t => t.objectStore('albums').getAll())).map(r => openRec('albums', r))),
+  album: async id => openRec('albums', await readTx('albums', t => t.objectStore('albums').get(id))),
+  putAlbum: async a => { const r = await sealRec('albums', a); return tx(['albums'], 'readwrite', t => { t.objectStore('albums').put(r); }); },
+  photosOf: async albumId => Promise.all((await readTx('photos', t => t.objectStore('photos').index('albumId').getAll(albumId))).map(r => openRec('photos', r))),
+  putPhotoMeta: async p => { const r = await sealRec('photos', p); return tx(['photos'], 'readwrite', t => { t.objectStore('photos').put(r); }); },
+  addPhoto: async (meta, blobs) => {
+    const b = await sealBlobs(meta.id, blobs.full, blobs.thumb), m = await sealRec('photos', meta);
+    return tx(['photos', 'blobs'], 'readwrite', t => { t.objectStore('blobs').put(b); t.objectStore('photos').put(m); });
+  },
+  blobs: async id => openBlobs(await readTx('blobs', t => t.objectStore('blobs').get(id))),
   deletePhotos: ids => tx(['photos', 'blobs'], 'readwrite', t => {
     for (const id of ids) { t.objectStore('photos').delete(id); t.objectStore('blobs').delete(id); }
   }),
@@ -1050,8 +1103,168 @@ const DB = {
       photos.delete(c.primaryKey); blobs.delete(c.primaryKey);
       c.continue();
     };
-  })
+  }),
+  meta: id => tx(['meta'], 'readonly', t => t.objectStore('meta').get(id)),
+  putMeta: rec => tx(['meta'], 'readwrite', t => { t.objectStore('meta').put(rec); }),
+  deleteMeta: id => tx(['meta'], 'readwrite', t => { t.objectStore('meta').delete(id); })
 };
+/* ---------- Palavra-passe e cifra (opcional) ----------
+   Com a palavra-passe ligada, os álbuns, as legendas e as fotografias ficam cifrados no IndexedDB com
+   AES-GCM de 256 bits (WebCrypto, sem bibliotecas). A chave dos dados é aleatória e fica guardada
+   "embrulhada" por uma chave derivada da palavra-passe (PBKDF2-SHA-256, 600 000 iterações).
+   A palavra-passe nunca é guardada: sem ela, ninguém consegue ler as fotografias — nem o autor da app.
+   A chave só existe em memória enquanto a app está desbloqueada. */
+const KDF_ITER = 600000;
+const PW_MIN = 8;
+const AUTO_LOCK_MS = 5 * 60e3;               // bloqueia ao voltar, se a app esteve escondida mais do que isto
+const enc8 = new TextEncoder(), dec8 = new TextDecoder();
+const Vault = {
+  rec: null, key: null, plain: false,
+  get enabled() { return !!this.rec; },
+  get locked() { return !!this.rec && !this.key; }
+};
+class LockedError extends UserError { constructor() { super('O Folio está bloqueado. Desbloqueia-o com a palavra-passe.'); } }
+const rand = n => crypto.getRandomValues(new Uint8Array(n));
+const aad = (store, id, field) => enc8.encode(`folio:${store}:${id}:${field}`);
+const IMG_TYPES = ['image/jpeg', 'image/webp', 'image/png'];
+const isBytes = (v, n) => v instanceof Uint8Array && (n === undefined || v.length === n);
+function validLockRec(r) {
+  return !!r && typeof r === 'object' && r.v === 1 && r.kdf === 'PBKDF2-SHA256' && Number.isInteger(r.iter) && r.iter >= 100000 && r.iter <= 10000000 &&
+    isBytes(r.salt, 16) && isBytes(r.iv, 12) && isBytes(r.wrapped, 48) && ['encrypting', 'on', 'decrypting'].includes(r.state);
+}
+async function deriveKek(password, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', enc8.encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['wrapKey', 'unwrapKey']);
+}
+async function wrapDek(dek, password) {
+  const salt = rand(16), iv = rand(12);
+  const kek = await deriveKek(password, salt, KDF_ITER);
+  const wrapped = new Uint8Array(await crypto.subtle.wrapKey('raw', dek, kek, { name: 'AES-GCM', iv, additionalData: enc8.encode('folio:dek') }));
+  return { kdf: 'PBKDF2-SHA256', iter: KDF_ITER, salt, iv, wrapped };
+}
+/** Devolve a chave dos dados, ou null se a palavra-passe estiver errada. */
+async function unwrapDek(rec, password, extractable = false) {
+  if (!validLockRec(rec) || typeof password !== 'string' || !password) return null;
+  try {
+    const kek = await deriveKek(password, rec.salt, rec.iter);
+    return await crypto.subtle.unwrapKey('raw', rec.wrapped, kek, { name: 'AES-GCM', iv: rec.iv, additionalData: enc8.encode('folio:dek') },
+      { name: 'AES-GCM', length: 256 }, extractable, ['encrypt', 'decrypt']);
+  } catch (_) { return null; }
+}
+async function encBytes(data, ad) {
+  const iv = rand(12);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: ad }, Vault.key, data));
+  const out = new Uint8Array(12 + ct.length);
+  out.set(iv); out.set(ct, 12);
+  return out;
+}
+async function decBytes(buf, ad) {
+  const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+  if (u.length < 29) throw new Error('Dados cifrados inválidos');
+  return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12), additionalData: ad }, Vault.key, u.subarray(12));
+}
+const PLAIN_KEYS = Object.freeze({ albums: ['id'], photos: ['id', 'albumId'] });   // o resto do registo vai cifrado
+async function sealRec(store, rec) {
+  if (!Vault.rec || Vault.plain) return rec;
+  if (!Vault.key) throw new LockedError();
+  const out = {};
+  for (const k of PLAIN_KEYS[store]) out[k] = rec[k];
+  out.enc = await encBytes(enc8.encode(JSON.stringify(rec)), aad(store, rec.id, 'rec'));
+  return out;
+}
+async function openRec(store, rec) {
+  if (!rec || !rec.enc) return rec;
+  if (!Vault.key) throw new LockedError();
+  const obj = JSON.parse(dec8.decode(await decBytes(rec.enc, aad(store, rec.id, 'rec'))));
+  if (!obj || typeof obj !== 'object' || obj.id !== rec.id) throw new Error('Registo cifrado inválido');
+  return obj;
+}
+async function sealBlobs(id, full, thumb) {
+  if (!Vault.rec || Vault.plain) return { id, full, thumb };
+  if (!Vault.key) throw new LockedError();
+  const one = async (b, f) => new Blob([await encBytes(await b.arrayBuffer(), aad('blobs', id, f))], { type: 'application/octet-stream' });
+  return { id, enc: 1, full: await one(full, 'full'), thumb: await one(thumb, 'thumb'), fullType: full.type, thumbType: thumb.type };
+}
+async function openBlobs(rec) {
+  if (!rec || !rec.enc) return rec;
+  if (!Vault.key) throw new LockedError();
+  const one = async (b, f, type) => new Blob([await decBytes(await b.arrayBuffer(), aad('blobs', rec.id, f))], { type: IMG_TYPES.includes(type) ? type : 'image/jpeg' });
+  return { id: rec.id, full: await one(rec.full, 'full', rec.fullType), thumb: await one(rec.thumb, 'thumb', rec.thumbType) };
+}
+/** Volta a gravar cada registo, cifrado (toPlain = false) ou decifrado (toPlain = true).
+    Só mexe nos que ainda não estão como devem: se for interrompido, retoma no próximo desbloqueio. */
+async function recryptAll(toPlain, onProgress = () => {}) {
+  const keysOf = store => tx([store], 'readonly', t => t.objectStore(store).getAllKeys());
+  const get = (store, id) => tx([store], 'readonly', t => t.objectStore(store).get(id));
+  const put = (store, v) => tx([store], 'readwrite', t => { t.objectStore(store).put(v); });
+  const jobs = [];
+  for (const store of ['albums', 'photos', 'blobs']) for (const id of await keysOf(store)) jobs.push([store, id]);
+  Vault.plain = toPlain;
+  try {
+    for (let i = 0; i < jobs.length; i++) {
+      const [store, id] = jobs[i];
+      const raw = await get(store, id);
+      if (raw && !!raw.enc === toPlain) {
+        if (store === 'blobs') { const b = await openBlobs(raw); await put(store, await sealBlobs(id, b.full, b.thumb)); }
+        else await put(store, await sealRec(store, await openRec(store, raw)));
+      }
+      onProgress(i + 1, jobs.length);
+    }
+  } finally { Vault.plain = false; }
+}
+async function loadVault() {
+  try { Vault.rec = (await DB.meta('lock')) || null; } catch (_) { Vault.rec = null; }
+  Vault.key = null;
+}
+const vaultChannel = 'BroadcastChannel' in window ? new BroadcastChannel('folio-vault') : null;
+const announceVault = () => { try { if (vaultChannel) vaultChannel.postMessage('changed'); } catch (_) {} };
+/** Termina uma cifra ou decifra que tenha ficado a meio. */
+async function finishVault() {
+  const rec = Vault.rec;
+  if (!rec || rec.state === 'on') return;
+  const decrypting = rec.state === 'decrypting';
+  Busy.show(decrypting ? 'A retirar a palavra-passe' : 'A cifrar os álbuns');
+  await wakeLock(true);
+  try {
+    await recryptAll(decrypting, (i, n) => Busy.progress(i, n, `${i} de ${n}`));
+    if (decrypting) { await DB.deleteMeta('lock'); Vault.rec = null; Vault.key = null; }
+    else { rec.state = 'on'; await DB.putMeta(rec); }
+  } finally { Busy.hide(); }
+  blobCache.clear();
+  announceVault();
+}
+async function enablePassword(pw) {
+  const dek = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+  const w = await wrapDek(dek, pw);
+  const raw = new Uint8Array(await crypto.subtle.exportKey('raw', dek));
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);   // em memória: não exportável
+  raw.fill(0);
+  const rec = { id: 'lock', v: 1, state: 'encrypting', ...w };
+  await DB.putMeta(rec);
+  Vault.rec = rec; Vault.key = key;
+  await finishVault();
+}
+async function changePassword(oldPw, newPw) {
+  const dek = await unwrapDek(Vault.rec, oldPw, true);
+  if (!dek) return false;
+  const rec = { ...Vault.rec, ...(await wrapDek(dek, newPw)) };
+  await DB.putMeta(rec);
+  Vault.rec = rec;
+  announceVault();
+  return true;
+}
+async function disablePassword() {
+  Vault.rec.state = 'decrypting';
+  await DB.putMeta(Vault.rec);
+  await finishVault();
+}
+async function unlockVault(pw) {
+  const key = await unwrapDek(Vault.rec, pw);
+  if (!key) return false;
+  Vault.key = key;
+  if (Vault.rec.state !== 'on') await finishVault();
+  return true;
+}
 
 const blobCache = new Map();   // id → { full, thumb } (referências, não bytes)
 async function getBlob(id, kind) {
@@ -1796,6 +2009,7 @@ function showView(name) {
   state.view = name;
   $('#view-library').hidden = name !== 'library';
   $('#view-reader').hidden = name !== 'album';
+  $('#view-lock').hidden = name !== 'lock';
 }
 
 /* ---------- Capa ---------- */
@@ -3467,6 +3681,115 @@ async function openBook() {
 }
 
 /* =====================================================================
+   13c. PALAVRA-PASSE — ecrã de bloqueio, ativar, mudar e desligar
+   ===================================================================== */
+function showLockScreen() {
+  showView('lock');
+  setTheme(PAPER);
+  const input = $('#lk-pass'), err = $('#lk-err'), go = $('#lk-go');
+  input.value = ''; err.hidden = true; go.disabled = false; go.textContent = 'Desbloquear';
+  setTimeout(() => { try { input.focus(); } catch (_) {} }, 60);
+}
+async function onUnlockSubmit(e) {
+  e.preventDefault();
+  const input = $('#lk-pass'), err = $('#lk-err'), go = $('#lk-go');
+  if (go.disabled) return;
+  err.hidden = true;
+  if (!input.value) { err.textContent = 'Escreve a palavra-passe.'; err.hidden = false; return; }
+  go.disabled = true; go.textContent = 'A verificar…';
+  let ok = false;
+  try { ok = await unlockVault(input.value); }
+  catch (ex) { console.error(ex); notify('Não foi possível desbloquear', explain(ex, 'Erro ao ler o armazenamento local.')); }
+  go.disabled = false; go.textContent = 'Desbloquear';
+  if (!ok) { err.textContent = 'Palavra-passe errada.'; err.hidden = false; input.select(); return; }
+  input.value = '';
+  history.replaceState({ view: 'library', sheets: [] }, '');
+  showLibrary();
+}
+async function forgotPassword() {
+  const a = await ask({
+    title: 'Esqueceste-te da palavra-passe?',
+    text: 'Sem ela, as fotografias não podem ser abertas por ninguém, nem pelo autor da app. A única saída é apagar todos os álbuns deste aparelho e começar de novo. Se tiveres cópias exportadas (.zip), podes importá-las depois.',
+    ok: 'Apagar tudo', danger: true
+  });
+  if (a !== 'ok') return;
+  const b = await ask({ title: 'Apagar mesmo todos os álbuns?', text: 'Esta ação não pode ser anulada.', ok: 'Apagar todos', danger: true });
+  if (b !== 'ok') return;
+  try {
+    const db = await openDB();
+    db.close(); dbPromise = null;
+    await new Promise((resolve, reject) => {
+      const r = indexedDB.deleteDatabase(DB_NAME);
+      r.onsuccess = resolve; r.onerror = () => reject(r.error); r.onblocked = resolve;
+    });
+  } catch (ex) { notify('Não foi possível apagar', explain(ex, 'Erro ao aceder ao armazenamento local.')); return; }
+  announceVault();
+  location.reload();
+}
+/** Pede as palavras-passe. mode: 'enable' | 'change' | 'disable'. Devolve { cur, nw } ou null. */
+async function passwordDialog(mode) {
+  const d = $('#dlg-pass'), form = $('#pw-form'), err = $('#pw-err'), go = $('#pw-go');
+  const cur = $('#pw-cur'), nw = $('#pw-new'), rep = $('#pw-rep'), ack = $('#pw-ack');
+  const T = {
+    enable: ['Proteger com palavra-passe', `Os álbuns, as legendas e as fotografias passam a ficar cifrados neste aparelho. A app pede a palavra-passe sempre que abre e bloqueia-se sozinha depois de ${AUTO_LOCK_MS / 60e3} minutos em segundo plano. Uma frase com várias palavras é mais fácil de lembrar e mais segura.`, 'Ativar'],
+    change: ['Mudar a palavra-passe', 'Os álbuns continuam cifrados. Só muda a palavra-passe que os abre.', 'Mudar'],
+    disable: ['Desligar a palavra-passe', 'Os álbuns deixam de estar cifrados e a app deixa de pedir palavra-passe. Quem usar este aparelho e este navegador passa a conseguir vê-los.', 'Desligar']
+  }[mode];
+  $('#pw-title').textContent = T[0];
+  $('#pw-text').textContent = T[1];
+  go.textContent = T[2];
+  go.className = 'btn ' + (mode === 'disable' ? 'btn-danger' : 'btn-ink');
+  $('#pw-cur-f').hidden = mode === 'enable';
+  $('#pw-new-f').hidden = $('#pw-rep-f').hidden = mode === 'disable';
+  $('#pw-ack-f').hidden = mode !== 'enable';
+  for (const el of [cur, nw, rep]) el.value = '';
+  ack.checked = false; err.hidden = true; go.disabled = false;
+  let result = null;
+  const fail = msg => { err.textContent = msg; err.hidden = false; };
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (go.disabled) return;
+    err.hidden = true;
+    if (mode !== 'enable' && !cur.value) return fail('Escreve a palavra-passe atual.');
+    if (mode !== 'disable') {
+      if (nw.value.length < PW_MIN) return fail(`A nova palavra-passe tem de ter pelo menos ${PW_MIN} caracteres.`);
+      if (nw.value !== rep.value) return fail('As duas palavras-passe novas não são iguais.');
+      if (mode === 'change' && nw.value === cur.value) return fail('A nova palavra-passe é igual à atual.');
+    }
+    if (mode === 'enable' && !ack.checked) return fail('Confirma que percebeste o aviso.');
+    if (mode !== 'enable') {
+      go.disabled = true; const label = go.textContent; go.textContent = 'A verificar…';
+      const ok = !!(await unwrapDek(Vault.rec, cur.value));
+      go.disabled = false; go.textContent = label;
+      if (!ok) { cur.select(); return fail('A palavra-passe atual está errada.'); }
+    }
+    result = { cur: cur.value, nw: nw.value };
+    d.close('go');
+  };
+  const r = await openSheet(d);
+  for (const el of [cur, nw, rep]) el.value = '';
+  form.onsubmit = null;
+  return r === 'go' ? result : null;
+}
+async function passwordFlow(mode) {
+  const v = await passwordDialog(mode);
+  if (!v) return;
+  try {
+    if (mode === 'enable') { await enablePassword(v.nw); toast('Palavra-passe ativada. Os álbuns estão cifrados neste aparelho.', 4600); }
+    else if (mode === 'change') { if (await changePassword(v.cur, v.nw)) toast('Palavra-passe mudada.'); }
+    else { await disablePassword(); toast('Palavra-passe desligada. Os álbuns deixaram de estar cifrados.', 4600); }
+  } catch (e) {
+    console.error(e);
+    notify('Não foi possível concluir', explain(e, 'Ocorreu um erro. Os álbuns não se perdem: volta a tentar.'));
+  }
+  if (state.view === 'library') renderLibrary();
+}
+function lockNow() {
+  if (!Vault.enabled || updateBusy()) return;
+  location.reload();                       // a chave só vive em memória: recarregar apaga-a por completo
+}
+
+/* =====================================================================
    13. MENUS + PRIVACIDADE
    ===================================================================== */
 function albumMenu() {
@@ -3486,8 +3809,9 @@ function libraryMenu() {
   const items = [
     { label: 'Novo álbum', icon: 'plus', run: () => editAlbum(null) },
     { label: 'Importar álbum', hint: 'Abrir um .zip recebido de outro telemóvel', icon: 'import', now: () => $('#file-album').click() },
-    { label: 'Privacidade e armazenamento', hint: 'Onde ficam as fotografias e quanto espaço ocupam', icon: 'lock', run: showInfo }
+    { label: 'Privacidade e armazenamento', hint: 'Palavra-passe, espaço ocupado e atualizações', icon: 'lock', run: showInfo }
   ];
+  if (Vault.enabled) items.push({ label: 'Bloquear agora', hint: 'Volta a pedir a palavra-passe', icon: 'lock', run: lockNow });
   if (HAS_SUPPORT) {
     const opts = [SUPPORT.sponsors && 'GitHub Sponsors', SUPPORT.liberapay && 'Liberapay', SUPPORT.coins.length && 'criptomoedas'].filter(Boolean);
     const hint = opts.length > 1 ? opts.slice(0, -1).join(', ') + ' ou ' + opts[opts.length - 1] : opts[0];
@@ -3504,13 +3828,18 @@ async function showInfo() {
   btn.hidden = true;
   const setPersist = on => { $('#info-persist').textContent = on ? 'Ativa' : 'Não ativa'; btn.hidden = !!on; };
   btn.onclick = async () => { const ok = await requestPersistence(); setPersist(ok); if (!ok) toast('O Chrome ainda não autorizou. Instala a app no ecrã principal e tenta de novo.', 5000); };
+  $('#info-lock').textContent = Vault.enabled ? 'Ligada · álbuns cifrados' : 'Desligada';
+  $('#info-lock-on').hidden = Vault.enabled;
+  $('#info-lock-change').hidden = $('#info-lock-off').hidden = !Vault.enabled;
+  for (const [sel, v] of [['#info-lock-on', 'lock:enable'], ['#info-lock-change', 'lock:change'], ['#info-lock-off', 'lock:disable']]) $(sel).onclick = () => d.close(v);
   const pending = openSheet(d);
   try {
     const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
     $('#info-usage').textContent = est ? `${formatBytes(est.usage || 0)} de ${formatBytes(est.quota || 0)}` : 'Indisponível';
   } catch (_) { $('#info-usage').textContent = 'Indisponível'; }
   try { setPersist(navigator.storage && navigator.storage.persisted ? await navigator.storage.persisted() : false); } catch (_) { setPersist(false); }
-  await pending;
+  const r = await pending;
+  if (r && r.startsWith('lock:')) await passwordFlow(r.slice(5));
 }
 
 /* =====================================================================
@@ -3700,6 +4029,21 @@ function init() {
   $('#busy-cancel').addEventListener('click', () => { Busy.cancelled = true; $('#busy-detail').textContent = 'A cancelar…'; });
   $('#file-photos').addEventListener('change', e => { const files = Array.from(e.target.files || []); e.target.value = ''; addPhotos(files); });
   $('#file-album').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; importAlbumFile(f); });
+  $('#lk-form').addEventListener('submit', onUnlockSubmit);
+  $('#lk-forgot').addEventListener('click', forgotPassword);
+  let hiddenAt = 0, pickingFiles = false;
+  for (const sel of ['#file-photos', '#file-album', '#file-replace']) $(sel).addEventListener('click', () => { pickingFiles = true; });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+    const away = hiddenAt ? Date.now() - hiddenAt : 0, picking = pickingFiles;
+    hiddenAt = 0; pickingFiles = false;
+    if (!Vault.enabled || !Vault.key || away < AUTO_LOCK_MS || picking) return;   // escolher fotografias não bloqueia
+    setTimeout(lockNow, 400);
+  });
+  if (vaultChannel) vaultChannel.onmessage = () => {       // outro separador mudou a palavra-passe: recomeça
+    const go = () => { if (updateBusy()) setTimeout(go, 2000); else location.reload(); };
+    go();
+  };
   $('#ub-go').addEventListener('click', applyUpdate);
   $('#ub-later').addEventListener('click', hideUpdateBar);
   $('#info-update-btn').addEventListener('click', () => checkForUpdate({ manual: true }));
@@ -3724,6 +4068,7 @@ function init() {
     const st = e.state || { view: 'library' };
     const keep = new Set(Array.isArray(st.sheets) ? st.sheets : []);
     for (const d of openSheets.slice().reverse()) if (!keep.has(d.id)) d.close('');
+    if (Vault.locked) return;
     if (st.view === 'album' && typeof st.id === 'string') {
       if (!(state.view === 'album' && state.album && state.album.id === st.id)) openAlbum(st.id, { push: false });
     } else if (state.view !== 'library') showLibrary();
@@ -3731,8 +4076,8 @@ function init() {
   window.addEventListener('unhandledrejection', e => { console.error(e.reason); });
 
   history.replaceState({ view: 'library', sheets: [] }, '');
-  showLibrary();
   registerServiceWorker();
+  loadVault().then(() => { if (Vault.enabled) showLockScreen(); else showLibrary(); });
 }
 
 init();
