@@ -8,7 +8,7 @@
  */
 'use strict';
 
-const VERSION = 'folio-v2.0.0';
+const VERSION = 'folio-v2.1.0';
 const SHELL = [
   './',
   './index.html',

@@ -11,7 +11,7 @@
   • a página não pode enviar dados para nenhum servidor externo.
   Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sl+IoGmTUzIWwNs1anTwV//rmsn7vAmXiCwjhtXObPs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5HrrfR4ZVirZ+5pldiGbZZDzFp72GgSOtHjRETO3DRs='; style-src 'unsafe-inline'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
   ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
@@ -331,6 +331,48 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .back-title{font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
 /* Seletores */
 .swatch-paper{background:var(--paper)}
+.seg-grid{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border:0;gap:0;overflow:visible}
+.seg-grid button{border:1px solid var(--ink);margin:0 -1px -1px 0;min-height:40px}
+.seg-grid button+button{border-left:1px solid var(--ink)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
+.row3 .field span{white-space:normal;line-height:1.25}
+.sw-grid .thumb{width:calc((100% - 18px)/4);height:auto;aspect-ratio:1}
+.sw-grid{gap:6px}
+/* Página dupla (leitor) */
+.page-spread{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 40px}
+.spread-frame{position:relative;width:100%;aspect-ratio:var(--fmt2,2/1);min-height:0;overflow:hidden;background:var(--paper-2);line-height:0;display:block;flex:none}
+.spread-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+.spread-frame img.ready{opacity:1}
+.spread-fold{position:absolute;top:0;bottom:0;left:50%;width:18px;transform:translateX(-50%);background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.16) 48%,rgba(255,255,255,.12) 52%,rgba(0,0,0,0));pointer-events:none}
+.page-spread .cap{width:min(86vw,520px);margin-top:18px}
+.mini.wide{grid-column:span 2;aspect-ratio:var(--fmt2,2)}
+.mini-fold{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(0,0,0,.25);box-shadow:0 0 6px rgba(0,0,0,.25)}
+.mini-warn{position:absolute;top:4px;left:4px;right:4px;padding:3px 5px;background:#9a2a1c;color:#fff;font-family:var(--sans);font-size:.5rem;line-height:1.25;letter-spacing:.02em;text-align:left}
+/* Livro 3D */
+.bk-stage{position:relative;flex:1 1 auto;min-height:300px;perspective:1600px;perspective-origin:50% 40%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:radial-gradient(ellipse at 50% 62%,rgba(0,0,0,.07),rgba(0,0,0,0) 60%)}
+.bk-anchor{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.bk-book{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.bk-group{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.bk-group[hidden]{display:none}
+.bk-face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff}
+.bk-face canvas,.bk-page canvas{display:block;width:100%;height:100%}
+.bk-cover{border-radius:0 2px 2px 0;box-shadow:inset 3px 0 4px -2px rgba(0,0,0,.35)}
+.bk-spine{transform-origin:50% 50%;box-shadow:inset 0 0 6px rgba(0,0,0,.35)}
+.bk-edge{background:repeating-linear-gradient(90deg,#f3efe6 0 1px,#ddd6c7 1px 2px)}
+.bk-edge-h{background:repeating-linear-gradient(0deg,#f3efe6 0 1px,#ddd6c7 1px 2px)}
+.bk-endpaper{background:var(--paper-2)}
+.bk-leaf{position:absolute;left:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.bk-page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.bk-page-back{transform:rotateY(180deg)}
+.bk-page-front{box-shadow:inset 10px 0 12px -10px rgba(0,0,0,.35)}
+.bk-page-back{box-shadow:inset -10px 0 12px -10px rgba(0,0,0,.35)}
+.bk-book.soft .bk-cover{border-radius:0}
+.bk-face.bk-endpaper,.bk-page.bk-endpaper{background:#f6f3ec}
+#sw-from-album{margin-top:22px}
+.bk-controls{padding:10px 18px calc(var(--sab) + 14px);display:grid;gap:10px;border-top:1px solid var(--rule);background:var(--paper)}
+.bk-label{text-align:center;margin:0;min-height:1em}
+.bk-nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+@media (prefers-reduced-motion:reduce){.bk-book,.bk-leaf{transition-duration:.01s}}
 .seg-wide{display:flex;width:100%}
 .seg-wide button{flex:1 1 0;padding:0 4px;min-width:0}
 .pick .pick-art-btn{display:grid;place-items:center;background:var(--paper-2);color:var(--ink)}
@@ -411,6 +453,8 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v6H7z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M5 9h13l-3.5-3.5M19 15H6l3.5 3.5"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 19.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 7.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/></symbol>
   <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3.5 9h17v3h-17zM12 9v11"/><path d="M12 9C10.5 6 7.5 5.5 7.5 7.4 7.5 9 12 9 12 9zM12 9c1.5-3 4.5-3.5 4.5-1.6C16.5 9 12 9 12 9z"/></symbol>
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8.5 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2"/></symbol>
@@ -499,6 +543,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
     <div class="ph-tools">
       <button type="button" id="ph-prev" class="btn" aria-label="Mover para trás">← Para trás</button>
       <button type="button" id="ph-next" class="btn" aria-label="Mover para a frente">Para a frente →</button>
+      <button type="button" id="ph-swap" class="btn wide"><svg class="ico"><use href="#i-swap"/></svg>Trocar fotografia</button>
       <button type="button" id="ph-cover" class="btn wide">Usar na capa</button>
       <button type="button" id="ph-page" class="btn wide">Layout e fundo da página</button>
       <button type="button" id="ph-delete" class="btn-quiet danger-text wide">Remover do álbum</button>
@@ -556,7 +601,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <h2 id="pg-heading" class="sheet-title">Página</h2>
       <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
     </div>
-    <div class="field"><span>Layout</span><div id="pg-layout" class="seg seg-wide" role="group" aria-label="Layout da página"></div></div>
+    <div class="field"><span>Layout</span><div id="pg-layout" class="seg seg-grid" role="group" aria-label="Layout da página"></div><p id="pg-layout-note" class="sup-note" hidden></p></div>
     <div class="field"><span>Fundo</span><div id="pg-bg" class="swatches" role="group" aria-label="Cor de fundo"></div></div>
     <div id="pg-text-fields">
       <label class="field"><span>Antetítulo</span><input id="pg-eyebrow" class="input" maxlength="60" autocomplete="off" placeholder="Dia 3"></label>
@@ -575,6 +620,41 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
   </form>
 </dialog>
 
+<dialog id="dlg-swap" class="sheet" aria-labelledby="sw-title">
+  <div class="sheet-body">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="sw-title" class="sheet-title">Trocar fotografia</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <button type="button" id="sw-gallery" class="btn btn-ink btn-block"><svg class="ico"><use href="#i-image"/></svg>Escolher outra da galeria</button>
+    <p class="sup-note">A nova fotografia fica neste lugar. A atual não é apagada: passa para o fim do álbum.</p>
+    <div id="sw-from-album">
+      <p class="sup-h">Ou troca de lugar com outra do álbum</p>
+      <div id="sw-grid" class="thumbs sw-grid"></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="dlg-book" class="sheet full book-dlg" aria-labelledby="bk-title">
+  <div class="org-bar">
+    <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-back"/></svg></button>
+    <h2 id="bk-title">Livro</h2>
+    <span></span>
+  </div>
+  <div id="bk-stage" class="bk-stage" aria-label="Livro em 3D. Arrasta para rodar, toca à direita para avançar e à esquerda para recuar.">
+    <div class="bk-anchor"><div id="bk-book" class="bk-book"></div></div>
+  </div>
+  <div class="bk-controls">
+    <div id="bk-views" class="seg seg-wide" role="group" aria-label="Vista"></div>
+    <p id="bk-label" class="caps muted bk-label" aria-live="polite"></p>
+    <div class="bk-nav">
+      <button type="button" id="bk-prev" class="btn">← Anterior</button>
+      <button type="button" id="bk-next" class="btn btn-ink">Abrir o livro →</button>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="dlg-print" class="sheet full" aria-labelledby="pr-title">
   <div class="org-bar">
     <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-back"/></svg></button>
@@ -583,14 +663,16 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
   </div>
   <div id="pr-body" class="sheet-body org-body">
     <p class="sheet-text">Cria dois PDF prontos para uma gráfica: o <em>miolo</em> (as páginas) e a <em>capa completa</em> (contracapa, lombada e capa), com sangria.</p>
+    <div class="field"><span>Encadernação</span><div id="pr-binding" class="seg seg-wide" role="group" aria-label="Encadernação"></div><p id="pr-binding-note" class="sup-note"></p></div>
     <div class="field"><span>Formato</span><div id="pr-format" class="seg seg-wide" role="group" aria-label="Formato"></div></div>
-    <div class="row2">
+    <div class="row3">
       <label class="field"><span>Sangria (mm)</span><input id="pr-bleed" class="input" type="number" inputmode="decimal" min="0" max="10" step="0.5"></label>
+      <label class="field"><span>Margem da capa (mm)</span><input id="pr-cbleed" class="input" type="number" inputmode="decimal" min="0" max="30" step="0.5"></label>
       <label class="field"><span>Lombada (mm)</span><input id="pr-spine" class="input" type="number" inputmode="decimal" min="0" max="80" step="0.5"></label>
     </div>
     <div class="field"><span>Resolução</span><div id="pr-dpi" class="seg seg-wide" role="group" aria-label="Resolução"></div></div>
     <div class="field"><span>Fundo das páginas</span><div id="pr-paper" class="seg seg-wide" role="group" aria-label="Fundo das páginas"></div></div>
-    <p class="sup-note">A sangria e a largura da lombada dependem da gráfica, do papel e do número de páginas: confirma estes dois valores com ela antes de enviar.</p>
+    <p class="sup-note">A sangria, a margem da capa e a largura da lombada dependem da gráfica, do papel e do número de páginas: confirma estes valores com ela antes de enviar.</p>
     <div id="pr-status" class="pr-status" aria-live="polite"></div>
     <div class="sheet-actions"><button type="button" id="pr-go" class="btn btn-ink btn-block"><svg class="ico"><use href="#i-print"/></svg>Gerar PDF para a gráfica</button></div>
     <p class="sup-h pr-h">Pré-visualização</p>
@@ -700,6 +782,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
 <input type="file" id="file-photos" accept="image/*" multiple hidden>
 <input type="file" id="file-album" accept=".zip,application/zip" hidden>
+<input type="file" id="file-replace" accept="image/*" hidden>
 
 <script>
 (() => {
@@ -708,7 +791,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 /* =====================================================================
    1. CONFIGURAÇÃO
    ===================================================================== */
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const DB_NAME = 'folio';
 const DB_VERSION = 1;
 const FORMAT_ID = 'folio-album';
@@ -730,10 +813,10 @@ const MAX_IMPORT_DIM = 8192;
 
 const PAPER = '#f4f1ea';
 const DEFAULT_COLOR = '#1f3047';
-const LAYOUTS = Object.freeze({ hero: 1, full: 1, duo: 2, grid: 4, text: 0 });   // fotografias por página
-const PHOTO_LAYOUTS = Object.freeze(['hero', 'full', 'duo', 'grid']);
+const LAYOUTS = Object.freeze({ hero: 1, full: 1, duo: 2, grid: 4, spread: 1, text: 0 });   // fotografias por página
+const PHOTO_LAYOUTS = Object.freeze(['hero', 'full', 'duo', 'grid', 'spread']);
 const V1_LAYOUTS = Object.freeze(['hero', 'duo', 'grid']);
-const LAYOUT_NAMES = Object.freeze({ hero: 'Destaque', full: 'Inteira', duo: 'Dupla', grid: 'Grelha', text: 'Texto' });
+const LAYOUT_NAMES = Object.freeze({ hero: 'Destaque', full: 'Inteira', duo: 'Duas fotos', grid: 'Grelha', spread: 'Página dupla', text: 'Texto' });
 const FORMATS = Object.freeze({                 // formato final do livro, em mm
   '20x20': Object.freeze({ w: 200, h: 200, short: '20×20', name: '20 × 20 cm' }),
   '19x27': Object.freeze({ w: 190, h: 270, short: '19×27', name: '19 × 27 cm (vertical)' }),
@@ -1442,6 +1525,32 @@ function syncPages(album, pages) {
   album.pages = next;
   return true;
 }
+/** Encadernações: muda a margem interior (junto à lombada). */
+const BINDINGS = Object.freeze({
+  layflat: Object.freeze({ name: 'Abertura plana', inner: 0.07 }),
+  hardcover: Object.freeze({ name: 'Tradicional', inner: 0.11 }),
+  softcover: Object.freeze({ name: 'Capa mole', inner: 0.12 })
+});
+/** Páginas físicas do livro. Uma página dupla ocupa 2 números e começa sempre numa página par (à esquerda);
+    se calhar numa página ímpar, sai como página inteira e fica marcada (demoted). */
+function physicalPages(pages) {
+  const out = [];
+  let num = 1;
+  for (const pg of pages) {
+    if (pg.type === 'spread' && num % 2 === 0) { out.push({ pg, num, half: 'L' }, { pg, num: num + 1, half: 'R' }); num += 2; }
+    else { out.push({ pg: pg.type === 'spread' ? { ...pg, type: 'full', demoted: true } : pg, num, half: null }); num += 1; }
+  }
+  return out;
+}
+/** id da página → { label: '4' ou '4–5', demoted } */
+function pageLabels(phys) {
+  const m = new Map();
+  for (const e of phys) {
+    if (e.half === 'R') continue;
+    m.set(e.pg.id, { label: e.half === 'L' ? `${e.num}–${e.num + 1}` : String(e.num), demoted: !!e.pg.demoted });
+  }
+  return m;
+}
 function clampNum(v, min, max, def) {
   const n = typeof v === 'number' ? v : parseFloat(v);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n * 2) / 2)) : def;
@@ -1474,7 +1583,11 @@ function normalizeAlbum(album, map) {
   };
   if (!same(back, album.back)) { album.back = back; dirty = true; }
   const pr = album.print && typeof album.print === 'object' ? album.print : {};
-  const print = { bleed: clampNum(pr.bleed, 0, 10, 3), spine: clampNum(pr.spine, 0, 80, 8), dpi: pr.dpi === 200 ? 200 : 300, paper: pr.paper === 'cream' ? 'cream' : 'white' };
+  const print = {
+    bleed: clampNum(pr.bleed, 0, 10, 3), coverBleed: clampNum(pr.coverBleed, 0, 30, 3), spine: clampNum(pr.spine, 0, 80, 8),
+    dpi: pr.dpi === 200 ? 200 : 300, paper: pr.paper === 'cream' ? 'cream' : 'white',
+    binding: typeof pr.binding === 'string' && Object.hasOwn(BINDINGS, pr.binding) ? pr.binding : 'layflat'
+  };
   if (!same(print, album.print)) { album.print = print; dirty = true; }
   if (!UID_RE.test(album.uid || '')) { album.uid = newId(); dirty = true; }
   return dirty;
@@ -1597,7 +1710,7 @@ async function actionSheet(title, items) {
 /* =====================================================================
    9. ESTADO + VISTAS
    ===================================================================== */
-const state = { view: 'library', album: null, photos: new Map(), pages: [], pageIdx: 0, backIdx: -1, lazy: null, libLazy: null, opening: false, orgRender: null };
+const state = { view: 'library', album: null, photos: new Map(), pages: [], phys: [], labels: new Map(), pageIdx: 0, backIdx: -1, lazy: null, libLazy: null, opening: false, orgRender: null, replaceTarget: null };
 
 /* ---------- Configuração do apoio (lida do bloco JSON no topo do ficheiro) ---------- */
 const COINS = Object.freeze([
@@ -1767,6 +1880,10 @@ function renderReader({ page = 0, pid = null, pageId = null } = {}) {
   const pages = paginate(album, state.photos);
   state.pages = pages;
   if (syncPages(album, pages)) DB.putAlbum(album).catch(() => {});
+  state.phys = physicalPages(pages);
+  state.labels = pageLabels(state.phys);
+  const fmt = FORMATS[album.format];
+  reader.style.setProperty('--fmt2', `${2 * fmt.w} / ${fmt.h}`);
   reader.style.setProperty('--on-cover', onColor(validColor(album.color) || DEFAULT_COLOR));
   $('#reader-title').textContent = album.title;
   const els = [coverPage(album)];
@@ -1859,12 +1976,22 @@ function textBlock(pg) {
     empty ? h('span', { class: 'tp-hint', text: 'Página em branco — toca para escrever' }) : null);
 }
 function pageEl(pg, i) {
-  const section = h('section', { class: 'page page-' + pg.type, 'aria-label': `Página ${i + 1}` });
+  const info = state.labels.get(pg.id), label = info ? info.label : String(i + 1);
+  const type = pg.type === 'spread' && info && info.demoted ? 'full' : pg.type;
+  const section = h('section', { class: 'page page-' + type, 'aria-label': `Página ${label}` });
   paintPageBg(section, pg.bg);
   const photos = pg.ids.map(id => state.photos.get(id)).filter(Boolean);
-  if (pg.type === 'text') {
+  if (type === 'spread' && photos.length) {
+    const p = photos[0];
+    section.append(
+      h('button', { type: 'button', class: 'spread-frame', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
+        lazyImg(p.id, 'full', state.lazy, { alt: p.caption || 'Fotografia' }), h('span', { class: 'spread-fold', 'aria-hidden': 'true' })),
+      captionEl(p), h('p', { class: 'folio', text: label }));
+    return section;
+  }
+  if (type === 'text') {
     section.append(textBlock(pg));
-  } else if (pg.type === 'full' && photos.length) {
+  } else if (type === 'full' && photos.length) {
     const p = photos[0];
     section.append(h('button', { type: 'button', class: 'full-btn', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
       lazyImg(p.id, 'full', state.lazy, { class: 'full-img', alt: p.caption || 'Fotografia' })));
@@ -1888,7 +2015,7 @@ function pageEl(pg, i) {
       : null).filter(Boolean);
     section.append(h('div', { class: 'lay lay-grid' }, cells, items.length ? h('ol', { class: 'plates' }, items) : null));
   }
-  section.append(h('p', { class: 'folio', text: String(i + 1) }));
+  section.append(h('p', { class: 'folio', text: label }));
   return section;
 }
 const pickPhotos = () => $('#file-photos').click();
@@ -1903,6 +2030,7 @@ function endPage(album, nPages) {
       h('p', { class: 'muted', text: `${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${plural(nPages, 'página', 'páginas')}` }),
       h('div', { class: 'end-actions' },
         h('button', { type: 'button', class: 'btn', onclick: pickPhotos }, icon('image'), 'Adicionar fotografias'),
+        h('button', { type: 'button', class: 'btn', onclick: () => openBook() }, icon('book'), 'Folhear em 3D'),
         h('button', { type: 'button', class: 'btn', onclick: () => printDialog() }, icon('print'), 'Imprimir para gráfica'),
         h('button', { type: 'button', class: 'btn', onclick: () => exportAlbum(state.album) }, icon('share'), 'Exportar para partilha')),
       h('p', { class: 'local' }, icon('lock'), 'Guardado apenas neste telemóvel')));
@@ -2093,7 +2221,7 @@ async function editPhoto(pid, { inOrganize = false } = {}) {
   const isCover = album.coverPhotoId === pid;
   $('#ph-cover').disabled = isCover;
   $('#ph-cover').textContent = isCover ? 'É a fotografia da capa' : 'Usar na capa';
-  for (const [sel, val] of [['#ph-prev', 'prev'], ['#ph-next', 'next'], ['#ph-cover', 'cover'], ['#ph-delete', 'delete'], ['#ph-page', 'page']]) $(sel).onclick = () => d.close(val);
+  for (const [sel, val] of [['#ph-prev', 'prev'], ['#ph-next', 'next'], ['#ph-swap', 'swap'], ['#ph-cover', 'cover'], ['#ph-delete', 'delete'], ['#ph-page', 'page']]) $(sel).onclick = () => d.close(val);
   const pending = openSheet(d);
   getBlob(pid, 'full').then(b => { if (d.open) { url = URL.createObjectURL(b); img.src = url; } }).catch(() => {});
   const r = await pending;
@@ -2113,6 +2241,8 @@ async function editPhoto(pid, { inOrganize = false } = {}) {
   if (r === 'prev' || r === 'next') {
     const j = idx + (r === 'prev' ? -1 : 1);
     if (j >= 0 && j < n) { [album.photoIds[idx], album.photoIds[j]] = [album.photoIds[j], album.photoIds[idx]]; await saveAlbum(album); changed = true; }
+  } else if (r === 'swap') {
+    if (await swapPhoto(pid)) changed = true;
   } else if (r === 'cover') {
     album.coverPhotoId = pid; album.coverArt = null; await saveAlbum(album); changed = true; toast('Capa atualizada.');
   } else if (r === 'delete') {
@@ -2142,6 +2272,54 @@ async function removePhoto(pid) {
   blobCache.delete(pid);
 }
 
+/** Trocar uma fotografia: com outra do álbum (trocam de lugar) ou por uma nova da galeria. */
+async function swapPhoto(pid) {
+  const album = state.album;
+  if (!album) return false;
+  const d = $('#dlg-swap'), grid = $('#sw-grid');
+  const lazy = new Lazy(d.querySelector('.sheet-body'), '200px 0px');
+  const others = album.photoIds.filter(id => id !== pid);
+  grid.replaceChildren(...others.map(id => h('button', { type: 'button', class: 'thumb', 'aria-label': 'Trocar de lugar com esta fotografia', onclick: () => d.close('pid:' + id) }, lazyImg(id, 'thumb', lazy))));
+  $('#sw-from-album').hidden = !others.length;
+  $('#sw-gallery').onclick = () => {
+    if (album.photoIds.length >= MAX_PHOTOS) { toast(`Cada álbum pode ter até ${MAX_PHOTOS} fotografias.`); return; }
+    state.replaceTarget = pid;
+    $('#file-replace').click();            // ainda dentro do toque: o Android abre a galeria
+    d.close('gallery');
+  };
+  const r = await openSheet(d);
+  lazy.destroy(); grid.replaceChildren();
+  if (!r || !r.startsWith('pid:')) return false;
+  const other = r.slice(4), i = album.photoIds.indexOf(pid), j = album.photoIds.indexOf(other);
+  if (i < 0 || j < 0) return false;
+  [album.photoIds[i], album.photoIds[j]] = [album.photoIds[j], album.photoIds[i]];
+  if (!(await saveAlbum(album))) return false;
+  toast('Fotografias trocadas de lugar.');
+  return true;
+}
+async function replaceWithFile(pid, file) {
+  const album = state.album;
+  state.replaceTarget = null;
+  if (!album || !file || !album.photoIds.includes(pid)) return;
+  Busy.show('A preparar a fotografia');
+  await wakeLock(true);
+  try {
+    const meta = await ingestFile(file, album.id);
+    state.photos.set(meta.id, meta);
+    const i = album.photoIds.indexOf(pid);
+    album.photoIds.splice(i, 1, meta.id);
+    album.photoIds.push(pid);                // a antiga não se perde: passa para o fim
+    if (album.coverPhotoId === pid) album.coverPhotoId = meta.id;
+    album.back.photoIds = album.back.photoIds.map(x => x === pid ? meta.id : x);
+    await saveAlbum(album);
+    Busy.hide();
+    if (state.view === 'album' && state.album === album) renderReader({ page: state.pageIdx, pid: meta.id });
+    toast('Fotografia trocada. A antiga passou para o fim do álbum.', 4800);
+  } catch (e) {
+    Busy.hide();
+    notify('Não foi possível usar esta fotografia', explain(e, 'O Chrome não conseguiu abrir este ficheiro (por exemplo, fotografias HEIC).'));
+  }
+}
 /* ---------- Página (layout, fundo, texto) ---------- */
 function afterPagesChanged(focusPageId) {
   if (state.orgRender) state.orgRender();          // organizador aberto: atualiza-o (o leitor atualiza ao fechar)
@@ -2154,7 +2332,8 @@ async function editPage(pageId) {
   if (idx < 0) return false;
   const stored = album.pages[idx];
   const shown = state.pages.find(p => p.id === pageId);
-  const num = shown ? state.pages.indexOf(shown) + 1 : idx + 1;
+  const info = pageLabels(physicalPages(state.pages)).get(pageId);
+  const num = info ? info.label : String(idx + 1);
   const d = $('#dlg-page');
   const draft = {
     type: shown ? shown.type : (stored.type || 'hero'), bg: stored.bg || null,
@@ -2162,7 +2341,12 @@ async function editPage(pageId) {
   };
   const isText = stored.type === 'text';
   $('#pg-heading').textContent = `Página ${num}`;
-  const showFields = () => { $('#pg-text-fields').hidden = draft.type !== 'text'; };
+  const showFields = () => {
+    $('#pg-text-fields').hidden = draft.type !== 'text';
+    const note = $('#pg-layout-note');
+    note.hidden = draft.type !== 'spread';
+    note.textContent = 'Uma fotografia a ocupar duas páginas lado a lado. Começa sempre numa página da esquerda: se for preciso, entra uma página em branco antes.';
+  };
   segmented($('#pg-layout'), Object.keys(LAYOUTS).map(k => [k, LAYOUT_NAMES[k]]), draft.type, v => { draft.type = v; showFields(); });
   swatchPicker($('#pg-bg'), draft.bg, c => { draft.bg = c; }, { withPaper: true });
   $('#pg-eyebrow').value = draft.eyebrow; $('#pg-title').value = draft.title; $('#pg-body').value = draft.body;
@@ -2203,7 +2387,11 @@ async function editPage(pageId) {
     body: cleanText($('#pg-body').value, TEXT_LIMITS.body, true), art: draft.art
   });
   album.pages[idx] = sanitizePage(next);
-  let focusId = stored.id, newId_ = null;
+  let focusId = stored.id, newId_ = null, padded = false;
+  if (next.type === 'spread' && r !== 'prev' && r !== 'next') {
+    const e = physicalPages(paginate(album, state.photos)).find(x => x.pg.id === stored.id);
+    if (e && e.pg.demoted) { album.pages.splice(idx, 0, blankTextPage()); padded = true; }
+  }
   if (r === 'prev' || r === 'next') {
     const j = idx + (r === 'prev' ? -1 : 1);
     if (j >= 0 && j < album.pages.length) [album.pages[idx], album.pages[j]] = [album.pages[j], album.pages[idx]];
@@ -2214,13 +2402,14 @@ async function editPage(pageId) {
   }
   await saveAlbum(album);
   afterPagesChanged(focusId);
+  if (padded) toast('Entrou uma página em branco antes, para a fotografia ficar nas duas páginas lado a lado. Podes escrever nela.', 5200);
   if (newId_) { toast('Página de texto acrescentada.'); await editPage(newId_); }
   return true;
 }
 
 /* ---------- Organizador em páginas duplas ---------- */
-function miniPage(pg, num, lazy) {
-  const el = h('button', { type: 'button', class: `mini t-${pg.type}`, 'aria-label': `Página ${num}: ${LAYOUT_NAMES[pg.type] || ''}`, onclick: () => editPage(pg.id) });
+function miniPage(pg, label, lazy, { wide = false } = {}) {
+  const el = h('button', { type: 'button', class: `mini t-${pg.type}${wide ? ' wide' : ''}`, 'aria-label': `Página ${label}: ${LAYOUT_NAMES[pg.type] || ''}`, onclick: () => editPage(pg.id) });
   const bg = validColor(pg.bg);
   if (bg) { el.style.backgroundColor = bg; el.style.color = onColor(bg); }
   const photos = pg.ids.map(id => state.photos.get(id)).filter(Boolean);
@@ -2228,11 +2417,14 @@ function miniPage(pg, num, lazy) {
   if (pg.type === 'text') {
     el.append(h('span', { class: 'mini-tx' }, pg.art ? artSvg(pg.art) : null,
       h('span', { class: 'mini-title', text: pg.title || pg.eyebrow || (pg.body ? '¶' : '') })));
-  } else if (pg.type === 'full' && photos.length) el.append(im(photos[0], 'mini-cover'));
-  else if (pg.type === 'hero' || photos.length === 1) el.append(h('span', { class: 'mini-box' }, im(photos[0], 'mini-contain')));
+  } else if ((pg.type === 'full' || pg.type === 'spread') && photos.length) {
+    el.append(im(photos[0], 'mini-cover'));
+    if (wide) el.append(h('span', { class: 'mini-fold', 'aria-hidden': 'true' }));
+  } else if (pg.type === 'hero' || photos.length === 1) el.append(h('span', { class: 'mini-box' }, im(photos[0], 'mini-contain')));
   else if (pg.type === 'duo') el.append(h('span', { class: 'mini-duo' + (photos.every(isPortrait) ? ' side' : '') }, photos.map(p => im(p, 'mini-contain'))));
   else el.append(h('span', { class: `mini-grid n${photos.length}` }, photos.map(p => h('span', null, im(p, 'mini-cover')))));
-  el.append(h('span', { class: 'mini-num', text: String(num) }));
+  if (pg.demoted) el.append(h('span', { class: 'mini-warn', text: 'Página dupla: tem de começar à esquerda' }));
+  el.append(h('span', { class: 'mini-num', text: String(label) }));
   return el;
 }
 async function organize() {
@@ -2247,23 +2439,27 @@ async function organize() {
     const pages = paginate(album, state.photos);
     state.pages = pages;
     if (syncPages(album, pages)) saveAlbum(album);
-    const n = pages.length, fmt = FORMATS[album.format];
+    const phys = physicalPages(pages);
+    state.phys = phys; state.labels = pageLabels(phys);
+    const n = phys.length, fmt = FORMATS[album.format];
     list.style.setProperty('--fmt', `${fmt.w} / ${fmt.h}`);
+    list.style.setProperty('--fmt2', `${2 * fmt.w} / ${fmt.h}`);
     $('#org-summary').textContent = `${plural(n, 'página', 'páginas')} · ${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${fmt.name}`;
     const need = Math.max(PRINT_MIN_PAGES, n + (n % 2)) - n;
     $('#org-print').textContent = need
       ? `Para imprimir são precisas pelo menos ${PRINT_MIN_PAGES} páginas, em número par: faltam ${need}. Podes acrescentá-las aqui; se não, entram em branco no fim do PDF.`
       : 'Pronto para imprimir: número de páginas par e acima do mínimo.';
     const blank = () => h('span', { class: 'mini mini-blank', 'aria-hidden': 'true' });
-    const spreads = n ? [[null, 0]] : [];
-    for (let i = 1; i < n; i += 2) spreads.push([i, i + 1 < n ? i + 1 : null]);
-    list.replaceChildren(...spreads.map(([l, r]) => {
-      const label = l === null ? '1' : r === null ? String(l + 1) : `${l + 1}–${r + 1}`;
-      return h('li', { class: 'spread' },
-        h('span', { class: 'spread-label caps', text: label }),
-        h('div', { class: 'spread-pages' },
-          l === null ? blank() : miniPage(pages[l], l + 1, lazy),
-          r === null ? blank() : miniPage(pages[r], r + 1, lazy)));
+    const byNum = new Map(phys.map(e => [e.num, e]));
+    const rows = n ? [[null, 1]] : [];
+    for (let i = 2; i <= n; i += 2) rows.push([i, i + 1 <= n ? i + 1 : null]);
+    list.replaceChildren(...rows.map(([l, r]) => {
+      const L = l === null ? null : byNum.get(l), R = r === null ? null : byNum.get(r);
+      const label = l === null ? '1' : r === null ? String(l) : `${l}–${r}`;
+      const inner = L && L.half === 'L'
+        ? [miniPage(L.pg, label, lazy, { wide: true })]
+        : [L ? miniPage(L.pg, String(L.num), lazy) : blank(), R ? miniPage(R.pg, String(R.num), lazy) : blank()];
+      return h('li', { class: 'spread' }, h('span', { class: 'spread-label caps', text: label }), h('div', { class: 'spread-pages' }, inner));
     }));
     body.scrollTop = keep;
   };
@@ -2291,7 +2487,6 @@ async function organize() {
   list.replaceChildren();
   renderReader({ page: state.pageIdx });
 }
-
 /* =====================================================================
    11. IMPORTAR DA GALERIA
    ===================================================================== */
@@ -2563,7 +2758,7 @@ function layoutInterior(pg, num, spec) {
   if (pg.blank) return ops;
   const ink = inkSet(bg), F = printFonts(s);
   const right = num % 2 === 1;                          // páginas ímpares ficam à direita
-  const m = { top: 0.08 * S, bottom: 0.11 * S, outer: 0.07 * S, inner: 0.09 * S };
+  const m = { top: 0.08 * S, bottom: 0.11 * S, outer: 0.07 * S, inner: (BINDINGS[spec.binding] || BINDINGS.layflat).inner * S };
   const cb = { x: b + (right ? m.inner : m.outer), y: b + m.top, w: W - m.inner - m.outer, h: H - m.top - m.bottom };
   const list = pg.ids.map(id => photos.get(id)).filter(Boolean);
   const gap = 4 * s;
@@ -2846,19 +3041,62 @@ function buildPdf(pages, title) {
 }
 
 /* ---------- Diálogo de impressão ---------- */
-function printSpec(album, { preview = false } = {}) {
+function layoutSpread(pg, spec) {
+  const { fmt, b, photos, paperBg } = spec;
+  const W = fmt.w, H = fmt.h, S = Math.min(W, H), s = S / 200;
+  const w = 2 * W + 2 * b, hh = H + 2 * b;
+  const ops = [{ t: 'rect', x: 0, y: 0, w, h: hh, fill: validColor(pg.bg) || paperBg }];
+  const p = photos.get(pg.ids[0]);
+  if (!p) return { ops, w, h: hh };
+  ops.push({ t: 'img', pid: p.id, mode: 'cover', x: 0, y: 0, w, h: hh });
+  if (p.caption || p.date) {                               // legenda no canto inferior da página da direita
+    const F = printFonts(s);
+    const x = b + W + 0.09 * S, maxW = Math.min(W - 0.16 * S, 110 * s);
+    const lines = p.caption ? measureLines(p.caption, F.cap, maxW, 2) : [];
+    const hL = blockH(lines, F.cap, 1.32), dGap = lines.length && p.date ? 1.8 * s : 0;
+    const y = b + H - 0.07 * S - (hL + (p.date ? dGap + F.date.size : 0));
+    ops.push({ t: 'grad', x: 0, y: y - 22 * s, w, h: hh - (y - 22 * s) });
+    if (lines.length) ops.push(linesOp(lines, F.cap, x, y, { color: 'rgba(255,255,255,0.95)', lineH: 1.32 }));
+    if (p.date) ops.push(linesOp([fmtDate(p.date)], F.date, x, y + hL + dGap, { color: 'rgba(255,255,255,0.8)' }));
+  }
+  return { ops, w, h: hh };
+}
+/** Desenha uma página física. Metades de página dupla vêm de uma tela dupla (guardada em cache). */
+async function paintPhysical(canvas, entry, spec, k, kind, cache) {
+  const { fmt, b } = spec;
+  const wMm = fmt.w + 2 * b, hMm = fmt.h + 2 * b;
+  if (!entry.half) { await paintOps(canvas, layoutInterior(entry.pg, entry.num, spec), wMm, hMm, k, kind); return; }
+  let big = cache ? cache.get(entry.pg.id) : null;
+  if (!big) {
+    big = document.createElement('canvas');
+    const l = layoutSpread(entry.pg, spec);
+    await paintOps(big, l.ops, l.w, l.h, k, kind);
+    if (cache) cache.set(entry.pg.id, big);
+  }
+  canvas.width = Math.max(1, Math.round(wMm * k));
+  canvas.height = Math.max(1, Math.round(hMm * k));
+  const sx = entry.half === 'L' ? 0 : Math.round(fmt.w * k);
+  canvas.getContext('2d', { alpha: false }).drawImage(big, sx, 0, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+}
+function printSpec(album, { preview = false, cover = false } = {}) {
   const pr = album.print;
   return {
-    fmt: FORMATS[album.format], b: preview ? 0 : pr.bleed, spine: pr.spine, photos: state.photos,
-    paperBg: pr.paper === 'cream' ? PAPER : '#ffffff'
+    fmt: FORMATS[album.format], b: preview ? 0 : (cover ? pr.coverBleed : pr.bleed), spine: pr.spine, binding: pr.binding,
+    photos: state.photos, paperBg: pr.paper === 'cream' ? PAPER : '#ffffff'
   };
 }
 function printPlan(album) {
   const pages = paginate(album, state.photos);
-  const n = pages.length, total = Math.max(PRINT_MIN_PAGES, n + (n % 2));
-  const list = pages.concat(Array.from({ length: total - n }, () => ({ blank: true, type: 'blank', bg: null, ids: [] })));
-  return { pages, n, total, pad: total - n, list };
+  const phys = physicalPages(pages);
+  const n = phys.length, total = Math.max(PRINT_MIN_PAGES, n + (n % 2));
+  const list = phys.concat(Array.from({ length: total - n }, (_, i) => ({ pg: { id: 'blank-' + i, blank: true, type: 'blank', bg: null, ids: [] }, num: n + i + 1, half: null })));
+  return { pages, phys, n, total, pad: total - n, list, demoted: phys.filter(e => e.pg.demoted).length, spreads: phys.filter(e => e.half === 'L').length };
 }
+const BINDING_NOTES = Object.freeze({
+  layflat: 'Páginas rígidas que abrem a 180°: as fotografias em página dupla atravessam o centro sem perder nada.',
+  hardcover: 'Capa dura e folhas flexíveis, como num livro: a margem interior das páginas fica maior, porque perto da lombada o livro não abre por completo.',
+  softcover: 'Capa flexível colada ao miolo: a margem interior fica ainda maior. A capa leva só a sangria normal.'
+});
 async function printDialog() {
   const album = state.album;
   if (!album) return;
@@ -2867,22 +3105,36 @@ async function printDialog() {
   let token = 0, timer = 0;
   const persist = () => saveAlbum(album);
   const schedule = () => { clearTimeout(timer); timer = setTimeout(update, 250); };
-  segmented($('#pr-format'), Object.entries(FORMATS).map(([k, f]) => [k, f.short]), album.format, v => { album.format = v; persist(); schedule(); });
+  const bindingNote = () => {
+    $('#pr-binding-note').textContent = BINDING_NOTES[pr.binding] +
+      (pr.binding === 'softcover' ? '' : ' Em capa dura, a gráfica costuma pedir uma margem maior à volta da capa, para a dobrar sobre o cartão: confirma o valor de “Margem da capa”.');
+  };
+  segmented($('#pr-binding'), Object.entries(BINDINGS).map(([key, bd]) => [key, bd.name]), pr.binding, v => { pr.binding = v; bindingNote(); persist(); schedule(); });
+  bindingNote();
+  segmented($('#pr-format'), Object.entries(FORMATS).map(([key, f]) => [key, f.short]), album.format, v => { album.format = v; persist(); schedule(); });
   segmented($('#pr-dpi'), [[300, '300 dpi'], [200, '200 dpi (mais leve)']], pr.dpi, v => { pr.dpi = v; persist(); schedule(); });
   segmented($('#pr-paper'), [['white', 'Branco'], ['cream', 'Creme (como no ecrã)']], pr.paper, v => { pr.paper = v; persist(); schedule(); });
-  const bleedIn = $('#pr-bleed'), spineIn = $('#pr-spine');
-  bleedIn.value = String(pr.bleed); spineIn.value = String(pr.spine);
-  bleedIn.onchange = () => { pr.bleed = clampNum(bleedIn.value, 0, 10, 3); bleedIn.value = String(pr.bleed); persist(); schedule(); };
-  spineIn.onchange = () => { pr.spine = clampNum(spineIn.value, 0, 80, 8); spineIn.value = String(pr.spine); persist(); schedule(); };
+  const num = (sel, key, max, def) => {
+    const el = $(sel);
+    el.value = String(pr[key]);
+    el.onchange = () => { pr[key] = clampNum(el.value, 0, max, def); el.value = String(pr[key]); persist(); schedule(); };
+  };
+  num('#pr-bleed', 'bleed', 10, 3); num('#pr-cbleed', 'coverBleed', 30, 3); num('#pr-spine', 'spine', 80, 8);
   $('#pr-go').onclick = () => d.close('go');
 
   async function update() {
     const my = ++token;
-    const plan = printPlan(album), spec = printSpec(album), fmt = spec.fmt;
+    const plan = printPlan(album), spec = printSpec(album), cspec = printSpec(album, { cover: true }), fmt = spec.fmt;
     state.pages = plan.pages;
-    const rep = dpiReport(plan.pages.map((pg, i) => layoutInterior(pg, i + 1, spec)).concat([layoutCoverSpread(album, spec).ops]), state.photos);
-    const lines = [`Miolo: ${plan.total} páginas · ${fmt.name} · ${pr.dpi} dpi · sangria ${NF1.format(pr.bleed)} mm`];
+    const opsList = [];
+    for (const e of plan.phys) if (e.half !== 'R') opsList.push(e.half === 'L' ? layoutSpread(e.pg, spec).ops : layoutInterior(e.pg, e.num, spec));
+    opsList.push(layoutCoverSpread(album, cspec).ops);
+    const rep = dpiReport(opsList, state.photos);
+    const bname = BINDINGS[pr.binding].name.toLowerCase();
+    const lines = [`Miolo: ${plan.total} páginas · ${fmt.name} · ${bname} · ${pr.dpi} dpi`];
     if (plan.pad) lines.push(`Vão entrar ${plural(plan.pad, 'página', 'páginas')} em branco no fim (mínimo ${PRINT_MIN_PAGES}, número par). Podes acrescentar páginas em “Páginas”.`);
+    if (plan.demoted) lines.push(`⚠ ${plural(plan.demoted, 'fotografia em página dupla começa', 'fotografias em página dupla começam')} numa página da direita e ${plan.demoted === 1 ? 'vai' : 'vão'} sair numa só página. Em “Páginas”, acrescenta ou retira uma página antes.`);
+    if (plan.spreads && pr.binding !== 'layflat') lines.push(`Com a encadernação ${bname}, o centro das fotografias em página dupla fica na dobra do livro.`);
     if (rep.low) lines.push(`⚠ ${plural(rep.low, 'fotografia tem', 'fotografias têm')} resolução baixa para este tamanho (menos de 150 dpi). Escolhe um layout mais pequeno para ${rep.low === 1 ? 'ela' : 'elas'}.`);
     if (rep.fair) lines.push(`${plural(rep.fair, 'fotografia fica', 'fotografias ficam')} entre 150 e 200 dpi: deve ficar bem, mas menos nítida.`);
     if (!rep.low && !rep.fair && rep.total) lines.push('✓ Todas as fotografias têm resolução suficiente para este formato.');
@@ -2896,9 +3148,10 @@ async function printDialog() {
     const cov = layoutCoverSpread(album, pspec);
     await paintOps(cover, cov.ops, cov.w, cov.h, k, 'thumb');
     const shown = plan.list.slice(0, PREVIEW_MAX_PAGES);
-    const spreads = [[null, 0]];
-    for (let i = 1; i < shown.length; i += 2) spreads.push([i, i + 1 < shown.length ? i + 1 : null]);
-    for (const [l, r] of spreads) {
+    const cache = new Map();
+    const rows = [[null, 0]];
+    for (let i = 1; i < shown.length; i += 2) rows.push([i, i + 1 < shown.length ? i + 1 : null]);
+    for (const [l, r] of rows) {
       if (my !== token || !d.open) return;
       const label = l === null ? '1' : r === null ? String(l + 1) : `${l + 1}–${r + 1}`;
       const row = h('div', { class: 'pr-spread' });
@@ -2907,10 +3160,11 @@ async function printDialog() {
         if (idx === null) { row.append(h('span', { class: 'pr-blank', 'aria-hidden': 'true' })); continue; }
         const c = h('canvas', { 'aria-label': `Página ${idx + 1}` });
         row.append(c);
-        await paintOps(c, layoutInterior(shown[idx], idx + 1, pspec), fmt.w, fmt.h, k, 'thumb');
+        await paintPhysical(c, shown[idx], pspec, k, 'thumb', cache);
         if (my !== token) return;
       }
     }
+    for (const c of cache.values()) { c.width = 1; c.height = 1; }
     if (plan.list.length > shown.length) preview.append(h('p', { class: 'sup-note', text: `Pré-visualização das primeiras ${PREVIEW_MAX_PAGES} páginas. O PDF inclui todas.` }));
   }
   const pending = openSheet(d);
@@ -2924,11 +3178,12 @@ async function printDialog() {
   if (r === 'go') await generatePrint(album);
 }
 async function generatePrint(album) {
-  const plan = printPlan(album), spec = printSpec(album), pr = album.print, fmt = spec.fmt;
-  const k = pr.dpi / 25.4;
+  const plan = printPlan(album), spec = printSpec(album), cspec = printSpec(album, { cover: true });
+  const pr = album.print, fmt = spec.fmt, k = pr.dpi / 25.4;
   Busy.show('A preparar o PDF para a gráfica', { cancellable: true });
   await wakeLock(true);
   const canvas = document.createElement('canvas');
+  const cache = new Map();
   try {
     const interior = [];
     const steps = plan.list.length + 1;
@@ -2936,14 +3191,16 @@ async function generatePrint(album) {
     for (let i = 0; i < plan.list.length; i++) {
       if (Busy.cancelled) throw new CancelError();
       Busy.progress(i, steps, `Página ${i + 1} de ${plan.list.length}`);
-      await paintOps(canvas, layoutInterior(plan.list[i], i + 1, spec), wMm, hMm, k, 'full');
+      const e = plan.list[i];
+      await paintPhysical(canvas, e, spec, k, 'full', cache);
+      if (e.half === 'R') { const big = cache.get(e.pg.id); if (big) { big.width = big.height = 1; cache.delete(e.pg.id); } }
       interior.push({ jpeg: await toJpeg(canvas, 0.92), pxW: canvas.width, pxH: canvas.height, wMm, hMm, bleed: spec.b });
     }
     if (Busy.cancelled) throw new CancelError();
     Busy.progress(plan.list.length, steps, 'Capa completa');
-    const cov = layoutCoverSpread(album, spec);
+    const cov = layoutCoverSpread(album, cspec);
     await paintOps(canvas, cov.ops, cov.w, cov.h, k, 'full');
-    const coverPage = { jpeg: await toJpeg(canvas, 0.92), pxW: canvas.width, pxH: canvas.height, wMm: cov.w, hMm: cov.h, bleed: spec.b };
+    const coverPage = { jpeg: await toJpeg(canvas, 0.92), pxW: canvas.width, pxH: canvas.height, wMm: cov.w, hMm: cov.h, bleed: cspec.b };
     canvas.width = canvas.height = 1;
     const base = `folio-${slugify(album.title)}`;
     const miolo = { blob: buildPdf(interior, `${album.title} — miolo`), name: `${base}-miolo-${album.format}.pdf` };
@@ -2951,11 +3208,13 @@ async function generatePrint(album) {
     Busy.hide();
     const cm = mm => NF1.format(mm / 10);
     const specText =
+      `Encadernação: ${BINDINGS[pr.binding].name.toLowerCase()}.\n` +
       `Miolo: ${plan.total} páginas, formato final ${cm(fmt.w)} × ${cm(fmt.h)} cm, sangria de ${NF1.format(spec.b)} mm em cada lado, ${pr.dpi} dpi, RGB (sRGB).\n` +
-      `Capa: contracapa + lombada de ${NF1.format(spec.spine)} mm + capa = ${cm(2 * fmt.w + spec.spine)} × ${cm(fmt.h)} cm, mais ${NF1.format(spec.b)} mm de sangria.`;
+      `Capa: contracapa + lombada de ${NF1.format(spec.spine)} mm + capa = ${cm(2 * fmt.w + spec.spine)} × ${cm(fmt.h)} cm, mais ${NF1.format(cspec.b)} mm de margem à volta.`;
     await showPrintReady(miolo, capa, specText);
   } catch (e) {
     canvas.width = canvas.height = 1;
+    for (const c of cache.values()) { c.width = c.height = 1; }
     Busy.hide();
     if (e instanceof CancelError) toast('Impressão cancelada.');
     else { console.error(e); notify('Não foi possível criar o PDF', explain(e, 'O telemóvel pode ter ficado sem memória. Experimenta 200 dpi ou um formato mais pequeno.')); }
@@ -2979,6 +3238,223 @@ async function showPrintReady(miolo, capa, specText) {
 }
 
 /* =====================================================================
+   12c. LIVRO 3D — folhear o álbum em CSS 3D, sem bibliotecas
+   As capas e as páginas são desenhadas pelo mesmo motor do PDF, por isso
+   o que se vê aqui é o que vai para a gráfica.
+   ===================================================================== */
+const BOOK_VIEWS = Object.freeze({
+  front: Object.freeze({ label: 'Frente', rx: 16, ry: -24 }),
+  spine: Object.freeze({ label: 'Lombada', rx: 10, ry: 74 }),
+  edge: Object.freeze({ label: 'Perfil', rx: 14, ry: -70 }),
+  back: Object.freeze({ label: 'Contracapa', rx: 16, ry: 156 })
+});
+const BOOK_OPEN = Object.freeze({ rx: 24, ry: 0, rz: 0 });
+const delay = ms => new Promise(r => setTimeout(r, ms));
+const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
+
+async function openBook() {
+  const album = state.album;
+  if (!album) return;
+  if (!paginate(album, state.photos).length) { notify('Álbum vazio', 'Adiciona fotografias ou páginas para poderes folhear o livro.'); return; }
+  const d = $('#dlg-book'), stage = $('#bk-stage'), book = $('#bk-book');
+  const plan = printPlan(album);
+  const pages = plan.list, N = pages.length, L = N / 2 + 1;     // folha 0 = capa
+  const fmt = FORMATS[album.format], pr = album.print;
+  const spec = printSpec(album, { preview: true });
+  const cache = new Map();
+  const st = { mode: 'closed', view: 'front', s: 0, rx: BOOK_VIEWS.front.rx, ry: BOOK_VIEWS.front.ry, rz: 0, busy: false, closed: false };
+  const px = v => `${Math.round(v * 10) / 10}px`;
+  const pending = openSheet(d);
+  await nextFrame();
+
+  // Medidas: o livro aberto (duas páginas) cabe no ecrã
+  const sw = stage.clientWidth, sh = stage.clientHeight;
+  const pw = Math.max(60, Math.floor(Math.min(sw * 0.44, sh * 0.6 * fmt.w / fmt.h)));
+  const ph = Math.round(pw * fmt.h / fmt.w);
+  const t = Math.round(Math.min(48, Math.max(8, pr.spine * pw / fmt.w)));
+  const zoom = Math.min(1.35, (sw * 0.62) / pw, (sh * 0.62) / ph);   // fechado, o livro aparece maior
+  const k = Math.min(3, (pw * Math.min(2.5, window.devicePixelRatio || 1)) / fmt.w);
+  const soft = pr.binding === 'softcover';
+
+  const face = (cls, w, hh, x, y, transform, content) => {
+    const el = h('div', { class: 'bk-face ' + cls });
+    Object.assign(el.style, { width: px(w), height: px(hh), left: px(x), top: px(y), transform });
+    if (content) el.append(content);
+    return el;
+  };
+  // Texturas da capa: uma só tela (contracapa | lombada | capa) cortada em três
+  const tex = { front: h('canvas'), back: h('canvas'), spine: h('canvas'), front2: h('canvas') };
+  const big = document.createElement('canvas');
+  const cov = layoutCoverSpread(album, spec);
+  await paintOps(big, cov.ops, cov.w, cov.h, k, 'thumb');
+  const crop = (c, x0, w) => {
+    c.width = Math.max(1, Math.round(w * k)); c.height = big.height;
+    c.getContext('2d').drawImage(big, Math.round(x0 * k), 0, c.width, c.height, 0, 0, c.width, c.height);
+  };
+  crop(tex.back, 0, fmt.w); crop(tex.spine, fmt.w, Math.max(pr.spine, 0.5)); crop(tex.front, fmt.w + pr.spine, fmt.w); crop(tex.front2, fmt.w + pr.spine, fmt.w);
+  big.width = big.height = 1;
+
+  // Livro fechado: caixa com capa, contracapa, lombada e cortes do papel
+  const inset = soft ? 0 : 2;
+  const box = h('div', { class: 'bk-group' },
+    face('bk-cover', pw, ph, 0, -ph / 2, `translateZ(${t / 2}px)`, tex.front),
+    face('bk-cover', pw, ph, 0, -ph / 2, `translateZ(${-t / 2}px) rotateY(180deg)`, tex.back),
+    face('bk-spine', t, ph, -t / 2, -ph / 2, 'rotateY(-90deg)', tex.spine),
+    face('bk-edge bk-edge-v', t - 2, ph - 2 * inset, pw - inset - (t - 2) / 2, -ph / 2 + inset, 'rotateY(90deg)'),
+    face('bk-edge bk-edge-h', pw - inset, t - 2, 0, -ph / 2 + inset - (t - 2) / 2, 'rotateX(90deg)'),
+    face('bk-edge bk-edge-h', pw - inset, t - 2, 0, ph / 2 - inset - (t - 2) / 2, 'rotateX(-90deg)'));
+  // Livro aberto: folhas que viram à volta da lombada
+  const leaves = [];
+  const openG = h('div', { class: 'bk-group' }, face('bk-endpaper', pw, ph, 0, -ph / 2, 'translateZ(-1px)'));
+  for (let i = 0; i < L; i++) {
+    const front = h('div', { class: 'bk-page bk-page-front' + (i === 0 ? ' bk-cover' : '') });
+    const back = h('div', { class: 'bk-page bk-page-back' + (i === 0 ? ' bk-endpaper' : '') });
+    const leaf = h('div', { class: 'bk-leaf' }, front, back);
+    Object.assign(leaf.style, { width: px(pw), height: px(ph), top: px(-ph / 2) });
+    openG.append(leaf);
+    leaves.push({ el: leaf, front, back });
+  }
+  leaves[0].front.append(tex.front2);
+  book.replaceChildren(box, openG);
+  book.classList.toggle('soft', soft);
+
+  // Páginas: desenhadas só quando estão perto (poupa memória)
+  const rendered = new Set([0]);
+  const paintFace = async (holder, entry) => {
+    const c = h('canvas');
+    await paintPhysical(c, entry, spec, k, 'thumb', cache);
+    if (!st.closed) holder.replaceChildren(c);
+  };
+  const ensureLeaf = async i => {
+    if (i <= 0 || i >= L || rendered.has(i) || st.closed) return;
+    rendered.add(i);
+    await paintFace(leaves[i].front, pages[2 * i - 2]);
+    await paintFace(leaves[i].back, pages[2 * i - 1]);
+  };
+  const ensureAround = async s => {
+    for (const i of [s, s - 1, s + 1, s - 2, s + 2]) await ensureLeaf(i);
+    for (const i of [...rendered]) if (i > 0 && Math.abs(i - s) > 6) {
+      for (const f of [leaves[i].front, leaves[i].back]) { f.querySelectorAll('canvas').forEach(c => { c.width = c.height = 1; }); f.replaceChildren(); }
+      rendered.delete(i);
+    }
+  };
+
+  const EPS = 0.6;
+  const placeLeaves = (lift = -1) => leaves.forEach((lf, i) => {
+    const turned = i < st.s;
+    const z = i === lift ? (L + 3) * EPS : turned ? i * EPS : (L - i) * EPS;
+    lf.el.style.transform = `translateZ(${z}px) rotateY(${turned ? -180 : 0}deg)`;
+    lf.el.style.visibility = i === lift || Math.abs(i - st.s) <= 2 ? 'visible' : 'hidden';
+  });
+  const viewBtns = () => [...$('#bk-views').querySelectorAll('button')];
+  const updateUi = () => {
+    let label, nextText = 'Folhear página →';
+    if (st.mode === 'closed') { label = BOOK_VIEWS[st.view].label; nextText = st.view === 'back' ? 'Ver a capa →' : 'Abrir o livro →'; }
+    else if (st.s === 0) { label = 'Capa'; nextText = 'Abrir o livro →'; }
+    else if (st.s === 1) label = 'Página 1';
+    else if (st.s >= L) { label = `Página ${N}`; nextText = 'Ver contracapa →'; }
+    else label = `Páginas ${2 * st.s - 2}–${2 * st.s - 1}`;
+    $('#bk-label').textContent = label;
+    $('#bk-next').textContent = nextText;
+    $('#bk-prev').disabled = st.mode === 'closed' && st.view !== 'back';
+    const keys = Object.keys(BOOK_VIEWS);
+    viewBtns().forEach((b, i) => b.setAttribute('aria-pressed', String(st.mode === 'closed' && keys[i] === st.view)));
+  };
+  const apply = (animate = true) => {
+    book.style.transition = animate ? '' : 'none';
+    const shift = st.mode === 'closed' || st.s === 0 ? -pw / 2 : 0;
+    const sc = st.mode === 'closed' ? Math.max(1, zoom) : 1;
+    book.style.transform = `scale(${sc}) rotateX(${st.rx}deg) rotateY(${st.ry}deg) rotateZ(${st.rz}deg) translateX(${shift}px)`;
+    box.hidden = st.mode !== 'closed';
+    openG.hidden = st.mode !== 'open';
+    updateUi();
+  };
+  const setView = v => { Object.assign(st, { mode: 'closed', view: v, rx: BOOK_VIEWS[v].rx, ry: BOOK_VIEWS[v].ry, rz: 0 }); apply(); };
+  const openAt = async s => {
+    Object.assign(st, { mode: 'open', s }, BOOK_OPEN);
+    placeLeaves(); apply();
+    await ensureAround(s);
+  };
+  const flip = async dir => {
+    const idx = dir > 0 ? st.s : st.s - 1;
+    if (idx < 0 || idx >= L) return;
+    st.busy = true;
+    await ensureLeaf(idx);
+    placeLeaves(idx);                                        // levanta a folha que vai virar
+    await nextFrame();
+    st.s += dir;
+    Object.assign(st, BOOK_OPEN);                            // depois de rodar à mão, folhear volta ao ângulo de leitura
+    leaves[idx].el.style.transform = `translateZ(${(L + 3) * EPS}px) rotateY(${dir > 0 ? -180 : 0}deg)`;
+    apply();
+    ensureAround(st.s);
+    await delay(820);
+    placeLeaves();
+    st.busy = false;
+  };
+  const next = async () => {
+    if (st.busy) return;
+    if (st.mode === 'closed') {
+      if (st.view === 'back') return setView('front');
+      await openAt(0); await delay(80); return flip(1);
+    }
+    if (st.s >= L) return setView('back');
+    return flip(1);
+  };
+  const prev = async () => {
+    if (st.busy) return;
+    if (st.mode === 'closed') { if (st.view === 'back') await openAt(L); return; }
+    if (st.s <= 0) return setView('front');
+    await flip(-1);
+    if (st.s === 0) { await delay(200); setView('front'); }
+  };
+
+  segmented($('#bk-views'), Object.entries(BOOK_VIEWS).map(([key, v]) => [key, v.label]), 'front', v => { if (!st.busy) setView(v); });
+  $('#bk-next').onclick = next;
+  $('#bk-prev').onclick = prev;
+  // Arrastar para rodar; tocar para folhear (direita avança, esquerda recua)
+  let drag = null;
+  stage.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, rx: st.rx, ry: st.ry, moved: false }; try { stage.setPointerCapture(e.pointerId); } catch (_) {} };
+  stage.onpointermove = e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 7) return;
+    drag.moved = true;
+    if (st.mode === 'open') {                                 // aberto: inclinar sem perder as páginas de vista
+      st.ry = Math.max(-50, Math.min(50, drag.ry + dx * 0.35));
+      st.rx = Math.max(0, Math.min(60, drag.rx - dy * 0.3));
+    } else {
+      st.ry = drag.ry + dx * 0.45;
+      st.rx = Math.max(-30, Math.min(70, drag.rx - dy * 0.3));
+    }
+    apply(false);
+  };
+  stage.onpointerup = e => {
+    const dd = drag; drag = null;
+    if (!dd || dd.moved) return;
+    const r = stage.getBoundingClientRect();
+    (e.clientX - r.left > r.width / 2 ? next : prev)();
+  };
+  stage.onpointercancel = () => { drag = null; };
+  document.addEventListener('keydown', onKey);
+  function onKey(e) {
+    if (!d.open) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+  }
+
+  placeLeaves();
+  apply(false);
+  await pending;
+  st.closed = true;
+  document.removeEventListener('keydown', onKey);
+  stage.onpointerdown = stage.onpointermove = stage.onpointerup = stage.onpointercancel = null;
+  book.querySelectorAll('canvas').forEach(c => { c.width = c.height = 1; });
+  for (const c of cache.values()) { c.width = c.height = 1; }
+  book.replaceChildren();
+  book.style.transform = '';
+}
+
+/* =====================================================================
    13. MENUS + PRIVACIDADE
    ===================================================================== */
 function albumMenu() {
@@ -2988,6 +3464,7 @@ function albumMenu() {
     { label: 'Adicionar fotografias', hint: 'Da galeria · comprimidas e sem metadados', icon: 'image', now: pickPhotos },
     { label: 'Capa e contracapa', hint: 'Título, datas, cor, formato, ilustração e contracapa', icon: 'edit', run: () => editAlbum(state.album) },
     { label: 'Páginas', hint: 'Páginas duplas, layouts, texto e fundos', icon: 'layout', run: organize },
+    { label: 'Ver livro em 3D', hint: 'Folhear o livro como vai ficar impresso', icon: 'book', run: openBook, disabled: !state.pages.length },
     { label: 'Imprimir', hint: 'PDF para gráfica: miolo e capa com lombada', icon: 'print', run: printDialog, disabled: !state.pages.length },
     { label: 'Exportar álbum para partilha', hint: 'Um ficheiro .zip para enviar ao outro telemóvel', icon: 'share', run: () => exportAlbum(state.album) },
     { label: 'Apagar álbum', icon: 'trash', danger: true, run: () => deleteAlbumFlow(state.album) }
@@ -3167,6 +3644,7 @@ function init() {
   $('#busy-cancel').addEventListener('click', () => { Busy.cancelled = true; $('#busy-detail').textContent = 'A cancelar…'; });
   $('#file-photos').addEventListener('change', e => { const files = Array.from(e.target.files || []); e.target.value = ''; addPhotos(files); });
   $('#file-album').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; importAlbumFile(f); });
+  $('#file-replace').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; const pid = state.replaceTarget; if (pid && f) replaceWithFile(pid, f); else state.replaceTarget = null; });
 
   const track = $('#track');
   let raf = 0;

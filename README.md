@@ -1,0 +1,76 @@
+# Folio — Álbuns de Viagem
+
+Álbuns de fotografias de viagem para o telemóvel, com o aspeto de um livro de mesa: capas elegantes, margens largas, legendas e datas. As fotografias ficam guardadas **só no telemóvel**.
+
+**Abrir a app:** https://edocsil90.github.io/folio/
+
+## O que faz
+
+- **Álbuns** com capa personalizável: título, subtítulo, datas, cor, fotografia ou ilustração.
+- **Contracapa** com texto e até 4 fotografias.
+- **Importação da galeria** de várias fotografias de uma vez, com compressão automática.
+- **Layouts de página:** Destaque, Inteira, Duas fotos, Grelha, Página dupla e Texto, com cor de fundo à escolha.
+- **Páginas de texto** com antetítulo, título, texto e ilustrações originais.
+- **Organizador** em páginas duplas, para ver o livro como vai ficar.
+- **Trocar fotografia** com outra do álbum, ou por uma nova da galeria.
+- **Livro 3D** para folhear o álbum: frente, lombada, perfil e contracapa.
+- **Imprimir para gráfica:** gera dois PDF, o miolo e a capa completa (contracapa, lombada e capa), com sangria. Formatos 20×20, 19×27, 27×19 e 27×27 cm; encadernação de abertura plana, tradicional ou capa mole.
+- **Partilha entre telemóveis** num único ficheiro `.zip`, sem passar por nenhuma nuvem.
+- **Funciona sem internet** depois da primeira visita.
+
+## Privacidade
+
+- As fotografias **nunca** são enviadas para o GitHub, servidores externos ou nuvem. Ficam no armazenamento local do telemóvel (IndexedDB).
+- Ao importar, cada fotografia é redesenhada num `<canvas>`. Isto **remove os metadados** (EXIF, localização GPS, modelo da câmara).
+- A app não tem contas, publicidade, estatísticas nem cookies.
+
+Para levar um álbum para outro telemóvel, usa **Exportar álbum para partilha** e envia o ficheiro como quiseres (cabo, Bluetooth, Quick Share…).
+
+## Instalar no Android
+
+1. Abre https://edocsil90.github.io/folio/ no **Chrome**.
+2. Toca no menu **⋮** → **Adicionar ao ecrã principal** → **Instalar**.
+3. O Folio passa a abrir como uma app, em ecrã inteiro e sem internet.
+
+> As fotografias ficam guardadas nesta instalação do Chrome. Se limpares os dados do Chrome ou desinstalares a app, os álbuns são apagados. Exporta os álbuns importantes de vez em quando.
+
+## Imprimir numa gráfica
+
+No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resolução e o fundo das páginas, e gera os PDF.
+
+- O **miolo** tem no mínimo 20 páginas, em número par. Se faltarem páginas, entram em branco no fim.
+- A **sangria**, a **margem da capa** e a **largura da lombada** dependem da gráfica, do papel e do número de páginas. **Confirma estes valores com a gráfica** antes de enviar.
+- Os PDF são em RGB (sRGB). A app avisa quando uma fotografia tem pouca resolução para o tamanho escolhido.
+
+## Segurança
+
+- **Zero dependências externas:** HTML, CSS e JavaScript puro, sem bibliotecas nem CDNs.
+- **Content Security Policy** restritiva: só recursos do próprio site, `data:` e `blob:` para imagens. O script é autorizado por hash e os Trusted Types estão ativos.
+- **Sem `innerHTML`** com dados do utilizador ou de ficheiros importados: o texto entra sempre com `textContent` e os elementos são criados com `document.createElement`.
+- **Importação validada:** estrutura do `.zip`, nomes dos ficheiros, tamanhos, CRC e todos os campos do `album.json` são verificados antes de guardar.
+
+## Ficheiros
+
+| Ficheiro | Para que serve |
+| --- | --- |
+| `index.html` | A app inteira (HTML, CSS e JavaScript) |
+| `sw.js` | Service worker: guarda a app para funcionar sem internet |
+| `manifest.json` | Nome, ícones e cores da app instalada |
+| `icon-*.png` | Ícones da app |
+
+## Publicar uma nova versão
+
+1. Substitui os ficheiros alterados neste repositório.
+2. Em `sw.js`, muda o número em `VERSION` (por exemplo `folio-v2.1.0` → `folio-v2.1.1`). Assim os telemóveis descarregam a versão nova.
+3. Se alterares o JavaScript do `index.html`, atualiza também o hash `sha256-…` em `script-src`, na `Content-Security-Policy` no topo do ficheiro. Sem isso, a app não arranca. A consola do Chrome mostra o hash correto na mensagem de erro.
+4. O bloco `<script type="application/json" id="folio-config">` (opções de apoio) pode ser editado sem mudar o hash.
+
+Depois de publicar, abre a app, fecha-a e volta a abri-la: a versão nova aparece na segunda abertura.
+
+## Apoiar o projeto
+
+Se o Folio te for útil, podes apoiá-lo no menu da app: **Apoiar este projeto**.
+
+## Licença
+
+[GNU General Public License v3.0](LICENSE)
