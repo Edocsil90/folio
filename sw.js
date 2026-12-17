@@ -8,7 +8,7 @@
  */
 'use strict';
 
-const VERSION = 'folio-v2.5.0';
+const VERSION = 'folio-v2.6.0';
 const SHELL = [
   './',
   './index.html',
@@ -17,7 +17,8 @@ const SHELL = [
   './icon-512.png',
   './icon-maskable-512.png',
   './fonts/crimson-400.woff', './fonts/crimson-400i.woff', './fonts/dmsans-400.woff', './fonts/dmsans-400i.woff', './fonts/dmsans-500.woff',
-  './fonts/montserrat-500.woff', './fonts/anton-400.woff', './fonts/gelasio-400.woff', './fonts/gelasio-400i.woff', './fonts/caveat-500.woff'
+  './fonts/montserrat-500.woff', './fonts/anton-400.woff', './fonts/gelasio-400.woff', './fonts/gelasio-400i.woff', './fonts/caveat-500.woff',
+  './fonts/bodoni-500.woff', './fonts/outfit-300.woff', './fonts/pinyon-400.woff'
 ];
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 

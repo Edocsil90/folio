@@ -11,7 +11,7 @@
   • a página não pode enviar dados para nenhum servidor externo.
   Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Id0zRVuMrTPdUgNA+dlGb2xOCHXIjRIyM2cMZBs4CnQ='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jwJ817obWVSleZdsKwR09TIkC2ZnR+CdXZFWcbipLic='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
   ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
@@ -513,6 +513,9 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 @font-face{font-family:"Folio Gelasio";src:url(fonts/gelasio-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Folio Gelasio";src:url(fonts/gelasio-400i.woff) format("woff");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Folio Caveat";src:url(fonts/caveat-500.woff) format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Folio Bodoni";src:url(fonts/bodoni-500.woff) format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Folio Outfit";src:url(fonts/outfit-300.woff) format("woff");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Folio Pinyon";src:url(fonts/pinyon-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
 /* Letras do álbum */
 .cover-title,.tp-title,.mini-title{font-family:var(--ftitle,var(--serif));font-weight:var(--ftw,400)}
 .f-upper .cover-title,.f-upper .tp-title,.f-upper .mini-title{text-transform:uppercase;letter-spacing:.005em}
@@ -535,15 +538,97 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .ph-fwrap{position:relative;display:inline-block;line-height:0;max-width:100%}
 .ph-frame .ph-fwrap img{max-height:min(36dvh,340px);cursor:crosshair}
 .ph-focus{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.5);pointer-events:none}
-.ph-crop-row{display:flex;gap:14px;align-items:center}
-.ph-crop-prev{flex:none;width:84px;aspect-ratio:var(--fmt,1/1);overflow:hidden;background:var(--paper-2);line-height:0}
-.ph-crop-prev img{width:100%;height:100%;object-fit:cover;display:block}
-.ph-crop-row .sup-note{margin:0}
 .update-bar{position:fixed;inset:auto;left:50%;bottom:calc(var(--sab) + 24px);transform:translateX(-50%);margin:0;border:0;width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:6px;padding:8px 8px 8px 16px;background:var(--ink);color:var(--paper);border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:toast-in .25s ease-out;z-index:101}
 .update-bar[hidden]{display:none}
 .ub-text{flex:1;margin:0;font-family:var(--sans);font-size:.86rem;line-height:1.35}
 .ub-btn{flex:none;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);padding:0 12px;min-height:40px;border-radius:2px}
 .ub-go{background:var(--paper);color:var(--ink)}
+/* 2.6: ocupado por cima das folhas */
+dialog.busy{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:var(--ink)}
+dialog.busy:not([open]){display:none}
+dialog.busy::backdrop{background:transparent}
+/* 2.6: capa — título à esquerda, ao centro ou à direita, e mais ou menos grande */
+.cover-title{font-size:calc(12.5cqw * var(--tk,1))}
+.has-photo .cover-title,.has-art .cover-title{font-size:calc(10.5cqw * var(--tk,1))}
+.cover-full .cover-title{font-size:calc(min(14cqw,4.4rem) * var(--tk,1))}
+.cover-full.has-photo .cover-title,.cover-full.has-art .cover-title{font-size:calc(min(11cqw,3.4rem) * var(--tk,1))}
+.cover.ta-center .cover-in{text-align:center}
+.cover.ta-right .cover-in{text-align:right}
+.cover.ta-center .cover-rule{margin-inline:auto}
+.cover.ta-right .cover-rule{margin-inline:auto 0}
+.cover:not(.big) .cover-eyebrow:empty{display:none}
+.cover:not(.big) .cover-eyebrow:empty+.cover-photo,.cover:not(.big) .cover-eyebrow:empty+.cover-art{margin-top:0}
+.cover-dates:empty{min-height:0}
+.al-preview-wrap{position:sticky;top:-8px;z-index:3;background:var(--paper);margin:0 -22px 6px;padding:8px 22px 10px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}
+.al-preview-wrap .al-preview{width:96px;margin:0 auto}
+.al-auto{margin:0 0 14px;text-align:center}
+.pick-add{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pick-add .ico{width:20px;height:20px}
+/* 2.6: zoom (afastar/aproximar) */
+img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-origin:var(--fp,50% 50%);transform:scale(var(--zk,1))}
+.bl-cell:has(img.zm),.cell:has(img.zm),.cover-photo:has(img.zm),.spread-frame:has(img.zm),.mini-grid>span:has(img.zm),.mini-bl>span:has(img.zm){background:transparent}
+.fr .ph-frame{text-align:center;margin-bottom:12px}
+.fr-img{display:block;max-width:100%;max-height:min(34dvh,320px);cursor:crosshair;margin:0 auto}
+.fr-row{display:flex;gap:14px;align-items:center}
+.fr-prev{position:relative;flex:none;display:block;width:96px;max-height:150px;overflow:hidden;background:var(--paper-2);box-shadow:0 0 0 1px var(--rule)}
+.fr-prev img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fr-ctl{flex:1;min-width:0}
+.fr-lbl{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-family:var(--sans);font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fr-val{font-size:.66rem;color:var(--ink);text-transform:none;letter-spacing:0}
+.fr-range{width:100%;accent-color:var(--ink);margin:10px 0 0}
+.fr-tip,.fr-row .sup-note{margin:0}
+.fr-warn{color:var(--danger)}
+.fr-reset{padding-left:0}
+.page-full.zo .full-cap,.bl-cell.zo .bl-cap{background:none}
+.page-full.zo .full-cap .cap-text,.bl-cell.zo .bl-cap .cap-text{color:var(--pg-ink2,var(--ink-2))}
+.page-full.zo .full-cap .cap-date,.bl-cell.zo .bl-cap .cap-date{color:var(--pg-muted,var(--muted))}
+/* 2.6: páginas sem fotografia */
+.slot-page{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(78vw,420px);aspect-ratio:1;border:1px dashed currentColor;border-radius:2px;color:var(--pg-muted,var(--muted));text-align:center;padding:20px}
+.slot-page .ico{width:34px;height:34px}
+.slot-t{font-style:italic;font-size:1.1rem;color:var(--pg-ink,var(--ink))}
+.slot-s{font-family:var(--sans);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+.mini-empty{position:absolute;inset:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed currentColor;opacity:.55;line-height:1.2;font-family:var(--sans);font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+.mini-empty .ico{width:16px;height:16px}
+.mini-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* 2.6: texto das páginas — posição e tamanho */
+.page-text.tv-t{justify-content:flex-start}
+.page-text.tv-b{justify-content:flex-end}
+.textpage.th-l{align-items:flex-start;text-align:left}
+.textpage.th-r{align-items:flex-end;text-align:right}
+.textpage .tp-art{width:calc(34% * var(--tk,1));max-width:calc(150px * var(--tk,1))}
+#track .tp-eyebrow{font-size:calc(.64rem * var(--ts,1) * var(--tk,1))}
+#track .tp-title{font-size:calc(clamp(1.9rem,8vw,2.7rem) * var(--ts,1) * var(--tk,1))}
+#track .tp-body{font-size:calc(1.05rem * var(--ts,1) * var(--tk,1))}
+.pospad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:min(100%,240px)}
+.pp{display:flex;aspect-ratio:4/3;border:1px solid var(--rule);border-radius:2px;padding:7px;background:#fff;color:var(--ink)}
+.pp[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--paper-2)}
+.pp-lines{display:flex;flex-direction:column;gap:3px;width:62%}
+.pp-lines i{display:block;height:2px;width:100%;background:currentColor;opacity:.7}
+.pp-lines i:nth-child(2){width:78%}
+.pp-lines i:nth-child(3){width:56%}
+.ppv-t{align-items:flex-start}.ppv-m{align-items:center}.ppv-b{align-items:flex-end}
+.pph-l{justify-content:flex-start}.pph-c{justify-content:center}.pph-r{justify-content:flex-end}
+.pph-l .pp-lines{align-items:flex-start}.pph-c .pp-lines{align-items:center}.pph-r .pp-lines{align-items:flex-end}
+.tsz-row{display:flex;align-items:center;gap:10px}
+.tsz-row .fr-range{margin:0}
+.tsz-a{font-size:.85rem;line-height:1}
+.tsz-a.big{font-size:1.4rem}
+#pg-tsz-reset{padding-left:0}
+/* 2.6: editor de página — pré-visualização e fotografias */
+.pg-prev-wrap{position:sticky;top:-8px;z-index:3;display:flex;justify-content:center;background:var(--paper);margin:0 -22px 10px;padding:8px 22px 12px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}
+.pg-canvas{display:block;width:auto;height:min(26dvh,190px);max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 22px -12px rgba(0,0,0,.45);background:#fff}
+.pg-canvas.wide{height:auto;width:min(100%,330px)}
+.pg-warn{color:var(--danger);margin:0 0 14px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots.n1{grid-template-columns:repeat(4,1fr)}
+.slot{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:var(--paper-2);line-height:0;border-radius:2px}
+.slot img{width:100%;height:100%;object-fit:cover}
+.slot-n{position:absolute;left:5px;bottom:6px;color:#fff;font-style:italic;font-size:.8rem;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.slot-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:transparent;border:1px dashed var(--ink-2);color:var(--ink-2);line-height:1.2;font-family:var(--sans);font-size:.52rem;letter-spacing:.1em;text-transform:uppercase}
+.slot-add .ico{width:20px;height:20px}
+.sw-grid .thumb{position:relative}
+.sw-pg{position:absolute;right:3px;bottom:3px;min-width:18px;padding:2px 4px;border-radius:2px;background:rgba(0,0,0,.6);color:#fff;font-family:var(--sans);font-size:.55rem;line-height:1.2;text-align:center}
+.mini-num.on-canvas{z-index:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -635,25 +720,34 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <h2 id="al-heading" class="sheet-title">Novo álbum</h2>
       <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
     </div>
-    <div id="al-preview" class="al-preview" aria-hidden="true"></div>
+    <div class="al-preview-wrap"><div id="al-preview" class="al-preview" aria-hidden="true"></div></div>
+    <p id="al-auto" class="sup-note al-auto" hidden>As alterações são guardadas automaticamente.</p>
     <label class="field"><span>Título</span><input id="al-title" class="input input-title" maxlength="120" autocomplete="off" placeholder="Lisboa na primavera"></label>
-    <label class="field"><span>Local ou subtítulo</span><input id="al-subtitle" class="input" maxlength="160" autocomplete="off" placeholder="Portugal"></label>
+    <label class="field"><span>Local ou subtítulo (opcional)</span><input id="al-subtitle" class="input" maxlength="160" autocomplete="off" placeholder="Portugal"></label>
     <div class="row2">
       <label class="field"><span>Início</span><input id="al-start" class="input" type="date"></label>
       <label class="field"><span>Fim</span><input id="al-end" class="input" type="date"></label>
     </div>
+    <p class="sup-h al-sub">Capa</p>
     <div class="field"><span>Cor da capa</span><div id="al-colors" class="swatches" role="group" aria-label="Cor da capa"></div></div>
     <div class="field"><span>Imagem da capa</span><div id="al-pick" class="pick" role="group" aria-label="Imagem da capa"></div></div>
-    <div class="field"><span>Letra</span><div id="al-font" class="fpicks" role="group" aria-label="Tipo de letra"></div></div>
-    <div class="field"><span>Tamanho do texto</span><div id="al-tsize" class="seg seg-wide" role="group" aria-label="Tamanho do texto"></div></div>
+    <div class="field" id="al-frame-f" hidden><span>Posição e zoom da fotografia na capa</span><div id="al-frame" class="fr"></div></div>
     <div class="field"><span>Estilo da capa</span><div id="al-cstyle" class="seg seg-wide" role="group" aria-label="Estilo da capa"></div></div>
-    <div class="field"><span>Páginas</span><div id="al-pstyle" class="seg seg-wide" role="group" aria-label="Estilo das páginas"></div></div>
+    <div class="field"><span>Posição do título</span><div id="al-talign" class="seg seg-wide" role="group" aria-label="Posição do título"></div></div>
+    <div class="field"><span>Tamanho do título</span><div id="al-tscale" class="seg seg-wide" role="group" aria-label="Tamanho do título"></div></div>
+    <div class="field"><span>Datas na capa</span><div id="al-dstyle" class="seg seg-wide" role="group" aria-label="Datas na capa"></div></div>
+    <p class="sup-h al-sub">Letra</p>
+    <div class="field"><span>Tipo de letra</span><div id="al-font" class="fpicks" role="group" aria-label="Tipo de letra"></div></div>
+    <div class="field"><span>Tamanho do texto</span><div id="al-tsize" class="seg seg-wide" role="group" aria-label="Tamanho do texto"></div></div>
+    <p class="sup-h al-sub">Páginas</p>
+    <div class="field"><span>Estilo das páginas</span><div id="al-pstyle" class="seg seg-wide" role="group" aria-label="Estilo das páginas"></div></div>
+    <div class="field"><span>Números de página</span><div id="al-pnum" class="seg seg-wide" role="group" aria-label="Números de página"></div></div>
     <div class="field"><span>Formato do livro</span><div id="al-format" class="seg seg-wide" role="group" aria-label="Formato do livro"></div></div>
     <p class="sup-h al-sub">Contracapa</p>
     <label class="field"><span>Frase</span><textarea id="al-back-text" class="input" maxlength="220" rows="2" placeholder="Uma frase para a contracapa…"></textarea></label>
-    <div class="field" id="al-back-field"><span>Até 4 fotografias</span><div id="al-back-pick" class="pick" role="group" aria-label="Fotografias da contracapa"></div></div>
+    <div class="field" id="al-back-field"><span>Até 4 fotografias (do álbum ou da galeria)</span><div id="al-back-pick" class="pick" role="group" aria-label="Fotografias da contracapa"></div></div>
     <div class="sheet-actions">
-      <button type="submit" value="save" class="btn btn-ink">Guardar</button>
+      <button type="submit" value="save" id="al-save" class="btn btn-ink">Feito</button>
     </div>
     <div class="sheet-actions"><button type="button" id="al-delete" class="btn-quiet danger-text">Apagar álbum</button></div>
   </form>
@@ -667,17 +761,11 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
     </div>
     <p id="ph-pos" class="caps muted"></p>
-    <div class="ph-frame"><span class="ph-fwrap"><img id="ph-preview" alt="Pré-visualização da fotografia. Toca para escolher o ponto mais importante."><span id="ph-focus" class="ph-focus" aria-hidden="true"></span></span></div>
-    <div class="field"><span>Enquadramento</span>
-      <div class="ph-crop-row">
-        <span id="ph-crop-prev" class="ph-crop-prev" aria-hidden="true"><img id="ph-crop-img" alt=""></span>
-        <p class="sup-note">Toca na fotografia no ponto mais importante. Quando a fotografia tem de ser cortada (página inteira, ponta a ponta, grelha e capa), esse ponto fica à vista. O quadrado mostra o corte numa página inteira.</p>
-      </div>
-      <button type="button" id="ph-center" class="btn-quiet">Repor o enquadramento automático</button>
-    </div>
+    <div class="field"><span>Enquadramento e zoom</span><div id="ph-frame" class="fr"></div><p id="ph-frame-note" class="sup-note"></p></div>
     <label class="field"><span>Legenda</span><textarea id="ph-caption" class="input" maxlength="500" rows="3" placeholder="Escreve uma legenda…"></textarea></label>
     <label class="field"><span>Data</span><input id="ph-date" class="input" type="date"></label>
-    <div class="sheet-actions"><button type="submit" value="save" class="btn btn-ink">Guardar</button></div>
+    <p class="sup-note al-auto">As alterações são guardadas automaticamente.</p>
+    <div class="sheet-actions"><button type="submit" value="save" class="btn btn-ink">Feito</button></div>
     <div class="ph-tools">
       <button type="button" id="ph-prev" class="btn" aria-label="Mover para trás">← Para trás</button>
       <button type="button" id="ph-next" class="btn" aria-label="Mover para a frente">Para a frente →</button>
@@ -739,16 +827,23 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <h2 id="pg-heading" class="sheet-title">Página</h2>
       <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
     </div>
+    <div class="pg-prev-wrap"><canvas id="pg-canvas" class="pg-canvas" role="img" aria-label="Pré-visualização da página, como vai sair impressa"></canvas></div>
+    <p id="pg-demoted" class="sup-note pg-warn" hidden>Esta página dupla calhou numa página da direita: sai como página inteira. Usa “Mover” para a pôr numa página da esquerda.</p>
     <div class="field"><span>Layout</span><div id="pg-layout" class="seg seg-grid" role="group" aria-label="Layout da página"></div><p id="pg-layout-note" class="sup-note" hidden></p></div>
-    <div class="field"><span>Fundo</span><div id="pg-bg" class="swatches" role="group" aria-label="Cor de fundo"></div></div>
+    <div class="field" id="pg-photos-field"><span>Fotografias desta página</span><div id="pg-slots" class="slots"></div><p id="pg-slots-note" class="sup-note"></p></div>
     <div id="pg-text-fields">
       <label class="field" id="pg-eyebrow-f"><span>Antetítulo</span><input id="pg-eyebrow" class="input" maxlength="60" autocomplete="off" placeholder="Dia 3"></label>
       <label class="field" id="pg-title-f"><span>Título</span><input id="pg-title" class="input input-title" maxlength="80" autocomplete="off" placeholder="Chegada à montanha"></label>
       <label class="field" id="pg-body-f"><span>Texto</span><textarea id="pg-body" class="input" maxlength="1200" rows="4" placeholder="Escreve sobre este dia…"></textarea></label>
+      <div class="field" id="pg-pos-f"><span>Posição do texto na página</span><div id="pg-pos" class="pospad" role="group" aria-label="Posição do texto"></div></div>
+      <div class="field" id="pg-tsz-f"><span>Tamanho do texto · <output id="pg-tsz-v">100%</output></span>
+        <div class="tsz-row"><span class="tsz-a" aria-hidden="true">A</span><input id="pg-tsz" class="fr-range" type="range" min="60" max="180" step="5" aria-label="Tamanho do texto"><span class="tsz-a big" aria-hidden="true">A</span></div>
+        <button type="button" id="pg-tsz-reset" class="btn-quiet">Repor 100%</button></div>
       <div class="field" id="pg-art-f"><span>Ilustração</span><div id="pg-art" class="pick" role="group" aria-label="Ilustração"></div></div>
     </div>
-    <div class="field" id="pg-photos-field"><span>Fotografias desta página</span><div id="pg-photos" class="thumbs"></div></div>
-    <div class="sheet-actions"><button type="submit" value="save" class="btn btn-ink">Guardar</button></div>
+    <div class="field"><span>Fundo</span><div id="pg-bg" class="swatches" role="group" aria-label="Cor de fundo"></div></div>
+    <p class="sup-note al-auto">As alterações são guardadas automaticamente.</p>
+    <div class="sheet-actions"><button type="submit" value="save" class="btn btn-ink">Feito</button></div>
     <div class="ph-tools">
       <button type="button" id="pg-prev" class="btn">← Mover</button>
       <button type="button" id="pg-next" class="btn">Mover →</button>
@@ -816,10 +911,12 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
       <h2 id="sw-title" class="sheet-title">Trocar fotografia</h2>
       <button type="button" class="icon-btn" data-close aria-label="Fechar" autofocus><svg class="ico"><use href="#i-close"/></svg></button>
     </div>
-    <button type="button" id="sw-gallery" class="btn btn-ink btn-block"><svg class="ico"><use href="#i-image"/></svg>Escolher outra da galeria</button>
-    <p class="sup-note">A nova fotografia fica neste lugar. A atual não é apagada: passa para o fim do álbum.</p>
+    <div id="sw-gal-box">
+      <button type="button" id="sw-gallery" class="btn btn-ink btn-block"><svg class="ico"><use href="#i-image"/></svg><span id="sw-gal-label">Escolher outra da galeria</span></button>
+      <p id="sw-gal-note" class="sup-note"></p>
+    </div>
     <div id="sw-from-album">
-      <p class="sup-h">Ou troca de lugar com outra do álbum</p>
+      <p id="sw-sub" class="sup-h">Ou troca de lugar com outra do álbum</p>
       <div id="sw-grid" class="thumbs sw-grid"></div>
     </div>
   </div>
@@ -966,7 +1063,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
   </div>
 </dialog>
 
-<div id="busy" class="busy" hidden role="alertdialog" aria-modal="true" aria-labelledby="busy-title">
+<dialog id="busy" class="busy" hidden role="alertdialog" aria-labelledby="busy-title">
   <div class="busy-card">
     <p class="caps muted">Um momento</p>
     <h2 id="busy-title" class="busy-title"></h2>
@@ -974,7 +1071,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
     <p id="busy-detail" class="busy-detail"></p>
     <button type="button" id="busy-cancel" class="btn-quiet">Cancelar</button>
   </div>
-</div>
+</dialog>
 
 <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
 <div id="update-bar" class="update-bar" role="status" aria-live="polite" popover="manual" hidden>
@@ -984,7 +1081,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 </div>
 <input type="file" id="file-photos" accept="image/*" multiple hidden>
 <input type="file" id="file-album" accept=".zip,application/zip" hidden>
-<input type="file" id="file-replace" accept="image/*" hidden>
+<input type="file" id="file-pick" accept="image/*" hidden>
 <input type="file" id="file-auto" accept="image/*" multiple hidden>
 
 <script>
@@ -994,11 +1091,11 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 /* =====================================================================
    1. CONFIGURAÇÃO
    ===================================================================== */
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.6.0';
 const DB_NAME = 'folio';
 const DB_VERSION = 2;                     // 2: + meta (palavra-passe)
 const FORMAT_ID = 'folio-album';
-const FORMAT_VERSION = 2;
+const FORMAT_VERSION = 3;                // 3: cada página guarda as suas fotografias; capa, datas e zoom
 
 const MAX_EDGE = 4800;              // lado maior depois de comprimir (px), no máximo
 const MAX_AREA = 3200 * 2400;       // ~7,7 MP: 4:3 fica 3200 × 2400; 16:9 e 20:9 ficam com mais resolução no lado menor
@@ -1046,8 +1143,10 @@ const TOP_KEYS = ['format', 'version', 'app', 'exportedAt', 'album', 'photos'];
 const ALBUM_KEYS_V1 = ['uid', 'title', 'subtitle', 'startDate', 'endDate', 'color', 'coverIndex', 'layouts'];
 const ALBUM_KEYS_V2 = ['uid', 'title', 'subtitle', 'startDate', 'endDate', 'color', 'coverIndex', 'coverArt', 'format', 'back', 'pages', 'coverStyle', 'pageStyle', 'showDates', 'font', 'textSize'];
 const BACK_KEYS = ['text', 'photoIndexes'];
+const ALBUM_KEYS_V3 = ALBUM_KEYS_V2.concat(['titleAlign', 'titleSize', 'dateStyle', 'pageNumbers', 'coverFx', 'coverFy', 'coverZoom']);
 const PAGE_KEYS = ['type', 'bg', 'eyebrow', 'title', 'body', 'art'];
-const PHOTO_KEYS = ['file', 'caption', 'date', 'ts', 'fx', 'fy'];
+const PAGE_KEYS_V3 = PAGE_KEYS.concat(['photos', 'pos', 'tsz']);
+const PHOTO_KEYS = ['file', 'caption', 'date', 'ts', 'fx', 'fy', 'z'];
 
 /* =====================================================================
    2. UTILITÁRIOS SEGUROS (nunca innerHTML: só createElement + textContent)
@@ -1708,10 +1807,10 @@ function validateManifest(raw, entries) {
   obj(raw, TOP_KEYS);
   if (raw.format !== FORMAT_ID) bad('Este ficheiro não é um álbum do Folio.');
   const v = raw.version;
-  if (v !== 1 && v !== 2) bad('Versão de álbum não suportada. Atualiza a app em ambos os telemóveis.');
+  if (v !== 1 && v !== 2 && v !== 3) bad('Versão de álbum não suportada. Atualiza a app em ambos os telemóveis.');
   if (raw.app !== undefined && (typeof raw.app !== 'string' || raw.app.length > 60)) bad();
   if (raw.exportedAt !== undefined && (typeof raw.exportedAt !== 'string' || raw.exportedAt.length > 40)) bad();
-  const a = obj(raw.album, v === 1 ? ALBUM_KEYS_V1 : ALBUM_KEYS_V2);
+  const a = obj(raw.album, v === 1 ? ALBUM_KEYS_V1 : v === 2 ? ALBUM_KEYS_V2 : ALBUM_KEYS_V3);
   if (typeof a.uid !== 'string' || !UID_RE.test(a.uid)) bad();
   if (typeof a.title !== 'string' || a.title.length > 120) bad();
   const color = validColor(a.color) || bad('Cor da capa inválida.');
@@ -1723,17 +1822,30 @@ function validateManifest(raw, entries) {
     coverIndex = a.coverIndex;
   }
   let pages, format = DEFAULT_FORMAT, coverArt = null, back = { text: '', photoIndexes: [] }, coverStyle = 'classic', pageStyle = 'classic', showDates = true, font = 'classic', textSize = 'normal';
+  let titleAlign = 'left', titleSize = 'normal', dateStyle = 'full', pageNumbers = true, coverFocus = null, coverZoom = 0;
   if (v === 1) {
     if (!Array.isArray(a.layouts) || a.layouts.length > MAX_PHOTOS || !a.layouts.every(l => typeof l === 'string' && V1_LAYOUTS.includes(l))) bad('Paginação inválida.');
     pages = a.layouts.map(type => ({ type, bg: null }));
   } else {
     if (!Array.isArray(a.pages) || a.pages.length > MAX_PAGES) bad('Paginação inválida.');
     pages = a.pages.map(pg => {
-      obj(pg, PAGE_KEYS);
+      obj(pg, v === 3 ? PAGE_KEYS_V3 : PAGE_KEYS);
       if (typeof pg.type !== 'string' || !Object.hasOwn(LAYOUTS, pg.type)) bad('Paginação inválida.');
       if (pg.bg !== undefined && pg.bg !== null && !validColor(pg.bg)) bad('Cor de fundo inválida.');
       const out = { type: pg.type, bg: validColor(pg.bg) };
-      if (pg.type === 'text') {
+      if (v === 3) {                                       // texto guardado em qualquer página; fotografias por índice
+        out.eyebrow = optStr(pg.eyebrow, TEXT_LIMITS.eyebrow);
+        out.title = optStr(pg.title, TEXT_LIMITS.title);
+        out.body = optStr(pg.body, TEXT_LIMITS.body, true);
+        out.art = optArt(pg.art);
+        if (pg.pos !== undefined && pg.pos !== null && !TEXT_POS.includes(pg.pos)) bad('Paginação inválida.');
+        out.pos = pg.pos || 'mc';
+        if (pg.tsz !== undefined && pg.tsz !== null && (typeof pg.tsz !== 'number' || !Number.isFinite(pg.tsz) || pg.tsz < TSZ_MIN || pg.tsz > TSZ_MAX)) bad('Paginação inválida.');
+        out.tsz = clampTsz(pg.tsz ?? 1);
+        const ix = pg.photos === undefined || pg.photos === null ? [] : pg.photos;
+        if (!Array.isArray(ix) || ix.length > capOf(pg.type) || !ix.every(i => Number.isInteger(i) && i >= 0 && i < nPhotos)) bad('Paginação inválida.');
+        out.photos = ix.slice();
+      } else if (pg.type === 'text') {
         out.eyebrow = optStr(pg.eyebrow, TEXT_LIMITS.eyebrow);
         out.title = optStr(pg.title, TEXT_LIMITS.title);
         out.body = optStr(pg.body, TEXT_LIMITS.body, true);
@@ -1745,6 +1857,10 @@ function validateManifest(raw, entries) {
       } else if (['eyebrow', 'title', 'body', 'art'].some(k => pg[k] !== undefined && pg[k] !== null && pg[k] !== '')) bad('Paginação inválida.');
       return out;
     });
+    if (v === 3) {                                          // cada fotografia numa só página
+      const all = pages.flatMap(p => p.photos);
+      if (new Set(all).size !== all.length) bad('Paginação inválida.');
+    }
     if (a.format !== undefined && a.format !== null) {
       if (typeof a.format !== 'string' || !Object.hasOwn(FORMATS, a.format)) bad('Formato do livro inválido.');
       format = a.format;
@@ -1761,6 +1877,18 @@ function validateManifest(raw, entries) {
     showDates = a.showDates !== false;
     font = optEnum(a.font, FONT_SETS);
     textSize = optEnum(a.textSize, TEXT_SIZES, 'normal');
+    if (v === 3) {
+      titleAlign = optEnum(a.titleAlign, TITLE_ALIGNS, 'left');
+      titleSize = optEnum(a.titleSize, TITLE_SIZES, 'normal');
+      dateStyle = optEnum(a.dateStyle, DATE_STYLES, 'full');
+      if (a.pageNumbers !== undefined && a.pageNumbers !== null && typeof a.pageNumbers !== 'boolean') bad();
+      pageNumbers = a.pageNumbers !== false;
+      const unit01 = x => { if (x === undefined || x === null) return null; if (typeof x !== 'number' || !Number.isFinite(x) || x < 0 || x > 1) bad(); return x; };
+      const cfx = unit01(a.coverFx), cfy = unit01(a.coverFy);
+      coverFocus = cfx !== null && cfy !== null ? validFocus({ fx: cfx, fy: cfy }) : null;
+      if (a.coverZoom !== undefined && a.coverZoom !== null && (typeof a.coverZoom !== 'number' || !Number.isFinite(a.coverZoom) || a.coverZoom < -1 || a.coverZoom > 1)) bad();
+      coverZoom = clampZoom(a.coverZoom ?? 0);
+    }
     if (a.back !== undefined && a.back !== null) {
       obj(a.back, BACK_KEYS);
       back.text = optStr(a.back.text, 220, true);
@@ -1787,14 +1915,21 @@ function validateManifest(raw, entries) {
       if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 1) bad();
       return Math.round(v * 1000) / 1000;
     };
-    return { file: ph.file, caption: optStr(ph.caption, 500, true), date: optDate(ph.date), ts, fx: unit(ph.fx), fy: unit(ph.fy) };
+    let z = null;
+    if (ph.z !== undefined && ph.z !== null) {
+      if (typeof ph.z !== 'number' || !Number.isFinite(ph.z) || ph.z < -1 || ph.z > 1) bad();
+      z = clampZoom(ph.z) || null;
+    }
+    return { file: ph.file, caption: optStr(ph.caption, 500, true), date: optDate(ph.date), ts, fx: unit(ph.fx), fy: unit(ph.fy), z };
   });
   for (const name of entries.keys()) if (name !== 'album.json' && !seen.has(name)) bad(`O pacote contém uma imagem que não pertence ao álbum (${name}).`);
   return {
     album: {
       uid: a.uid, title: cleanText(a.title, 120) || 'Sem título', subtitle: optStr(a.subtitle, 160, false),
-      startDate: optDate(a.startDate), endDate: optDate(a.endDate), color, coverIndex, coverArt, format, back, pages, coverStyle, pageStyle, showDates, font, textSize
+      startDate: optDate(a.startDate), endDate: optDate(a.endDate), color, coverIndex, coverArt, format, back, pages, coverStyle, pageStyle, showDates, font, textSize,
+      titleAlign, titleSize, dateStyle, pageNumbers, coverFocus, coverZoom
     },
+    version: v,
     photos
   };
 }
@@ -1869,51 +2004,102 @@ function autoLayout(next, prev) {
   return pair ? (n >= 4 ? 'grid' : 'duo') : 'hero';
 }
 const TEXT_LIMITS = Object.freeze({ eyebrow: 60, title: 80, body: 1200 });
-/** Normaliza uma página guardada (defensivo: nunca confia na forma dos dados). */
+const TEXT_POS = Object.freeze(['tl', 'tc', 'tr', 'ml', 'mc', 'mr', 'bl', 'bc', 'br']);
+const TSZ_MIN = 0.6, TSZ_MAX = 1.8;
+const clampTsz = v => { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) ? Math.round(Math.min(TSZ_MAX, Math.max(TSZ_MIN, n)) * 20) / 20 : 1; };
+const capOf = type => (typeof type === 'string' && Object.hasOwn(LAYOUTS, type) ? LAYOUTS[type] : 0);
+const hasText = pg => !!(pg && (pg.body || pg.eyebrow || pg.title));
+/** Normaliza uma página guardada (defensivo: nunca confia na forma dos dados).
+    Cada página guarda as suas fotografias (ids) e o texto, mesmo quando o layout não o mostra:
+    mudar de layout e voltar atrás não perde nada. */
 function sanitizePage(p) {
   if (!p || typeof p !== 'object') return null;
   const type = typeof p.type === 'string' && Object.hasOwn(LAYOUTS, p.type) ? p.type : null;
-  const out = { id: typeof p.id === 'string' && UID_RE.test(p.id) ? p.id : newId(), type, bg: validColor(p.bg) };
-  if (type === 'text') {
-    out.eyebrow = cleanText(p.eyebrow, TEXT_LIMITS.eyebrow);
-    out.title = cleanText(p.title, TEXT_LIMITS.title);
-    out.body = cleanText(p.body, TEXT_LIMITS.body, true);
-    out.art = typeof p.art === 'string' && Object.hasOwn(ARTS, p.art) ? p.art : null;
-  } else if (type === 'quote') {
-    out.eyebrow = cleanText(p.eyebrow, TEXT_LIMITS.eyebrow);
-    out.body = cleanText(p.body, QUOTE_LIMIT, true);
-  }
-  return out;
+  return {
+    id: typeof p.id === 'string' && UID_RE.test(p.id) ? p.id : newId(), type, bg: validColor(p.bg),
+    ids: Array.isArray(p.ids) ? p.ids.filter((id, i, a) => typeof id === 'string' && UID_RE.test(id) && a.indexOf(id) === i).slice(0, 4) : [],
+    eyebrow: cleanText(p.eyebrow, TEXT_LIMITS.eyebrow), title: cleanText(p.title, TEXT_LIMITS.title),
+    body: cleanText(p.body, TEXT_LIMITS.body, true), art: typeof p.art === 'string' && Object.hasOwn(ARTS, p.art) ? p.art : null,
+    pos: TEXT_POS.includes(p.pos) ? p.pos : 'mc', tsz: clampTsz(p.tsz)
+  };
 }
-const blankTextPage = () => ({ id: newId(), type: 'text', bg: null, eyebrow: '', title: '', body: '', art: null });
+const blankTextPage = () => sanitizePage({ type: 'text' });
 
-/** Distribui as fotografias pelas páginas. Devolve páginas com .ids preenchido. */
-function paginate(album, photos) {
-  const ids = album.photoIds;
+/** Distribui fotografias pelas páginas, por ordem (como até à versão 2.5). As páginas de texto ficam onde estão;
+    as de fotografias que ficam sem nenhuma saem (exceto frases já escritas). */
+function flowPages(pages, ids, photos) {
   const out = [];
   let i = 0, prev;
-  for (const pg of album.pages) {
+  for (const pg of pages) {
     if (pg.type === 'text') { out.push({ ...pg, ids: [] }); continue; }
-    if (i >= ids.length) continue;                       // página de fotografias sem fotografias → sai
+    if (i >= ids.length) { if (pg.type === 'quote' && hasText(pg)) out.push({ ...pg, ids: [] }); continue; }
     const type = PHOTO_LAYOUTS.includes(pg.type) ? pg.type : autoLayout(ids.slice(i, i + 4).map(id => photos.get(id)), prev);
     const take = ids.slice(i, i + LAYOUTS[type]);
     i += take.length; prev = type;
     out.push({ ...pg, type, ids: take });
   }
-  while (i < ids.length) {                               // fotografias novas → páginas automáticas no fim
+  return out.concat(autoPages(ids.slice(i), photos, prev));
+}
+/** Páginas novas, com layout automático, para uma lista de fotografias. */
+function autoPages(ids, photos, prev) {
+  const out = [];
+  for (let i = 0; i < ids.length;) {
     const type = autoLayout(ids.slice(i, i + 4).map(id => photos.get(id)), prev);
     const take = ids.slice(i, i + LAYOUTS[type]);
     i += take.length; prev = type;
-    out.push({ id: newId(), type, bg: null, ids: take });
+    out.push(sanitizePage({ type, ids: take }));
   }
   return out;
 }
-const storedPage = pg => { const { ids, ...rest } = pg; return sanitizePage(rest); };
-function syncPages(album, pages) {
-  const next = pages.map(storedPage);
-  if (JSON.stringify(next) === JSON.stringify(album.pages)) return false;
-  album.pages = next;
+/** Páginas como aparecem no livro: cada uma com as suas fotografias (no máximo as que o layout leva). */
+function paginate(album, photos) {
+  return album.pages.map(pg => ({ ...pg, ids: (pg.ids || []).filter(id => photos.has(id)).slice(0, capOf(pg.type)) }));
+}
+/** Ordem das fotografias no livro; no fim, as que só aparecem na capa ou na contracapa. */
+function bookOrder(album) {
+  const seen = new Set(), out = [];
+  const add = id => { if (!seen.has(id)) { seen.add(id); out.push(id); } };
+  for (const pg of album.pages) for (const id of pg.ids || []) add(id);
+  for (const id of album.photoIds) add(id);
+  return out;
+}
+const placedIds = album => new Set(album.pages.flatMap(pg => pg.ids || []));
+function slotOf(album, pid) {
+  for (let i = 0; i < album.pages.length; i++) {
+    const k = (album.pages[i].ids || []).indexOf(pid);
+    if (k >= 0) return { i, pg: album.pages[i], k };
+  }
+  return null;
+}
+/** Troca duas fotografias de lugar (podem estar em páginas diferentes). */
+function swapSlots(album, a, b) {
+  const A = slotOf(album, a), B = slotOf(album, b);
+  if (!A || !B) return false;
+  A.pg.ids[A.k] = b; B.pg.ids[B.k] = a;
   return true;
+}
+const lastPhotoType = album => { const p = [...album.pages].reverse().find(x => x.type !== 'text'); return p ? p.type : undefined; };
+/** Fotografias a mais numa página (por ter mudado para um layout mais pequeno) passam para páginas novas logo a seguir. */
+function settleOverflow(album, photos) {
+  let moved = 0;
+  for (let i = 0; i < album.pages.length; i++) {
+    const pg = album.pages[i], cap = capOf(pg.type);
+    if ((pg.ids || []).length <= cap) continue;
+    const rest = pg.ids.slice(cap);
+    pg.ids = pg.ids.slice(0, cap);
+    const extra = autoPages(rest, photos, pg.type);
+    album.pages.splice(i + 1, 0, ...extra);
+    moved += rest.length;
+    i += extra.length;
+  }
+  return moved;
+}
+/** Tira uma fotografia da página onde está. Se a página ficar vazia (e sem texto), sai também. */
+function unplace(album, pid, { keepPageId = null } = {}) {
+  const s = slotOf(album, pid);
+  if (!s) return;
+  s.pg.ids.splice(s.k, 1);
+  if (!s.pg.ids.length && s.pg.type !== 'text' && !hasText(s.pg) && s.pg.id !== keepPageId) album.pages.splice(s.i, 1);
 }
 /** Encadernações: muda a margem interior (junto à lombada). */
 const BINDINGS = Object.freeze({
@@ -1960,14 +2146,33 @@ function normalizeAlbum(album, map) {
     dirty = true;
   }
   if ('layouts' in album) { delete album.layouts; dirty = true; }
-  const pages = album.pages.map(sanitizePage).filter(Boolean);
+  // Até à 2.5 as fotografias corriam pelas páginas, por ordem. A partir da 2.6 cada página guarda as suas:
+  // os álbuns antigos são convertidos uma vez, exatamente como apareciam.
+  let raw = album.pages.filter(p => p && typeof p === 'object');
+  if (raw.some(p => !Array.isArray(p.ids))) { raw = flowPages(raw, album.photoIds, map); dirty = true; }
+  const placed = new Set();
+  const pages = raw.map(sanitizePage).filter(pg => {
+    if (!pg) return false;
+    pg.ids = pg.ids.filter(id => map.has(id) && !placed.has(id));
+    pg.ids.forEach(id => placed.add(id));
+    if (!pg.type) { if (!pg.ids.length) return false; pg.type = pg.ids.length === 1 ? 'hero' : pg.ids.length === 2 ? 'duo' : 'grid'; }
+    return true;
+  });
   if (!same(pages, album.pages)) { album.pages = pages; dirty = true; }
   if (!Object.hasOwn(FORMATS, album.format)) { album.format = DEFAULT_FORMAT; dirty = true; }
   if (!Object.hasOwn(COVER_STYLES, album.coverStyle || '')) { album.coverStyle = 'classic'; dirty = true; }
   if (!Object.hasOwn(PAGE_STYLES, album.pageStyle || '')) { album.pageStyle = 'classic'; dirty = true; }
   if (typeof album.showDates !== 'boolean') { album.showDates = true; dirty = true; }
+  if (typeof album.pageNumbers !== 'boolean') { album.pageNumbers = true; dirty = true; }
   if (!Object.hasOwn(FONT_SETS, album.font || '')) { album.font = 'classic'; dirty = true; }
   if (!Object.hasOwn(TEXT_SIZES, album.textSize || '')) { album.textSize = 'normal'; dirty = true; }
+  if (!Object.hasOwn(TITLE_ALIGNS, album.titleAlign || '')) { album.titleAlign = 'left'; dirty = true; }
+  if (!Object.hasOwn(TITLE_SIZES, album.titleSize || '')) { album.titleSize = 'normal'; dirty = true; }
+  if (!Object.hasOwn(DATE_STYLES, album.dateStyle || '')) { album.dateStyle = 'full'; dirty = true; }
+  const cf = validFocus(album.coverFocus);
+  if (!same(cf, album.coverFocus === undefined ? null : album.coverFocus)) { album.coverFocus = cf; dirty = true; }
+  const cz = clampZoom(album.coverZoom);
+  if (cz !== album.coverZoom) { album.coverZoom = cz; dirty = true; }
   const art = typeof album.coverArt === 'string' && Object.hasOwn(ARTS, album.coverArt) ? album.coverArt : null;
   if (album.coverArt !== art) { album.coverArt = art; dirty = true; }
   if (album.coverPhotoId && !map.has(album.coverPhotoId)) { album.coverPhotoId = null; dirty = true; }
@@ -1985,9 +2190,15 @@ function normalizeAlbum(album, map) {
   };
   if (!same(print, album.print)) { album.print = print; dirty = true; }
   if (!UID_RE.test(album.uid || '')) { album.uid = newId(); dirty = true; }
+  // Nenhuma fotografia se perde: as que não estão em nenhuma página (nem só na capa ou na contracapa) vão para o fim.
+  const used = new Set([album.coverPhotoId, ...album.back.photoIds].filter(Boolean));
+  const loose = album.photoIds.filter(id => !placed.has(id) && !used.has(id));
+  if (loose.length) { album.pages.push(...autoPages(loose, map, lastPhotoType(album))); dirty = true; }
+  if (settleOverflow(album, map)) dirty = true;
+  const order = bookOrder(album);
+  if (!same(order, album.photoIds)) { album.photoIds = order; dirty = true; }
   return dirty;
 }
-
 /* =====================================================================
    7. CARREGAMENTO PREGUIÇOSO DE IMAGENS (poupa memória no telemóvel)
    ===================================================================== */
@@ -2030,15 +2241,19 @@ class Lazy {
     this.urls.clear(); this.tokens.clear();
   }
 }
-function lazyImg(pid, kind, lazy, props = {}) {
+function lazyImg(pid, kind, lazy, props = {}, { focus = null, zoom = 0 } = {}) {
   const img = h('img', { alt: '', decoding: 'async', draggable: 'false', 'data-pid': pid, 'data-kind': kind, ...props });
-  img.addEventListener('load', () => img.classList.add('ready'));
   const ph = state.photos.get(pid);
-  if (ph) { const f = focusOf(ph); if (f.fx !== 0.5 || f.fy !== 0.5) img.style.setProperty('--fp', focusPos(ph)); }
+  const z = ph ? clampZoom(zoom) : 0;
+  img.addEventListener('load', () => { img.classList.add('ready'); if (z) fitZoom(img); });
+  if (ph) {
+    const f = focus || focusOf(ph);
+    if (f.fx !== 0.5 || f.fy !== 0.5) img.style.setProperty('--fp', `${Math.round(f.fx * 1000) / 10}% ${Math.round(f.fy * 1000) / 10}%`);
+    if (z) { img.classList.add('zm'); img.dataset.r = String(ratio(ph)); img.dataset.z = String(z); }
+  }
   lazy.observe(img);
   return img;
 }
-
 /* =====================================================================
    8. FOLHAS + BOTÃO "VOLTAR" DO ANDROID (history API)
    ===================================================================== */
@@ -2107,7 +2322,7 @@ async function actionSheet(title, items) {
 /* =====================================================================
    9. ESTADO + VISTAS
    ===================================================================== */
-const state = { view: 'library', album: null, photos: new Map(), pages: [], phys: [], labels: new Map(), pageIdx: 0, backIdx: -1, lazy: null, libLazy: null, opening: false, orgRender: null, replaceTarget: null, autoDraft: null };
+const state = { view: 'library', album: null, photos: new Map(), pages: [], phys: [], labels: new Map(), pageIdx: 0, backIdx: -1, lazy: null, libLazy: null, opening: false, orgRender: null, pickTarget: null, autoDraft: null };
 
 /* ---------- Configuração do apoio (lida do bloco JSON no topo do ficheiro) ---------- */
 const COINS = Object.freeze([
@@ -2168,13 +2383,15 @@ const Busy = {
     $('#busy-detail').textContent = '';
     $('#busy-bar').style.width = '0%';
     $('#busy-cancel').hidden = !cancellable;
-    $('#busy').hidden = false;
+    const b = $('#busy');
+    b.hidden = false;
+    if (!b.open) { try { b.showModal(); } catch (_) { b.show(); } }   // fica por cima das folhas abertas
   },
   progress(done, total, detail) {
     $('#busy-bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
     if (detail !== undefined && !this.cancelled) $('#busy-detail').textContent = detail;
   },
-  hide() { $('#busy').hidden = true; releaseCanvases(); wakeLock(false); }
+  hide() { const b = $('#busy'); if (b.open) b.close(); b.hidden = true; releaseCanvases(); wakeLock(false); }
 };
 
 function showView(name) {
@@ -2185,17 +2402,18 @@ function showView(name) {
 }
 
 /* ---------- Capa ---------- */
-function buildCover(album, { size = 'card', lazy = null, kind = 'thumb' } = {}) {
+function buildCover(album, { size = 'card', lazy = null, kind = 'thumb', exact = false } = {}) {
   const hasPhoto = !!(lazy && album.coverPhotoId && Array.isArray(album.photoIds) && album.photoIds.includes(album.coverPhotoId));
   const art = !hasPhoto && typeof album.coverArt === 'string' && Object.hasOwn(ARTS, album.coverArt) ? album.coverArt : null;
   const inner = h('span', { class: 'cover-in' },
     h('span', { class: 'cover-eyebrow' }),
-    hasPhoto ? h('span', { class: 'cover-photo' }, lazyImg(album.coverPhotoId, kind, lazy)) : null,
+    hasPhoto ? h('span', { class: 'cover-photo' }, lazyImg(album.coverPhotoId, kind, lazy, {}, { focus: validFocus(album.coverFocus), zoom: clampZoom(album.coverZoom) })) : null,
     art ? h('span', { class: 'cover-art' }, artSvg(art)) : null,
     h('span', { class: 'cover-title' }),
     h('span', { class: 'cover-rule', 'aria-hidden': 'true' }),
     h('span', { class: 'cover-dates' }));
   const el = h('span', { class: `cover cover-${size}${hasPhoto ? ' has-photo' : ''}${art ? ' has-art' : ''}${album.coverStyle === 'big' ? ' big' : ''}` }, inner);
+  if (exact) el.dataset.exact = '1';
   applyFonts(el, album);
   fillCover(el, album, size);
   return el;
@@ -2204,14 +2422,15 @@ function fillCover(el, album, size = 'card') {
   const color = validColor(album.color) || DEFAULT_COLOR;
   el.style.setProperty('--c', color);
   el.style.setProperty('--on', onColor(color));
-  const big = album.coverStyle === 'big', title = album.title || 'Sem título';
-  el.querySelector('.cover-eyebrow').textContent = big ? (album.subtitle || '') : (album.subtitle || 'Caderno de viagem');
+  const title = album.title || 'Sem título', tk = titleK(album), align = Object.hasOwn(TITLE_ALIGNS, album.titleAlign || '') ? album.titleAlign : 'left';
+  el.querySelector('.cover-eyebrow').textContent = album.subtitle || '';
   el.querySelector('.cover-title').textContent = title;
-  el.style.setProperty('--tsize', bigTitleSize(title, fontStacks(album).wf).toFixed(1) + 'cqw');
+  el.style.setProperty('--tk', String(tk));
+  el.style.setProperty('--tsize', bigTitleSize(title, fontStacks(album).wf, tk, el.classList.contains('has-photo') || el.classList.contains('has-art')).toFixed(1) + 'cqw');
+  for (const a of Object.keys(TITLE_ALIGNS)) el.classList.toggle('ta-' + a, a === align);
   applyFonts(el, album);
-  el.querySelector('.cover-dates').textContent = fmtRange(size === 'full' ? FMT_LONG : FMT_MONTH, album.startDate, album.endDate);
+  el.querySelector('.cover-dates').textContent = coverDates(album, size === 'full' || el.dataset.exact === '1');
 }
-
 /* ---------- Estante ---------- */
 async function showLibrary() {
   if (state.lazy) { state.lazy.destroy(); state.lazy = null; }
@@ -2282,7 +2501,6 @@ function renderReader({ page = 0, pid = null, pageId = null } = {}) {
   state.lazy = new Lazy(track, '0px 100% 0px 100%');
   const pages = paginate(album, state.photos);
   state.pages = pages;
-  if (syncPages(album, pages)) DB.putAlbum(album).catch(() => {});
   state.phys = physicalPages(pages);
   state.labels = pageLabels(state.phys);
   const fmt = FORMATS[album.format];
@@ -2327,7 +2545,7 @@ function coverPage(album) {
   const page = h('section', { class: 'page page-cover', 'aria-label': 'Capa' });
   page.style.backgroundColor = validColor(album.color) || DEFAULT_COLOR;
   const cover = buildCover(album, { size: 'full', lazy: state.lazy, kind: 'full' });
-  const n = album.photoIds.length;
+  const n = placedIds(album).size;
   cover.firstChild.append(h('span', { class: 'cover-count', text: n ? plural(n, 'fotografia', 'fotografias') : 'Álbum ainda vazio' }));
   page.append(cover);
   return page;
@@ -2370,26 +2588,44 @@ function figure(p) {
 }
 function textBlock(pg) {
   const empty = !pg.title && !pg.body && !pg.eyebrow && !pg.art;
-  return h('button', { type: 'button', class: 'textpage' + (empty ? ' is-empty' : ''), 'aria-label': 'Editar página de texto', onclick: () => editPage(pg.id) },
+  const pos = TEXT_POS.includes(pg.pos) ? pg.pos : 'mc';
+  const el = h('button', { type: 'button', class: `textpage th-${pos[1]}` + (empty ? ' is-empty' : ''), 'aria-label': 'Editar página de texto', onclick: () => editPage(pg.id) },
     pg.art ? artSvg(pg.art, 'art tp-art') : null,
     pg.eyebrow ? h('span', { class: 'tp-eyebrow', text: pg.eyebrow }) : null,
     pg.title ? h('span', { class: 'tp-title', text: pg.title }) : null,
     (pg.title || pg.eyebrow) && pg.body ? h('span', { class: 'tp-rule', 'aria-hidden': 'true' }) : null,
     pg.body ? h('span', { class: 'tp-body', text: pg.body }) : null,
     empty ? h('span', { class: 'tp-hint', text: 'Página em branco — toca para escrever' }) : null);
+  const tk = clampTsz(pg.tsz);
+  if (tk !== 1) el.style.setProperty('--tk', String(tk));
+  return el;
 }
 function pageEl(pg, i) {
+  const album = state.album;
   const info = state.labels.get(pg.id), label = info ? info.label : String(i + 1);
-  const bleed = !!state.album && state.album.pageStyle === 'bleed';
+  const withNum = el => { if (!album || album.pageNumbers !== false) el.append(h('p', { class: 'folio', text: label })); return el; };
+  const bleed = !!album && album.pageStyle === 'bleed';
   const photos = pg.ids.map(shownPhoto).filter(Boolean);
+  const Z = p => ({ zoom: zoomOf(p) });
   let type = pg.type === 'spread' && info && info.demoted ? 'full' : pg.type;
   if (bleed && photos.length === 1 && (type === 'hero' || type === 'duo' || type === 'grid')) type = 'full';
-  const section = h('section', { class: 'page page-' + type + (bleed && type !== 'text' ? ' bleed' : ''), 'aria-label': `Página ${label}` });
+  const section = h('section', { class: 'page page-' + type + (bleed && type !== 'text' && photos.length ? ' bleed' : ''), 'aria-label': `Página ${label}` });
   paintPageBg(section, pg.bg);
-  if (type === 'quote' && photos.length) {
+  if (type === 'text') {
+    const pos = TEXT_POS.includes(pg.pos) ? pg.pos : 'mc';
+    section.classList.add('tv-' + pos[0]);
+    section.append(textBlock(pg));
+    return withNum(section);
+  }
+  if (!photos.length) {                                    // página de fotografias ainda sem fotografia
+    section.append(h('button', { type: 'button', class: 'slot-page', 'aria-label': 'Escolher a fotografia desta página', onclick: () => editPage(pg.id) },
+      icon('image'), h('span', { class: 'slot-t', text: `${LAYOUT_NAMES[type] || 'Página'} sem fotografia` }),
+      h('span', { class: 'slot-s', text: 'Toca para escolher uma do álbum ou da galeria' })));
+    return withNum(section);
+  }
+  if (type === 'quote') {
     quotePage(section, pg, photos[0], bleed);
-    if (!bleed) section.append(h('p', { class: 'folio', text: label }));
-    return section;
+    return bleed ? section : withNum(section);
   }
   if (bleed && (type === 'duo' || type === 'grid') && photos.length > 1) {   // ponta a ponta: sem margens nem número
     const side = type === 'duo' && photos.every(isPortrait);
@@ -2397,25 +2633,25 @@ function pageEl(pg, i) {
       photos.map((p, k) => bleedCell(p, { small: type === 'grid' && !(k === 0 && photos.length === 3) }))));
     return section;
   }
-  if (type === 'spread' && photos.length) {
+  if (type === 'spread') {
     const p = photos[0];
-    section.append(
-      h('button', { type: 'button', class: 'spread-frame', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
-        lazyImg(p.id, 'full', state.lazy, { alt: p.caption || 'Fotografia' }), h('span', { class: 'spread-fold', 'aria-hidden': 'true' })),
-      captionEl(p), h('p', { class: 'folio', text: label }));
-    return section;
+    section.append(h('button', { type: 'button', class: 'spread-frame', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
+      lazyImg(p.id, 'full', state.lazy, { alt: p.caption || 'Fotografia' }, Z(p)), h('span', { class: 'spread-fold', 'aria-hidden': 'true' })));
+    const cap = captionEl(p);
+    if (cap) section.append(cap);
+    return withNum(section);
   }
-  if (type === 'text') {
-    section.append(textBlock(pg));
-  } else if (type === 'full' && photos.length) {
+  if (type === 'full') {
     const p = photos[0];
+    if (zoomOf(p) < 0) section.classList.add('zo');
     section.append(h('button', { type: 'button', class: 'full-btn', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
-      lazyImg(p.id, 'full', state.lazy, { class: 'full-img', alt: p.caption || 'Fotografia' })));
+      lazyImg(p.id, 'full', state.lazy, { class: 'full-img', alt: p.caption || 'Fotografia' }, Z(p))));
     if (p.caption || p.date) section.append(h('div', { class: 'full-cap' },
       p.caption ? h('p', { class: 'cap-text', text: p.caption }) : null,
       p.date ? h('p', { class: 'cap-date', text: fmtDate(p.date) }) : null));
     return section;                                       // página inteira: sem número
-  } else if (pg.type === 'hero' || photos.length === 1) {
+  }
+  if (pg.type === 'hero' || photos.length === 1) {
     section.append(h('div', { class: 'lay lay-hero' }, figure(photos[0])));
   } else if (pg.type === 'duo') {
     const side = photos.every(isPortrait);
@@ -2423,7 +2659,7 @@ function pageEl(pg, i) {
   } else {
     const cells = h('div', { class: `cells n${photos.length}` }, photos.map((p, k) =>
       h('button', { type: 'button', class: 'cell', 'aria-label': `Editar fotografia ${k + 1}`, onclick: () => editPhoto(p.id) },
-        lazyImg(p.id, k === 0 && photos.length === 3 ? 'full' : 'thumb', state.lazy, { alt: p.caption || 'Fotografia' }),
+        lazyImg(p.id, k === 0 && photos.length === 3 ? 'full' : 'thumb', state.lazy, { alt: p.caption || 'Fotografia' }, Z(p)),
         h('span', { class: 'cell-num', 'aria-hidden': 'true', text: String(k + 1) }))));
     const items = photos.map((p, k) => (p.caption || p.date)
       ? h('li', null, h('span', { class: 'n', text: String(k + 1) }),
@@ -2431,8 +2667,7 @@ function pageEl(pg, i) {
       : null).filter(Boolean);
     section.append(h('div', { class: 'lay lay-grid' }, cells, items.length ? h('ol', { class: 'plates' }, items) : null));
   }
-  section.append(h('p', { class: 'folio', text: label }));
-  return section;
+  return withNum(section);
 }
 const pickPhotos = () => $('#file-photos').click();
 function endPage(album, nPages) {
@@ -2443,7 +2678,7 @@ function endPage(album, nPages) {
       h('div', { class: 'ornament', 'aria-hidden': 'true' }),
       h('h3', { text: album.title }),
       range ? h('p', { text: range }) : null,
-      h('p', { class: 'muted', text: `${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${plural(nPages, 'página', 'páginas')}` }),
+      h('p', { class: 'muted', text: `${plural(placedIds(album).size, 'fotografia', 'fotografias')} · ${plural(nPages, 'página', 'páginas')}` }),
       h('div', { class: 'end-actions' },
         h('button', { type: 'button', class: 'btn', onclick: pickPhotos }, icon('image'), 'Adicionar fotografias'),
         h('button', { type: 'button', class: 'btn', onclick: () => openBook() }, icon('book'), 'Folhear em 3D'),
@@ -2470,7 +2705,10 @@ const FONT_SETS = Object.freeze({
   editorial: Object.freeze({ name: 'Editorial', title: '"Folio Gelasio"', text: '"Folio Gelasio"', label: '"Folio DM Sans"', wf: 0.56 }),
   moderna: Object.freeze({ name: 'Moderna', title: '"Folio Montserrat"', titleWeight: 500, text: '"Folio DM Sans"', label: '"Folio DM Sans"', wf: 0.64 }),
   cartaz: Object.freeze({ name: 'Cartaz', title: '"Folio Anton"', upper: true, text: '"Folio Crimson"', label: '"Folio DM Sans"', wf: 0.5 }),
-  manuscrita: Object.freeze({ name: 'Manuscrita', title: '"Folio Caveat"', titleWeight: 500, text: '"Folio Gelasio"', label: '"Folio DM Sans"', wf: 0.42 })
+  manuscrita: Object.freeze({ name: 'Manuscrita', title: '"Folio Caveat"', titleWeight: 500, text: '"Folio Gelasio"', label: '"Folio DM Sans"', wf: 0.42 }),
+  elegante: Object.freeze({ name: 'Elegante', title: '"Folio Bodoni"', titleWeight: 500, text: '"Folio Crimson"', label: '"Folio DM Sans"', wf: 0.58 }),
+  minimal: Object.freeze({ name: 'Minimal', title: '"Folio Outfit"', titleWeight: 300, upper: true, text: '"Folio DM Sans"', label: '"Folio DM Sans"', wf: 0.69 }),
+  caligrafia: Object.freeze({ name: 'Caligrafia', title: '"Folio Pinyon"', text: '"Folio Crimson"', label: '"Folio DM Sans"', wf: 0.45 })
 });
 const TEXT_SIZES = Object.freeze({ small: Object.freeze({ name: 'Pequeno', k: 0.88 }), normal: Object.freeze({ name: 'Normal', k: 1 }), large: Object.freeze({ name: 'Grande', k: 1.16 }) });
 function fontStacks(album) {
@@ -2527,12 +2765,52 @@ const focusPos = p => { const f = focusOf(p); return `${Math.round(f.fx * 1000) 
 const QUOTE_LIMIT = 300;
 const COVER_STYLES = Object.freeze({ classic: 'Clássica', big: 'Título grande' });
 const PAGE_STYLES = Object.freeze({ classic: 'Com margens', bleed: 'Ponta a ponta' });
-/** Tamanho (em cqw) do título grande da capa, para caber em até 3 linhas. */
-function bigTitleSize(t, wf = 0.52) {
+const TITLE_ALIGNS = Object.freeze({ left: 'Esquerda', center: 'Centro', right: 'Direita' });
+const TITLE_SIZES = Object.freeze({ small: Object.freeze({ name: 'Pequeno', k: 0.8 }), normal: Object.freeze({ name: 'Normal', k: 1 }), large: Object.freeze({ name: 'Grande', k: 1.22 }) });
+const DATE_STYLES = Object.freeze({ full: 'Completa', month: 'Mês e ano', year: 'Só o ano', none: 'Nenhuma' });
+const FMT_YEAR = new Intl.DateTimeFormat('pt-PT', { year: 'numeric' });
+/** Datas da capa conforme o estilo escolhido (completa, mês e ano, só o ano ou nenhuma). */
+function coverDates(album, long = true) {
+  const st = album.dateStyle || 'full';
+  if (st === 'none') return '';
+  const fmt = st === 'year' ? FMT_YEAR : (st === 'month' || !long) ? FMT_MONTH : FMT_LONG;
+  return fmtRange(fmt, album.startDate, album.endDate);
+}
+const titleK = album => (TITLE_SIZES[album && album.titleSize] || TITLE_SIZES.normal).k;
+/** Tamanho (em cqw) do título grande da capa: cabe em até 3 linhas e, com fotografia ou ilustração,
+    não passa de cerca de um terço da capa (a fotografia fica sempre à vista). */
+function bigTitleSize(t, wf = 0.52, tk = 1, media = false) {
   const words = String(t).split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map(w => [...w].length));
   const len = Math.max(1, [...String(t)].length);
-  return Math.max(10, Math.min(34, 80 / ((wf + 0.04) * longest), 0.9 * 3 * 80 / (wf * len)));
+  const fit = Math.min(80 / ((wf + 0.04) * longest), 0.9 * 3 * 80 / (wf * len));
+  let z = Math.max(10 * Math.min(1, tk), Math.min(34 * tk, tk < 1 ? fit * tk : fit));
+  const maxH = (media ? 44 : 76) * Math.max(1, tk);
+  const lines = size => {                                 // quebra de linha aproximada, palavra a palavra
+    const per = 80 / (wf * size);
+    let n = 1, used = 0;
+    for (const w of words) { const l = [...w].length; if (used && used + 1 + l > per) { n++; used = l; } else used += (used ? 1 : 0) + l; }
+    return Math.min(3, n);
+  };
+  while (z > 8 && lines(z) * 0.96 * z > maxH) z -= 0.5;
+  return z;
+}
+
+/* ---------- Zoom: afastar (mostra mais da fotografia, com margens) ou aproximar ---------- */
+const round3 = v => Math.round(v * 1000) / 1000;
+const clampZoom = v => (typeof v === 'number' && Number.isFinite(v) ? Math.round(Math.min(1, Math.max(-1, v)) * 100) / 100 : 0);
+const zoomOf = p => clampZoom(p && p.z);
+const validFocus = f => (f && typeof f === 'object' && Number.isFinite(f.fx) && Number.isFinite(f.fy)
+  ? { fx: round3(Math.min(1, Math.max(0, f.fx))), fy: round3(Math.min(1, Math.max(0, f.fy))) } : null);
+/** Escala em relação a "preencher a caixa". R = preencher ÷ caber inteira (≥ 1).
+    z = −1: fotografia inteira; 0: preenche; 1: o dobro. */
+const zoomScale = (z, R) => (z < 0 ? 1 + (1 - 1 / R) * z : 1 + z);
+/** Ajusta no ecrã uma imagem com zoom (classe .zm), conforme a caixa onde está. */
+function fitZoom(img) {
+  const w = img.clientWidth, hh = img.clientHeight, r = parseFloat(img.dataset.r), z = parseFloat(img.dataset.z);
+  if (!w || !hh || !r || !Number.isFinite(z)) return;
+  const A = w / hh, R = Math.max(A / r, r / A);
+  img.style.setProperty('--zk', (R * zoomScale(z, R)).toFixed(4));
 }
 /** Fotografia como aparece no álbum (sem data, se o álbum esconder as datas). */
 function shownPhoto(id) {
@@ -2545,8 +2823,8 @@ function datelessPhotos() {
 /** Uma fotografia de ponta a ponta, com a legenda por cima (só se houver). */
 function bleedCell(p, { small = false, cap = true } = {}) {
   const showCap = cap && (p.caption || p.date);
-  return h('button', { type: 'button', class: 'bl-cell', 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
-    lazyImg(p.id, small ? 'thumb' : 'full', state.lazy, { alt: p.caption || 'Fotografia' }),
+  return h('button', { type: 'button', class: 'bl-cell' + (zoomOf(p) < 0 ? ' zo' : ''), 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
+    lazyImg(p.id, small ? 'thumb' : 'full', state.lazy, { alt: p.caption || 'Fotografia' }, { zoom: zoomOf(p) }),
     showCap ? h('span', { class: 'bl-cap' },
       p.caption ? h('span', { class: 'cap-text', text: p.caption }) : null,
       p.date ? h('span', { class: 'cap-date', text: fmtDate(p.date) }) : null) : null);
@@ -2571,7 +2849,8 @@ async function captionsEditor() {
   const lazy = new Lazy(body, '400px 0px');
   let showDates = album.showDates !== false;
   segmented($('#cp-dates'), [[true, 'Mostrar'], [false, 'Esconder']], showDates, v => { showDates = v; });
-  const rows = album.photoIds.map(id => state.photos.get(id)).filter(Boolean).map((p, i) => {
+  const placed = placedIds(album);
+  const rows = album.photoIds.filter(id => placed.has(id)).map(id => state.photos.get(id)).filter(Boolean).map((p, i) => {
     const ta = h('textarea', { class: 'input cp-text', rows: '2', maxlength: '500', placeholder: 'Sem legenda', 'aria-label': `Legenda da fotografia ${i + 1}` });
     ta.value = p.caption || '';
     const li = h('li', { class: 'cp-row' },
@@ -2674,6 +2953,7 @@ async function autoAlbum(files, draft) {
   Busy.progress(list.length, list.length + 1, 'A paginar…');
   added.sort((a, b) => (a.ts ?? 9e15) - (b.ts ?? 9e15));
   album.photoIds = added.map(p => p.id);
+  album.pages = autoPages(album.photoIds, new Map(added.map(p => [p.id, p])));
   const dates = added.map(p => p.date).filter(Boolean).sort();
   if (dates.length) { album.startDate = dates[0]; album.endDate = dates[dates.length - 1]; }
   if (!draft.title) album.title = autoTitle(dates);
@@ -2694,12 +2974,7 @@ async function autoAlbum(files, draft) {
 /* =====================================================================
    10. EDIÇÃO — álbum, capa e contracapa, fotografia, páginas
    ===================================================================== */
-async function saveAlbum(album) {
-  album.updatedAt = Date.now();
-  try { await DB.putAlbum(album); return true; }
-  catch (e) { toast(explain(e, 'Não foi possível guardar as alterações.')); return false; }
-}
-/** Botões de seleção única (formato, layout, resolução…). */
+
 function segmented(container, options, current, onPick) {
   container.replaceChildren(...options.map(([v, label]) => h('button', {
     type: 'button', 'aria-pressed': String(v === current),
@@ -2738,115 +3013,194 @@ function swatchPicker(container, value, onPick, { withPaper = false } = {}) {
 async function editAlbum(album, { focus = null } = {}) {
   const isNew = !album;
   const d = $('#dlg-album');
-  const draft = isNew
-    ? { title: '', subtitle: '', startDate: null, endDate: null, color: DEFAULT_COLOR, coverPhotoId: null, coverArt: null, format: DEFAULT_FORMAT, coverStyle: 'classic', pageStyle: 'classic', back: { text: '', photoIds: [] }, photoIds: [] }
-    : { ...album, back: { text: album.back.text, photoIds: album.back.photoIds.slice() } };
+  if (d.open) return;
+  const a = isNew
+    ? { title: '', subtitle: '', startDate: null, endDate: null, color: DEFAULT_COLOR, coverPhotoId: null, coverArt: null, coverFocus: null, coverZoom: 0,
+        format: DEFAULT_FORMAT, coverStyle: 'classic', pageStyle: 'classic', titleAlign: 'left', titleSize: 'normal', dateStyle: 'full', pageNumbers: true,
+        font: 'classic', textSize: 'normal', back: { text: '', photoIds: [] }, photoIds: [], pages: [] }
+    : album;                                              // álbum existente: as alterações aplicam-se e guardam-se logo
   $('#al-heading').textContent = isNew ? 'Novo álbum' : 'Capa e contracapa';
+  $('#al-save').textContent = isNew ? 'Criar álbum' : 'Feito';
+  $('#al-auto').hidden = isNew;
   const fTitle = $('#al-title'), fSub = $('#al-subtitle'), fStart = $('#al-start'), fEnd = $('#al-end'), fBack = $('#al-back-text');
-  fTitle.value = draft.title || ''; fSub.value = draft.subtitle || '';
-  fStart.value = draft.startDate || ''; fEnd.value = draft.endDate || '';
-  fBack.value = draft.back.text || '';
+  fTitle.value = a.title || ''; fSub.value = a.subtitle || '';
+  fStart.value = a.startDate || ''; fEnd.value = a.endDate || '';
+  fBack.value = a.back.text || '';
   $('#al-delete').hidden = isNew;
   $('#al-delete').onclick = () => d.close('delete');
+
+  // Guardar automático (só em álbuns que já existem)
+  let timer = 0, pending = false;
+  const flush = async () => {
+    clearTimeout(timer); timer = 0;
+    if (!pending || isNew) return;
+    pending = false;
+    if (await saveAlbum(album)) refreshViews();
+  };
+  const touch = (ms = 0) => { if (isNew) return; pending = true; clearTimeout(timer); timer = setTimeout(flush, ms); };
 
   const lazy = new Lazy(null, '200px');
   const previewBox = $('#al-preview');
   let preview = null;
-  const readDraft = () => {
-    draft.title = cleanText(fTitle.value, 120); draft.subtitle = cleanText(fSub.value, 160);
-    draft.startDate = validDate(fStart.value); draft.endDate = validDate(fEnd.value);
-    draft.back.text = cleanText(fBack.value, 220, true);
+  const rebuild = () => { preview = buildCover(a, { size: 'card', lazy, exact: true }); previewBox.replaceChildren(preview); };
+  const refresh = () => { if (preview) fillCover(preview, a); };
+  const coverImg = () => {                                // enquadramento da fotografia da capa, sem recarregar a imagem
+    const img = preview && preview.querySelector('.cover-photo img'), p = state.photos.get(a.coverPhotoId);
+    if (!img || !p) return;
+    const f = validFocus(a.coverFocus) || focusOf(p), z = clampZoom(a.coverZoom);
+    img.style.setProperty('--fp', `${f.fx * 100}% ${f.fy * 100}%`);
+    img.classList.toggle('zm', !!z);
+    img.dataset.r = String(ratio(p)); img.dataset.z = String(z);
+    if (z) fitZoom(img);
   };
-  const rebuild = () => { readDraft(); preview = buildCover(draft, { size: 'card', lazy }); previewBox.replaceChildren(preview); };
-  const refresh = () => { readDraft(); fillCover(preview, draft); };
-  fTitle.oninput = fSub.oninput = fStart.oninput = fEnd.oninput = refresh;
+  fTitle.oninput = () => { a.title = cleanText(fTitle.value, 120); refresh(); touch(600); };
+  fSub.oninput = () => { a.subtitle = cleanText(fSub.value, 160); refresh(); touch(600); };
+  fTitle.onchange = fSub.onchange = () => frame();     // a área da fotografia depende do título e do subtítulo
+  fStart.oninput = () => { a.startDate = validDate(fStart.value); refresh(); touch(600); };
+  fEnd.oninput = () => { a.endDate = validDate(fEnd.value); refresh(); touch(600); };
+  fBack.oninput = () => { a.back.text = cleanText(fBack.value, 220, true); touch(600); };
 
-  swatchPicker($('#al-colors'), draft.color, c => { draft.color = c; refresh(); });
-  segmented($('#al-format'), Object.entries(FORMATS).map(([k, f]) => [k, f.short]), draft.format, v => { draft.format = v; });
-  fontPicker($('#al-font'), draft.font || 'classic', v => { draft.font = v; rebuild(); });
-  segmented($('#al-tsize'), Object.entries(TEXT_SIZES).map(([k, t]) => [k, t.name]), draft.textSize || 'normal', v => { draft.textSize = v; });
-  segmented($('#al-cstyle'), Object.entries(COVER_STYLES), draft.coverStyle || 'classic', v => { draft.coverStyle = v; rebuild(); });
-  segmented($('#al-pstyle'), Object.entries(PAGE_STYLES), draft.pageStyle || 'classic', v => { draft.pageStyle = v; });
+  swatchPicker($('#al-colors'), a.color, c => { a.color = validColor(c) || DEFAULT_COLOR; refresh(); touch(0); });
+  segmented($('#al-format'), Object.entries(FORMATS).map(([k, f]) => [k, f.short]), a.format, v => { a.format = v; frame(); touch(0); });
+  fontPicker($('#al-font'), a.font || 'classic', v => { a.font = v; rebuild(); frame(); touch(0); });
+  segmented($('#al-tsize'), Object.entries(TEXT_SIZES).map(([k, t]) => [k, t.name]), a.textSize || 'normal', v => { a.textSize = v; touch(0); });
+  segmented($('#al-cstyle'), Object.entries(COVER_STYLES), a.coverStyle || 'classic', v => { a.coverStyle = v; rebuild(); frame(); touch(0); });
+  segmented($('#al-talign'), Object.entries(TITLE_ALIGNS), a.titleAlign || 'left', v => { a.titleAlign = v; refresh(); touch(0); });
+  segmented($('#al-tscale'), Object.entries(TITLE_SIZES).map(([k, t]) => [k, t.name]), a.titleSize || 'normal', v => { a.titleSize = v; refresh(); frame(); touch(0); });
+  segmented($('#al-dstyle'), Object.entries(DATE_STYLES), a.dateStyle || 'full', v => { a.dateStyle = v; refresh(); touch(0); });
+  segmented($('#al-pstyle'), Object.entries(PAGE_STYLES), a.pageStyle || 'classic', v => { a.pageStyle = v; touch(0); });
+  segmented($('#al-pnum'), [[true, 'Mostrar'], [false, 'Esconder']], a.pageNumbers !== false, v => { a.pageNumbers = v; touch(0); });
 
-  // Imagem da capa: só cor, uma ilustração ou uma fotografia do álbum
+  // Posição e zoom da fotografia da capa
+  let stopFrame = () => {};
+  const frame = () => {
+    stopFrame(); stopFrame = () => {};
+    const show = !isNew && !!a.coverPhotoId && state.photos.has(a.coverPhotoId);
+    $('#al-frame-f').hidden = !show;
+    if (!show) return;
+    stopFrame = framer($('#al-frame'), {
+      pid: a.coverPhotoId, aspect: coverBox(album), focus: validFocus(a.coverFocus) || focusOf(state.photos.get(a.coverPhotoId)),
+      zoom: clampZoom(a.coverZoom), bg: validColor(a.color),
+      onChange: ({ fx, fy, z }) => { a.coverFocus = fx === null ? null : { fx, fy }; a.coverZoom = z; coverImg(); touch(300); }
+    });
+  };
+
+  // Imagem da capa: só cor, uma ilustração, uma fotografia do álbum ou uma da galeria só para a capa
   const pick = $('#al-pick');
-  const pickLazy = new Lazy(pick, '0px 300px');
-  const markCover = () => pick.querySelectorAll('button').forEach(b => {
-    const on = b.dataset.pid ? b.dataset.pid === draft.coverPhotoId : b.dataset.art ? !draft.coverPhotoId && b.dataset.art === draft.coverArt : !draft.coverPhotoId && !draft.coverArt;
+  let pickLazy = null;
+  const markCover = () => pick.querySelectorAll('button:not([data-add])').forEach(b => {
+    const on = b.dataset.pid ? b.dataset.pid === a.coverPhotoId : b.dataset.art ? !a.coverPhotoId && b.dataset.art === a.coverArt : !a.coverPhotoId && !a.coverArt;
     b.setAttribute('aria-pressed', String(on));
   });
-  pick.replaceChildren(
-    h('button', { type: 'button', class: 'none', onclick: () => { draft.coverPhotoId = null; draft.coverArt = null; markCover(); rebuild(); } }, 'Só cor'),
-    ...Object.entries(ARTS).map(([key, a]) => h('button', { type: 'button', class: 'pick-art-btn', 'data-art': key, 'aria-label': 'Ilustração: ' + a.name, title: a.name,
-      onclick: () => { draft.coverPhotoId = null; draft.coverArt = key; markCover(); rebuild(); } }, artSvg(key))),
-    ...(isNew ? [] : album.photoIds.map(pid => h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Usar esta fotografia na capa',
-      onclick: () => { draft.coverPhotoId = pid; draft.coverArt = null; markCover(); rebuild(); } }, lazyImg(pid, 'thumb', pickLazy)))));
-  markCover();
+  const coverChoice = (pid, art) => {
+    if (pid !== a.coverPhotoId) { a.coverFocus = null; a.coverZoom = 0; }
+    a.coverPhotoId = pid; a.coverArt = pid ? null : art;
+    markCover(); rebuild(); frame(); touch(0);
+  };
+  const onCoverFile = async files => {
+    const [meta] = await ingestFiles(files.slice(0, 1), { title: 'A preparar a fotografia da capa' });
+    if (!meta || !d.open) return;
+    album.photoIds.push(meta.id);
+    buildPick(); coverChoice(meta.id, null); buildBack();
+    pick.scrollLeft = 0;
+    await flush();
+  };
+  const buildPick = () => {
+    if (pickLazy) pickLazy.destroy();
+    pickLazy = new Lazy(pick, '0px 300px');
+    const pl = isNew ? new Set() : placedIds(album);
+    const own = isNew ? [] : album.photoIds.filter(id => !pl.has(id)), inAlbum = isNew ? [] : album.photoIds.filter(id => pl.has(id));
+    pick.replaceChildren(
+      h('button', { type: 'button', class: 'none', onclick: () => coverChoice(null, null) }, 'Só cor'),
+      isNew ? null : h('button', { type: 'button', class: 'none pick-add', 'data-add': '1', 'aria-label': 'Escolher uma fotografia da galeria para a capa',
+        onclick: () => pickFiles({ done: onCoverFile }) }, icon('plus'), h('span', { text: 'Galeria' })),
+      ...own.map(pid => h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Usar esta fotografia na capa', onclick: () => coverChoice(pid, null) }, lazyImg(pid, 'thumb', pickLazy))),
+      ...Object.entries(ARTS).map(([key, x]) => h('button', { type: 'button', class: 'pick-art-btn', 'data-art': key, 'aria-label': 'Ilustração: ' + x.name, title: x.name,
+        onclick: () => coverChoice(null, key) }, artSvg(key))),
+      ...inAlbum.map(pid => h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Usar esta fotografia na capa', onclick: () => coverChoice(pid, null) }, lazyImg(pid, 'thumb', pickLazy))));
+    markCover();
+  };
 
-  // Contracapa: até 4 fotografias
+  // Contracapa: até 4 fotografias (do álbum ou da galeria)
   const backPick = $('#al-back-pick');
   let backLazy = null;
-  backPick.replaceChildren();
-  const markBack = () => backPick.querySelectorAll('button').forEach(b => {
-    const k = draft.back.photoIds.indexOf(b.dataset.pid);
+  const markBack = () => backPick.querySelectorAll('button[data-pid]').forEach(b => {
+    const k = a.back.photoIds.indexOf(b.dataset.pid);
     b.setAttribute('aria-pressed', String(k >= 0));
     const badge = b.querySelector('.pick-n');
     badge.textContent = k >= 0 ? String(k + 1) : '';
     badge.hidden = k < 0;
   });
-  if (!isNew && album.photoIds.length) {
-    $('#al-back-field').hidden = false;
+  const toggleBack = pid => {
+    const k = a.back.photoIds.indexOf(pid);
+    if (k >= 0) a.back.photoIds.splice(k, 1);
+    else if (a.back.photoIds.length >= 4) { toast('A contracapa leva até 4 fotografias.'); return; }
+    else a.back.photoIds.push(pid);
+    markBack(); touch(0);
+  };
+  const onBackFiles = async files => {
+    const room = 4 - a.back.photoIds.length;
+    const added = await ingestFiles(files.slice(0, Math.max(0, room)), { title: 'A preparar as fotografias da contracapa' });
+    if (!added.length || !d.open) return;
+    album.photoIds.push(...added.map(p => p.id));
+    a.back.photoIds.push(...added.map(p => p.id));
+    buildBack(); buildPick();
+    backPick.scrollLeft = 0;
+    pending = true; await flush();
+  };
+  const buildBack = () => {
+    if (backLazy) { backLazy.destroy(); backLazy = null; }
+    $('#al-back-field').hidden = isNew;
+    if (isNew) { backPick.replaceChildren(); return; }
     backLazy = new Lazy(backPick, '0px 300px');
-    for (const pid of album.photoIds) {
-      backPick.append(h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Fotografia da contracapa', onclick: () => {
-        const k = draft.back.photoIds.indexOf(pid);
-        if (k >= 0) draft.back.photoIds.splice(k, 1);
-        else if (draft.back.photoIds.length >= 4) { toast('A contracapa leva até 4 fotografias.'); return; }
-        else draft.back.photoIds.push(pid);
-        markBack();
-      } }, lazyImg(pid, 'thumb', backLazy), h('span', { class: 'pick-n', hidden: true })));
-    }
+    const pl = placedIds(album);
+    const own = album.photoIds.filter(id => !pl.has(id)), inAlbum = album.photoIds.filter(id => pl.has(id));
+    backPick.replaceChildren(
+      h('button', { type: 'button', class: 'none pick-add', 'data-add': '1', 'aria-label': 'Escolher fotografias da galeria para a contracapa', onclick: () => {
+        const room = 4 - a.back.photoIds.length;
+        if (room <= 0) { toast('A contracapa leva até 4 fotografias. Tira uma primeiro.'); return; }
+        pickFiles({ multiple: room > 1, done: onBackFiles });
+      } }, icon('plus'), h('span', { text: 'Galeria' })),
+      ...own.concat(inAlbum).map(pid => h('button', { type: 'button', 'data-pid': pid, 'aria-label': 'Fotografia da contracapa', onclick: () => toggleBack(pid) },
+        lazyImg(pid, 'thumb', backLazy), h('span', { class: 'pick-n', hidden: true }))));
     markBack();
-  } else $('#al-back-field').hidden = true;
+  };
 
-  rebuild();
-  const pending = openSheet(d);
+  rebuild(); buildPick(); buildBack(); frame();
+  d.querySelector('.sheet-body').scrollTop = 0;
+  const pendingSheet = openSheet(d);
   if (focus === 'back') requestAnimationFrame(() => fBack.scrollIntoView({ block: 'center' }));
-  const result = await pending;
-  lazy.destroy(); pickLazy.destroy(); if (backLazy) backLazy.destroy();
+  const result = await pendingSheet;
+  stopFrame(); lazy.destroy(); if (pickLazy) pickLazy.destroy(); if (backLazy) backLazy.destroy();
   previewBox.replaceChildren(); pick.replaceChildren(); backPick.replaceChildren(); $('#al-colors').replaceChildren();
-  fTitle.oninput = fSub.oninput = fStart.oninput = fEnd.oninput = null;
+  fTitle.oninput = fSub.oninput = fStart.oninput = fEnd.oninput = fBack.oninput = fTitle.onchange = fSub.onchange = null;
 
-  if (result === 'save') {
-    readDraft();
-    let { startDate, endDate } = draft;
+  if (isNew) {
+    if (result !== 'save') return;
+    let { startDate, endDate } = a;
     if (startDate && endDate && startDate > endDate) [startDate, endDate] = [endDate, startDate];
-    const fields = {
-      title: draft.title || 'Sem título', subtitle: draft.subtitle, startDate, endDate,
-      color: validColor(draft.color) || DEFAULT_COLOR,
-      coverArt: Object.hasOwn(ARTS, draft.coverArt || '') ? draft.coverArt : null,
-      format: Object.hasOwn(FORMATS, draft.format) ? draft.format : DEFAULT_FORMAT,
-      coverStyle: Object.hasOwn(COVER_STYLES, draft.coverStyle || '') ? draft.coverStyle : 'classic',
-      pageStyle: Object.hasOwn(PAGE_STYLES, draft.pageStyle || '') ? draft.pageStyle : 'classic',
-      font: Object.hasOwn(FONT_SETS, draft.font || '') ? draft.font : 'classic',
-      textSize: Object.hasOwn(TEXT_SIZES, draft.textSize || '') ? draft.textSize : 'normal'
+    const now = Date.now();
+    const na = {
+      id: newId(), uid: newId(), title: a.title || 'Sem título', subtitle: a.subtitle, startDate, endDate, color: validColor(a.color) || DEFAULT_COLOR,
+      coverPhotoId: null, coverArt: Object.hasOwn(ARTS, a.coverArt || '') ? a.coverArt : null, coverFocus: null, coverZoom: 0,
+      format: Object.hasOwn(FORMATS, a.format) ? a.format : DEFAULT_FORMAT, coverStyle: a.coverStyle, pageStyle: a.pageStyle,
+      titleAlign: a.titleAlign, titleSize: a.titleSize, dateStyle: a.dateStyle, pageNumbers: a.pageNumbers !== false,
+      showDates: true, font: a.font, textSize: a.textSize, back: { text: a.back.text, photoIds: [] }, photoIds: [], pages: [], createdAt: now, updatedAt: now
     };
-    if (isNew) {
-      const now = Date.now();
-      const a = { id: newId(), uid: newId(), ...fields, showDates: true, coverPhotoId: null, back: { text: draft.back.text, photoIds: [] }, photoIds: [], pages: [], createdAt: now, updatedAt: now };
-      try { await DB.putAlbum(a); } catch (e) { notify('Não foi possível criar o álbum', explain(e, 'Erro ao gravar no armazenamento local.')); return; }
-      requestPersistence();
-      await openAlbum(a.id);
-    } else {
-      Object.assign(album, fields, {
-        coverPhotoId: album.photoIds.includes(draft.coverPhotoId) ? draft.coverPhotoId : null,
-        back: { text: draft.back.text, photoIds: draft.back.photoIds.filter(id => album.photoIds.includes(id)).slice(0, 4) }
-      });
-      if (await saveAlbum(album)) { renderReader({ page: focus === 'back' ? state.backIdx : 0 }); toast('Capa e contracapa atualizadas.'); }
-    }
-  } else if (result === 'delete') await deleteAlbumFlow(album);
+    try { await DB.putAlbum(na); } catch (e) { notify('Não foi possível criar o álbum', explain(e, 'Erro ao gravar no armazenamento local.')); return; }
+    requestPersistence();
+    await openAlbum(na.id);
+    return;
+  }
+  if (!album.title) album.title = 'Sem título';
+  if (album.startDate && album.endDate && album.startDate > album.endDate) [album.startDate, album.endDate] = [album.endDate, album.startDate];
+  pending = true;
+  await dropUnused(album);
+  clearTimeout(timer); pending = false;
+  await saveAlbum(album);
+  if (state.view === 'album' && state.album === album && result !== 'delete') renderReader({ page: focus === 'back' ? state.backIdx : state.pageIdx });
+  if (result === 'delete') await deleteAlbumFlow(album);
 }
-
 async function deleteAlbumFlow(album) {
   if (!album) return;
   const n = album.photoIds.length;
@@ -2859,87 +3213,198 @@ async function deleteAlbumFlow(album) {
   leaveReader();
 }
 
-async function editPhoto(pid, { inOrganize = false } = {}) {
+async function saveAlbum(album) {
+  album.updatedAt = Date.now();
+  album.photoIds = bookOrder(album);
+  try { await DB.putAlbum(album); return true; }
+  catch (e) { toast(explain(e, 'Não foi possível guardar as alterações.')); return false; }
+}
+/** Atualiza o que está por baixo das folhas abertas (o organizador de páginas, se estiver aberto, ou o leitor). */
+function refreshViews({ pid = null, pageId = null } = {}) {
+  if (state.orgRender) state.orgRender();
+  else if (state.view === 'album' && state.album) renderReader({ page: state.pageIdx, pid, pageId });
+}
+/** Abre a galeria (tem de correr ainda dentro do toque) e entrega os ficheiros escolhidos a `done`. */
+function pickFiles({ multiple = false, done }) {
+  const input = $('#file-pick');
+  input.multiple = multiple;
+  state.pickTarget = { done };
+  input.click();
+}
+/** Prepara fotografias da galeria (comprime e tira os metadados). Devolve as que ficaram guardadas. */
+async function ingestFiles(files, { title = 'A preparar as fotografias', max = Infinity } = {}) {
+  const album = state.album;
+  if (!album || !files.length) return [];
+  const room = Math.min(max, MAX_PHOTOS - album.photoIds.length);
+  if (room <= 0) { notify('Álbum cheio', `Cada álbum pode ter até ${MAX_PHOTOS} fotografias. Cria um novo álbum para continuar.`); return []; }
+  const list = files.slice(0, room);
+  Busy.show(title, { cancellable: list.length > 1 });
+  await wakeLock(true);
+  const added = [];
+  let failed = 0, fatal = null;
+  for (let i = 0; i < list.length; i++) {
+    if (Busy.cancelled) break;
+    Busy.progress(i, list.length, `${i + 1} de ${list.length} · a comprimir e a remover metadados`);
+    try { added.push(await ingestFile(list[i], album.id)); }
+    catch (e) { if (e && e.name === 'QuotaExceededError') { fatal = e; break; } failed++; console.warn('Falha ao importar', e); }
+  }
+  for (const p of added) state.photos.set(p.id, p);
+  const info = { failed, fatal, cancelled: Busy.cancelled, limited: files.length > list.length };
+  Busy.hide();
+  if (fatal) notify('Sem espaço suficiente', explain(fatal, 'Não foi possível guardar todas as fotografias.'));
+  else if (!added.length && failed) notify('Não foi possível ler as fotografias', 'O Chrome não conseguiu abrir estes ficheiros (por exemplo, fotografias HEIC). Experimenta escolher fotografias em JPEG, ou muda a câmara para o formato “Mais compatível”.');
+  if (added.length) requestPersistence();
+  added.info = info;
+  return added;
+}
+/** Caixa onde a fotografia aparece na página impressa: proporção e se é cortada (cover) ou mostrada inteira (contain). */
+function photoBox(album, pid) {
+  const fmt = FORMATS[album.format] || FORMATS[DEFAULT_FORMAT];
+  const spec = printSpec(album, { preview: true });
+  for (const e of physicalPages(paginate(album, state.photos))) {
+    if (e.half === 'R' || !e.pg.ids.includes(pid)) continue;
+    const ops = e.half === 'L' ? layoutSpread(e.pg, spec).ops : layoutInterior(e.pg, e.num, spec);
+    const op = ops.find(o => o.t === 'img' && o.pid === pid);
+    if (op) return { aspect: op.w / op.h, mode: op.mode };
+  }
+  return { aspect: fmt.w / fmt.h, mode: 'cover' };
+}
+function coverBox(album) {
+  const op = layoutCoverSpread(album, printSpec(album, { preview: true, cover: true })).ops.find(o => o.t === 'img' && o.pid === album.coverPhotoId);
+  return op ? op.w / op.h : 3 / 4;
+}
+function pageBgFor(album, pid) {
+  const s = slotOf(album, pid);
+  return (s && validColor(s.pg.bg)) || (album.print && album.print.paper === 'cream' ? PAPER : '#ffffff');
+}
+/** Enquadramento e zoom: toca no ponto mais importante; afasta ou aproxima. A caixa pequena mostra o corte real. */
+function framer(box, { pid, aspect, focus, zoom = null, bg = null, onChange }) {
+  const p = state.photos.get(pid);
+  if (!p) { box.replaceChildren(); return () => {}; }
+  const auto = focusOf({ w: p.w, h: p.h });
+  let { fx, fy } = focus || focusOf(p), z = zoom === null ? 0 : clampZoom(zoom);
+  const r = ratio(p);
+  const big = h('img', { class: 'fr-img', alt: 'Fotografia: toca no ponto mais importante', draggable: 'false' });
+  const mark = h('span', { class: 'ph-focus', 'aria-hidden': 'true' });
+  const pimg = h('img', { class: 'zm', alt: '' });
+  const prev = h('span', { class: 'fr-prev', 'aria-hidden': 'true' }, pimg);
+  prev.style.aspectRatio = String(Math.round(aspect * 1000) / 1000);
+  if (bg) prev.style.backgroundColor = bg;
+  const range = h('input', { type: 'range', class: 'fr-range', min: '-100', max: '100', step: '5', 'aria-label': 'Afastar ou aproximar' });
+  const val = h('output', { class: 'fr-val' });
+  const warn = h('p', { class: 'sup-note fr-warn', hidden: true, text: 'Afastada: aparecem margens à volta da fotografia, com a cor de fundo da página.' });
+  const show = () => {
+    mark.style.left = `${fx * 100}%`; mark.style.top = `${fy * 100}%`;
+    const R = Math.max(aspect / r, r / aspect);
+    pimg.style.setProperty('--fp', `${fx * 100}% ${fy * 100}%`);
+    pimg.style.setProperty('--zk', (R * zoomScale(z, R)).toFixed(4));
+    range.value = String(Math.round(z * 100));
+    val.textContent = z === 0 ? 'Preenche' : z < 0 ? `Afastada ${Math.round(-z * 100)}%` : `Aproximada ${Math.round(z * 100)}%`;
+    warn.hidden = !(z < 0 && R > 1.01);
+  };
+  big.addEventListener('click', e => {
+    const rc = big.getBoundingClientRect();
+    if (!rc.width || !rc.height) return;
+    fx = round3(Math.min(1, Math.max(0, (e.clientX - rc.left) / rc.width)));
+    fy = round3(Math.min(1, Math.max(0, (e.clientY - rc.top) / rc.height)));
+    show(); onChange({ fx, fy, z });
+  });
+  range.addEventListener('input', () => { z = clampZoom(Number(range.value) / 100); show(); onChange({ fx, fy, z }); });
+  const reset = h('button', { type: 'button', class: 'btn-quiet fr-reset', onclick: () => { ({ fx, fy } = auto); z = 0; show(); onChange({ fx: null, fy: null, z: 0 }); } },
+    zoom === null ? 'Repor o enquadramento automático' : 'Repor (centro automático, sem zoom)');
+  box.replaceChildren(
+    h('div', { class: 'ph-frame' }, h('span', { class: 'ph-fwrap' }, big, mark)),
+    h('div', { class: 'fr-row' }, prev, zoom === null
+      ? h('p', { class: 'sup-note fr-tip', text: 'Toca na fotografia no ponto mais importante: quando tiver de ser cortada, esse ponto fica à vista.' })
+      : h('div', { class: 'fr-ctl' }, h('div', { class: 'fr-lbl' }, h('span', { text: '− Afastar' }), val, h('span', { text: 'Aproximar +' })), range)),
+    warn, reset);
+  show();
+  let url = null, dead = false;
+  getBlob(pid, 'thumb').then(b => { if (dead) return; url = URL.createObjectURL(b); big.src = url; pimg.src = url; }).catch(() => {});
+  return () => { dead = true; big.removeAttribute('src'); pimg.removeAttribute('src'); if (url) URL.revokeObjectURL(url); box.replaceChildren(); };
+}
+
+async function editPhoto(pid, { fromPage = false } = {}) {
   const album = state.album, p = state.photos.get(pid);
   if (!album || !p) return false;
   const d = $('#dlg-photo');
-  const img = $('#ph-preview');
-  let url = null;
-  img.removeAttribute('src');
-  const idx = album.photoIds.indexOf(pid), n = album.photoIds.length;
-  $('#ph-pos').textContent = `Fotografia ${idx + 1} de ${n}`;
+  if (d.open) return false;
+  const placed = placedIds(album);
+  const order = album.photoIds.filter(id => placed.has(id));
+  const idx = order.indexOf(pid), n = order.length;
+  $('#ph-pos').textContent = idx >= 0 ? `Fotografia ${idx + 1} de ${n}` : 'Fotografia';
   $('#ph-caption').value = p.caption || '';
   $('#ph-date').value = p.date || '';
   $('#ph-prev').disabled = idx <= 0;
-  $('#ph-next').disabled = idx >= n - 1;
+  $('#ph-next').disabled = idx < 0 || idx >= n - 1;
   const isCover = album.coverPhotoId === pid;
   $('#ph-cover').disabled = isCover;
   $('#ph-cover').textContent = isCover ? 'É a fotografia da capa' : 'Usar na capa';
+  $('#ph-page').hidden = fromPage || idx < 0;
   for (const [sel, val] of [['#ph-prev', 'prev'], ['#ph-next', 'next'], ['#ph-swap', 'swap'], ['#ph-cover', 'cover'], ['#ph-delete', 'delete'], ['#ph-page', 'page']]) $(sel).onclick = () => d.close(val);
-  // Enquadramento: ponto que fica sempre à vista quando a fotografia é cortada
-  let { fx, fy } = focusOf(p);
-  const f0 = focusOf(p);
-  const mark = $('#ph-focus'), cimg = $('#ph-crop-img'), fmt = FORMATS[album.format];
-  $('#ph-crop-prev').style.setProperty('--fmt', `${fmt.w} / ${fmt.h}`);
-  const showFocus = () => {
-    mark.style.left = `${fx * 100}%`; mark.style.top = `${fy * 100}%`;
-    cimg.style.objectPosition = `${fx * 100}% ${fy * 100}%`;
+  // Guardar automático: cada alteração fica gravada sem ser preciso carregar em nada
+  let timer = 0, dirty = false;
+  const persist = async () => {
+    clearTimeout(timer); timer = 0;
+    if (!dirty) return;
+    dirty = false;
+    try { await DB.putPhotoMeta(p); } catch (e) { toast(explain(e, 'Não foi possível guardar.')); return; }
+    refreshViews();
   };
-  const clamp01 = v => Math.min(1, Math.max(0, v));
-  img.onclick = e => {
-    const rc = img.getBoundingClientRect();
-    if (!rc.width || !rc.height) return;
-    fx = clamp01((e.clientX - rc.left) / rc.width); fy = clamp01((e.clientY - rc.top) / rc.height);
-    showFocus();
+  const later = (ms = 500) => { dirty = true; clearTimeout(timer); timer = setTimeout(persist, ms); };
+  $('#ph-caption').oninput = () => { p.caption = cleanText($('#ph-caption').value, 500, true); later(); };
+  $('#ph-date').onchange = () => {
+    const date = validDate($('#ph-date').value);
+    if (date === (p.date || null)) return;
+    p.date = date; p.ts = date ? toDate(date).getTime() + 12 * 3600e3 : null;
+    later(0);
   };
-  $('#ph-center').onclick = () => { ({ fx, fy } = focusOf({ w: p.w, h: p.h })); showFocus(); };
-  showFocus();
-  const pending = openSheet(d);
-  getBlob(pid, 'full').then(b => { if (d.open) { url = URL.createObjectURL(b); img.src = url; cimg.src = url; } }).catch(() => {});
-  const r = await pending;
-  img.onclick = null;
-  img.removeAttribute('src'); cimg.removeAttribute('src');
-  if (url) URL.revokeObjectURL(url);
-  if (!r) return false;
-
+  const fmt = FORMATS[album.format] || FORMATS[DEFAULT_FORMAT], box = photoBox(album, pid), cut = box.mode === 'cover';
+  $('#ph-frame-note').textContent = cut
+    ? 'Toca no ponto mais importante. Afasta para mostrar mais da fotografia ou aproxima para a cortar mais. A caixa pequena mostra como fica nesta página.'
+    : 'Nesta página a fotografia aparece inteira, sem cortes. O ponto escolhido conta quando for cortada (página inteira, ponta a ponta, grelha ou capa).';
+  const stop = framer($('#ph-frame'), {
+    pid, aspect: cut ? box.aspect : fmt.w / fmt.h, focus: focusOf(p), zoom: cut ? zoomOf(p) : null, bg: pageBgFor(album, pid),
+    onChange: ({ fx, fy, z }) => {
+      if (fx === null) { delete p.fx; delete p.fy; } else { p.fx = fx; p.fy = fy; }
+      if (z) p.z = z; else delete p.z;
+      later(350);
+    }
+  });
+  d.querySelector('.sheet-body').scrollTop = 0;
+  const r = await openSheet(d);
+  stop();
+  $('#ph-caption').oninput = $('#ph-date').onchange = null;
+  await persist();
   let changed = false, focus = pid;
-  const caption = cleanText($('#ph-caption').value, 500, true);
-  const date = validDate($('#ph-date').value);
-  const rx = Math.round(fx * 1000) / 1000, ry = Math.round(fy * 1000) / 1000;
-  const focusChanged = Math.abs(rx - f0.fx) > 0.0005 || Math.abs(ry - f0.fy) > 0.0005;
-  if (r !== 'delete' && (caption !== (p.caption || '') || date !== (p.date || null) || focusChanged)) {
-    if (focusChanged) { p.fx = rx; p.fy = ry; }
-    p.caption = caption;
-    if (date !== (p.date || null)) p.ts = date ? toDate(date).getTime() + 12 * 3600e3 : null;
-    p.date = date;
-    try { await DB.putPhotoMeta(p); changed = true; } catch (e) { toast(explain(e, 'Não foi possível guardar a legenda.')); }
-  }
   if (r === 'prev' || r === 'next') {
     const j = idx + (r === 'prev' ? -1 : 1);
-    if (j >= 0 && j < n) { [album.photoIds[idx], album.photoIds[j]] = [album.photoIds[j], album.photoIds[idx]]; await saveAlbum(album); changed = true; }
+    if (j >= 0 && j < n && swapSlots(album, pid, order[j])) { await saveAlbum(album); changed = true; }
   } else if (r === 'swap') {
     if (await swapPhoto(pid)) changed = true;
   } else if (r === 'cover') {
-    album.coverPhotoId = pid; album.coverArt = null; await saveAlbum(album); changed = true; toast('Capa atualizada.');
+    album.coverPhotoId = pid; album.coverArt = null; album.coverFocus = null; album.coverZoom = 0;
+    await saveAlbum(album); changed = true; toast('Capa atualizada.');
   } else if (r === 'delete') {
     const ok = await ask({ title: 'Remover esta fotografia?', text: 'Será apagada deste telemóvel. Esta ação não pode ser anulada.', ok: 'Remover', danger: true });
     if (ok === 'ok') {
-      const next = album.photoIds[idx + 1] || album.photoIds[idx - 1] || null;
-      try { await removePhoto(pid); changed = true; focus = next; toast('Fotografia removida.'); }
+      const next = order[idx + 1] || order[idx - 1] || null, s = slotOf(album, pid);
+      try { await removePhoto(pid, { keepPageId: fromPage && s ? s.pg.id : null }); changed = true; focus = next; toast('Fotografia removida.'); }
       catch (e) { notify('Não foi possível remover', explain(e, 'Erro ao aceder ao armazenamento local.')); }
     }
   }
-  if (changed && !inOrganize) renderReader({ page: state.pageIdx, pid: focus });
+  if (changed) refreshViews({ pid: focus });
   if (r === 'page') {
-    const pg = state.pages.find(x => x.ids.includes(pid));
-    if (pg) return (await editPage(pg.id)) || changed;
+    const s = slotOf(album, pid);
+    if (s) return (await editPage(s.pg.id)) || changed;
   }
   return changed;
 }
-async function removePhoto(pid) {
+async function removePhoto(pid, { keepPageId = null } = {}) {
   const album = state.album;
+  unplace(album, pid, { keepPageId });
   album.photoIds = album.photoIds.filter(x => x !== pid);
-  if (album.coverPhotoId === pid) album.coverPhotoId = null;
+  if (album.coverPhotoId === pid) { album.coverPhotoId = null; album.coverFocus = null; album.coverZoom = 0; }
   album.back.photoIds = album.back.photoIds.filter(x => x !== pid);
   album.updatedAt = Date.now();
   await DB.putAlbum(album);
@@ -2947,178 +3412,335 @@ async function removePhoto(pid) {
   state.photos.delete(pid);
   blobCache.delete(pid);
 }
+/** Apaga as fotografias que só estavam na capa ou na contracapa e deixaram de ser usadas. */
+async function dropUnused(album) {
+  const pl = placedIds(album), used = new Set([album.coverPhotoId, ...album.back.photoIds].filter(Boolean));
+  const gone = album.photoIds.filter(id => !pl.has(id) && !used.has(id));
+  if (!gone.length) return;
+  album.photoIds = album.photoIds.filter(id => !gone.includes(id));
+  await saveAlbum(album);
+  await DB.deletePhotos(gone).catch(() => {});
+  for (const id of gone) { state.photos.delete(id); blobCache.delete(id); }
+}
 
+/** Escolher uma fotografia do álbum (com o número da página onde está). Devolve o id, ou '' se cancelar. */
+async function choosePhoto({ title, sub, ids, gallery = null }) {
+  const album = state.album, d = $('#dlg-swap'), grid = $('#sw-grid');
+  if (!album || d.open) return '';
+  $('#sw-title').textContent = title;
+  $('#sw-sub').textContent = sub || '';
+  $('#sw-sub').hidden = !sub;
+  $('#sw-gal-box').hidden = !gallery;
+  if (gallery) {
+    $('#sw-gal-label').textContent = gallery.label;
+    $('#sw-gal-note').textContent = gallery.note || '';
+    $('#sw-gallery').onclick = () => { gallery.pick(); d.close('gallery'); };
+  }
+  const labels = pageLabels(physicalPages(paginate(album, state.photos)));
+  const lazy = new Lazy(d.querySelector('.sheet-body'), '200px 0px');
+  grid.replaceChildren(...ids.map(id => {
+    const s = slotOf(album, id), lab = s ? labels.get(s.pg.id) : null;
+    return h('button', { type: 'button', class: 'thumb', 'aria-label': lab ? `Fotografia da página ${lab.label}` : 'Fotografia', onclick: () => d.close('pid:' + id) },
+      lazyImg(id, 'thumb', lazy), lab ? h('span', { class: 'sw-pg', text: lab.label }) : null);
+  }));
+  $('#sw-from-album').hidden = !ids.length;
+  const r = await openSheet(d);
+  lazy.destroy(); grid.replaceChildren();
+  return r && r.startsWith('pid:') ? r.slice(4) : '';
+}
 /** Trocar uma fotografia: com outra do álbum (trocam de lugar) ou por uma nova da galeria. */
 async function swapPhoto(pid) {
   const album = state.album;
   if (!album) return false;
-  const d = $('#dlg-swap'), grid = $('#sw-grid');
-  const lazy = new Lazy(d.querySelector('.sheet-body'), '200px 0px');
-  const others = album.photoIds.filter(id => id !== pid);
-  grid.replaceChildren(...others.map(id => h('button', { type: 'button', class: 'thumb', 'aria-label': 'Trocar de lugar com esta fotografia', onclick: () => d.close('pid:' + id) }, lazyImg(id, 'thumb', lazy))));
-  $('#sw-from-album').hidden = !others.length;
-  $('#sw-gallery').onclick = () => {
-    if (album.photoIds.length >= MAX_PHOTOS) { toast(`Cada álbum pode ter até ${MAX_PHOTOS} fotografias.`); return; }
-    state.replaceTarget = pid;
-    $('#file-replace').click();            // ainda dentro do toque: o Android abre a galeria
-    d.close('gallery');
-  };
-  const r = await openSheet(d);
-  lazy.destroy(); grid.replaceChildren();
-  if (!r || !r.startsWith('pid:')) return false;
-  const other = r.slice(4), i = album.photoIds.indexOf(pid), j = album.photoIds.indexOf(other);
-  if (i < 0 || j < 0) return false;
-  [album.photoIds[i], album.photoIds[j]] = [album.photoIds[j], album.photoIds[i]];
+  const placed = placedIds(album);
+  const other = await choosePhoto({
+    title: 'Trocar fotografia', sub: 'Ou troca de lugar com outra do álbum (o número é a página)', ids: album.photoIds.filter(id => id !== pid && placed.has(id)),
+    gallery: { label: 'Escolher outra da galeria', note: 'A nova fotografia fica neste lugar. A atual não é apagada: passa para o fim do álbum.',
+      pick: () => pickFiles({ done: files => replaceWithFile(pid, files[0]) }) }
+  });
+  if (!other || !swapSlots(album, pid, other)) return false;
   if (!(await saveAlbum(album))) return false;
   toast('Fotografias trocadas de lugar.');
   return true;
 }
 async function replaceWithFile(pid, file) {
   const album = state.album;
-  state.replaceTarget = null;
-  if (!album || !file || !album.photoIds.includes(pid)) return;
-  Busy.show('A preparar a fotografia');
-  await wakeLock(true);
-  try {
-    const meta = await ingestFile(file, album.id);
-    state.photos.set(meta.id, meta);
-    const i = album.photoIds.indexOf(pid);
-    album.photoIds.splice(i, 1, meta.id);
-    album.photoIds.push(pid);                // a antiga não se perde: passa para o fim
-    if (album.coverPhotoId === pid) album.coverPhotoId = meta.id;
-    album.back.photoIds = album.back.photoIds.map(x => x === pid ? meta.id : x);
-    await saveAlbum(album);
-    Busy.hide();
-    if (state.view === 'album' && state.album === album) renderReader({ page: state.pageIdx, pid: meta.id });
-    toast('Fotografia trocada. A antiga passou para o fim do álbum.', 4800);
-  } catch (e) {
-    Busy.hide();
-    notify('Não foi possível usar esta fotografia', explain(e, 'O Chrome não conseguiu abrir este ficheiro (por exemplo, fotografias HEIC).'));
-  }
+  if (!album || !file || !album.photoIds.includes(pid)) return false;
+  const [meta] = await ingestFiles([file], { title: 'A preparar a fotografia' });
+  if (!meta) return false;
+  const s = slotOf(album, pid);
+  if (s) s.pg.ids[s.k] = meta.id;
+  album.photoIds.push(meta.id);
+  if (album.coverPhotoId === pid) album.coverPhotoId = meta.id;
+  album.back.photoIds = album.back.photoIds.map(x => x === pid ? meta.id : x);
+  if (s) album.pages.push(...autoPages([pid], state.photos, lastPhotoType(album)));   // a antiga não se perde: vai para o fim
+  await saveAlbum(album);
+  refreshViews({ pid: meta.id });
+  toast('Fotografia trocada. A antiga passou para o fim do álbum.', 4800);
+  return true;
 }
-/* ---------- Página (layout, fundo, texto) ---------- */
+/* ---------- Página (layout, fotografias, texto, fundo): guarda sozinha ---------- */
 function afterPagesChanged(focusPageId) {
   if (state.orgRender) state.orgRender();          // organizador aberto: atualiza-o (o leitor atualiza ao fechar)
   else renderReader({ page: state.pageIdx, pageId: focusPageId });
 }
+const POS_NAMES = Object.freeze({ t: 'Em cima', m: 'Ao meio', b: 'Em baixo', l: 'à esquerda', c: 'ao centro', r: 'à direita' });
 async function editPage(pageId) {
   const album = state.album;
-  if (!album) return false;
-  const idx = album.pages.findIndex(p => p.id === pageId);
-  if (idx < 0) return false;
-  const stored = album.pages[idx];
-  const shown = state.pages.find(p => p.id === pageId);
-  const info = pageLabels(physicalPages(state.pages)).get(pageId);
-  const num = info ? info.label : String(idx + 1);
   const d = $('#dlg-page');
-  const draft = {
-    type: shown ? shown.type : (stored.type || 'hero'), bg: stored.bg || null,
-    eyebrow: stored.eyebrow || '', title: stored.title || '', body: stored.body || '', art: stored.art || null
+  if (!album || d.open || !album.pages.some(p => p.id === pageId)) return false;
+  let curId = pageId, closed = false;
+  const cur = () => album.pages.find(p => p.id === curId);
+  const body = d.querySelector('.sheet-body');
+
+  // Guardar automático
+  let saveTimer = 0, pending = false;
+  const flush = async () => {
+    clearTimeout(saveTimer); saveTimer = 0;
+    if (!pending) return;
+    pending = false;
+    await saveAlbum(album);
+    afterPagesChanged(curId);
   };
-  const isText = stored.type === 'text';
-  $('#pg-heading').textContent = `Página ${num}`;
-  const showFields = () => {
-    const q = draft.type === 'quote', box = $('#pg-text-fields'), bodyIn = $('#pg-body'), eyeIn = $('#pg-eyebrow');
-    box.hidden = draft.type !== 'text' && !q;
+  const touch = (ms = 0) => { pending = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, ms); schedulePaint(); };
+
+  // Pré-visualização: a página desenhada como vai sair impressa
+  const canvas = $('#pg-canvas');
+  let ptoken = 0, paintTimer = 0;
+  const schedulePaint = () => { clearTimeout(paintTimer); paintTimer = setTimeout(() => { paint().catch(e => console.warn(e)); }, 120); };
+  const paint = async () => {
+    const my = ++ptoken;
+    await usePrintFonts(album);
+    const pg = cur();
+    if (my !== ptoken || closed || !pg) return;
+    const e = physicalPages(paginate(album, state.photos)).find(x => x.pg.id === pg.id);
+    if (!e) return;
+    const spec = printSpec(album, { preview: true }), fmt = spec.fmt, wide = e.half === 'L';
+    const k = Math.min(4, (wide ? 330 : 200) * Math.min(3, window.devicePixelRatio || 1) / (wide ? 2 * fmt.w : fmt.w));
+    const off = document.createElement('canvas');
+    if (wide) { const l = layoutSpread(e.pg, spec); await paintOps(off, l.ops, l.w, l.h, k, 'thumb'); }
+    else await paintOps(off, layoutInterior(e.pg, e.num, spec), fmt.w, fmt.h, k, 'thumb');
+    if (my === ptoken && !closed) {
+      canvas.width = off.width; canvas.height = off.height;
+      canvas.getContext('2d').drawImage(off, 0, 0);
+      canvas.classList.toggle('wide', wide);
+      $('#pg-demoted').hidden = !e.pg.demoted;
+    }
+    off.width = off.height = 1;
+  };
+
+  // Layout
+  const setLayout = v => {
+    const pg = cur();
+    if (!pg || pg.type === v) return;
+    pg.type = v;
+    if (v === 'spread') {
+      const e = physicalPages(paginate(album, state.photos)).find(x => x.pg.id === pg.id);
+      if (e && e.pg.demoted) {
+        album.pages.splice(album.pages.indexOf(pg), 0, blankTextPage());
+        toast('Entrou uma página em branco antes, para a fotografia ficar nas duas páginas lado a lado. Podes escrever nela.', 5200);
+      }
+    }
+    render(); touch(0);
+  };
+
+  // Fotografias da página
+  let sLazy = null;
+  const renderSlots = () => {
+    const pg = cur(), cap = capOf(pg.type), box = $('#pg-slots'), note = $('#pg-slots-note');
+    if (sLazy) sLazy.destroy();
+    sLazy = new Lazy(null, '200px');
+    $('#pg-photos-field').hidden = cap === 0;
+    const ids = pg.ids.filter(id => state.photos.has(id));
+    const extra = Math.max(0, ids.length - cap);
+    note.textContent = extra
+      ? `${extra === 1 ? 'Uma fotografia desta página não cabe' : `${extra} fotografias desta página não cabem`} neste layout: ao fechar, ${extra === 1 ? 'passa' : 'passam'} para uma página nova a seguir.`
+      : 'Toca numa fotografia para a trocar, editar ou tirar desta página.';
+    if (!cap) { box.replaceChildren(); return; }
+    const shown = ids.slice(0, cap);
+    box.className = 'slots n' + cap;
+    box.replaceChildren(...Array.from({ length: cap }, (_, k) => shown[k]
+      ? h('button', { type: 'button', class: 'slot', 'aria-label': `Fotografia ${k + 1}: trocar, editar ou tirar`, onclick: () => slotMenu(shown[k], k) },
+          lazyImg(shown[k], 'thumb', sLazy), h('span', { class: 'slot-n', text: String(k + 1) }))
+      : h('button', { type: 'button', class: 'slot slot-add', 'aria-label': 'Adicionar fotografia', onclick: () => addMenu() }, icon('plus'), h('span', { text: 'Adicionar' }))));
+  };
+  const slotMenu = async (pid, k) => {
+    await actionSheet(`Fotografia ${k + 1}`, [
+      { label: 'Trocar por outra do álbum', hint: 'As duas trocam de lugar', icon: 'swap', run: async () => {
+        const pl = placedIds(album);
+        const other = await choosePhoto({ title: 'Trocar com…', sub: 'Escolhe a fotografia que vem para este lugar (o número é a página)', ids: album.photoIds.filter(id => id !== pid && pl.has(id)) });
+        if (other && swapSlots(album, pid, other)) { render(); touch(0); }
+      } },
+      { label: 'Substituir por uma da galeria', hint: 'A atual passa para o fim do álbum', icon: 'image',
+        now: () => pickFiles({ done: async files => { if (await replaceWithFile(pid, files[0])) render(); } }) },
+      { label: 'Legenda, data, enquadramento e zoom', icon: 'edit', run: async () => { await editPhoto(pid, { fromPage: true }); if (cur()) render(); } },
+      { label: 'Tirar desta página', hint: 'Passa para uma página nova a seguir', icon: 'layout', run: () => {
+        const pg = cur(), j = pg.ids.indexOf(pid);
+        if (j < 0) return;
+        pg.ids.splice(j, 1);
+        album.pages.splice(album.pages.indexOf(pg) + 1, 0, ...autoPages([pid], state.photos, pg.type));
+        render(); touch(0);
+        toast('A fotografia passou para uma página nova a seguir.');
+      } }
+    ]);
+  };
+  const addMenu = async () => {
+    const pg = cur(), free = Math.max(1, capOf(pg.type) - pg.ids.filter(id => state.photos.has(id)).length);
+    const pl = placedIds(album), others = album.photoIds.filter(id => pl.has(id) && !pg.ids.includes(id));
+    await actionSheet('Adicionar fotografia', [
+      { label: 'Da galeria do telemóvel', hint: free > 1 ? `Podes escolher até ${free} · sem metadados` : 'Comprimida e sem metadados, aqui mesmo', icon: 'image',
+        now: () => pickFiles({ multiple: free > 1, done: async files => {
+          const added = await ingestFiles(files, { title: files.length > 1 ? 'A preparar as fotografias' : 'A preparar a fotografia' });
+          const p2 = cur();
+          if (!added.length || !p2) return;
+          const ids = added.map(p => p.id), room = Math.max(0, capOf(p2.type) - p2.ids.length);
+          album.photoIds.push(...ids);
+          p2.ids.push(...ids.slice(0, room));
+          const rest = ids.slice(room);
+          if (rest.length) album.pages.splice(album.pages.indexOf(p2) + 1, 0, ...autoPages(rest, state.photos, p2.type));
+          render(); touch(0);
+          toast(rest.length ? `Fotografias adicionadas. ${rest.length === 1 ? 'Uma passou' : `${rest.length} passaram`} para uma página nova a seguir.`
+            : `${plural(ids.length, 'fotografia adicionada', 'fotografias adicionadas')}.`);
+        } }) },
+      { label: 'Do álbum', hint: 'Sai da página onde está e vem para esta', icon: 'layout', disabled: !others.length, run: async () => {
+        const pid = await choosePhoto({ title: 'Escolher do álbum', sub: 'A fotografia sai da página onde está e vem para esta (o número é a página)', ids: others });
+        const p2 = cur();
+        if (!pid || !p2) return;
+        unplace(album, pid, { keepPageId: p2.id });
+        p2.ids.push(pid);
+        render(); touch(0);
+      } }
+    ]);
+  };
+
+  // Texto
+  const eyeIn = $('#pg-eyebrow'), titleIn = $('#pg-title'), bodyIn = $('#pg-body');
+  const loadText = () => { const pg = cur(); eyeIn.value = pg.eyebrow || ''; titleIn.value = pg.title || ''; bodyIn.value = pg.body || ''; };
+  eyeIn.oninput = () => { cur().eyebrow = cleanText(eyeIn.value, TEXT_LIMITS.eyebrow); touch(600); };
+  titleIn.oninput = () => { cur().title = cleanText(titleIn.value, TEXT_LIMITS.title); touch(600); };
+  bodyIn.oninput = () => { const pg = cur(); pg.body = cleanText(bodyIn.value, pg.type === 'quote' ? QUOTE_LIMIT : TEXT_LIMITS.body, true); touch(600); };
+  const artBox = $('#pg-art');
+  const markArt = () => artBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.art || null) === cur().art)));
+  artBox.replaceChildren(
+    h('button', { type: 'button', class: 'none', 'data-art': '', onclick: () => { cur().art = null; markArt(); touch(0); } }, 'Nenhuma'),
+    ...Object.entries(ARTS).map(([key, a]) => h('button', { type: 'button', class: 'pick-art-btn', 'data-art': key, 'aria-label': a.name, title: a.name,
+      onclick: () => { cur().art = key; markArt(); touch(0); } }, artSvg(key))));
+  const posBox = $('#pg-pos');
+  const markPos = () => posBox.querySelectorAll('.pp').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pos === (cur().pos || 'mc'))));
+  posBox.replaceChildren(...TEXT_POS.map(code => h('button', { type: 'button', class: `pp ppv-${code[0]} pph-${code[1]}`, 'data-pos': code,
+    'aria-label': `${POS_NAMES[code[0]]} ${POS_NAMES[code[1]]}`, onclick: () => { cur().pos = code; markPos(); touch(0); } },
+    h('span', { class: 'pp-lines', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')))));
+  const tszIn = $('#pg-tsz'), tszV = $('#pg-tsz-v');
+  const showTsz = () => { const v = clampTsz(cur().tsz); tszIn.value = String(Math.round(v * 100)); tszV.textContent = `${Math.round(v * 100)}%`; };
+  tszIn.oninput = () => { cur().tsz = clampTsz(Number(tszIn.value) / 100); showTsz(); touch(400); };
+  $('#pg-tsz-reset').onclick = () => { cur().tsz = 1; showTsz(); touch(0); };
+
+  const renderFields = () => {
+    const pg = cur(), q = pg.type === 'quote', isT = pg.type === 'text';
+    segmented($('#pg-layout'), Object.keys(LAYOUTS).map(k => [k, LAYOUT_NAMES[k]]), pg.type, setLayout);
+    swatchPicker($('#pg-bg'), pg.bg, c => { cur().bg = validColor(c); touch(0); }, { withPaper: true });
+    const box = $('#pg-text-fields');
+    box.hidden = !isT && !q;
     box.classList.toggle('q', q);
     $('#pg-title-f').hidden = $('#pg-art-f').hidden = q;
+    $('#pg-pos-f').hidden = $('#pg-tsz-f').hidden = !isT;
     $('#pg-eyebrow-f').firstElementChild.textContent = q ? 'Assinatura ou local' : 'Antetítulo';
     $('#pg-body-f').firstElementChild.textContent = q ? 'Frase' : 'Texto';
     bodyIn.maxLength = q ? QUOTE_LIMIT : TEXT_LIMITS.body;
     bodyIn.placeholder = q ? 'O melhor da viagem foi o caminho.' : 'Escreve sobre este dia…';
     eyeIn.placeholder = q ? 'Lisboa, março de 2026' : 'Dia 3';
     const note = $('#pg-layout-note');
-    note.hidden = draft.type !== 'spread' && !q;
-    note.textContent = q ? 'Uma fotografia e uma frase na mesma página. Escreve a frase em baixo.'
+    note.hidden = pg.type !== 'spread' && !q;
+    note.textContent = q ? 'Uma fotografia e uma frase na mesma página. Escolhe a fotografia em baixo e escreve a frase.'
       : 'Uma fotografia a ocupar duas páginas lado a lado. Começa sempre numa página da esquerda: se for preciso, entra uma página em branco antes.';
+    markArt(); markPos(); showTsz();
   };
-  segmented($('#pg-layout'), Object.keys(LAYOUTS).map(k => [k, LAYOUT_NAMES[k]]), draft.type, v => { draft.type = v; showFields(); });
-  swatchPicker($('#pg-bg'), draft.bg, c => { draft.bg = c; }, { withPaper: true });
-  $('#pg-eyebrow').value = draft.eyebrow; $('#pg-title').value = draft.title; $('#pg-body').value = draft.body;
-  const artBox = $('#pg-art');
-  const markArt = () => artBox.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.art || null) === draft.art)));
-  artBox.replaceChildren(
-    h('button', { type: 'button', class: 'none', 'data-art': '', onclick: () => { draft.art = null; markArt(); } }, 'Nenhuma'),
-    ...Object.entries(ARTS).map(([key, a]) => h('button', { type: 'button', class: 'pick-art-btn', 'data-art': key, 'aria-label': a.name, title: a.name,
-      onclick: () => { draft.art = key; markArt(); } }, artSvg(key))));
-  markArt();
-  // Fotografias desta página (toca para legendar ou mudar de posição)
-  const thumbs = $('#pg-photos');
-  const tLazy = new Lazy(thumbs, '0px 200px');
-  const ids = shown ? shown.ids : [];
-  thumbs.replaceChildren(...ids.map(pid => h('button', { type: 'button', class: 'thumb', 'aria-label': 'Editar fotografia', onclick: () => d.close('photo:' + pid) }, lazyImg(pid, 'thumb', tLazy))));
-  $('#pg-photos-field').hidden = !ids.length;
-  $('#pg-prev').hidden = $('#pg-next').hidden = $('#pg-delete').hidden = !isText;
-  $('#pg-prev').disabled = idx === 0;
-  $('#pg-next').disabled = idx >= album.pages.length - 1;
-  for (const [sel, val] of [['#pg-prev', 'prev'], ['#pg-next', 'next'], ['#pg-insert', 'insert'], ['#pg-delete', 'delete']]) $(sel).onclick = () => d.close(val);
-  showFields();
-  const r = await openSheet(d);
-  tLazy.destroy(); thumbs.replaceChildren(); artBox.replaceChildren(); $('#pg-bg').replaceChildren();
-  if (!r) return false;
-  if (r.startsWith('photo:')) return editPhoto(r.slice(6), { inOrganize: !!state.orgRender });
-  if (r === 'delete') {
-    const ok = await ask({ title: 'Apagar esta página?', text: 'O texto desta página será apagado. As fotografias não são afetadas.', ok: 'Apagar', danger: true });
-    if (ok !== 'ok') return false;
-    album.pages.splice(idx, 1);
-    await saveAlbum(album);
-    afterPagesChanged(null);
-    toast('Página apagada.');
-    return true;
-  }
-  const next = { id: stored.id, type: draft.type, bg: validColor(draft.bg) };
-  if (draft.type === 'quote') Object.assign(next, { eyebrow: cleanText($('#pg-eyebrow').value, TEXT_LIMITS.eyebrow), body: cleanText($('#pg-body').value, QUOTE_LIMIT, true) });
-  if (draft.type === 'text') Object.assign(next, {
-    eyebrow: cleanText($('#pg-eyebrow').value, TEXT_LIMITS.eyebrow), title: cleanText($('#pg-title').value, TEXT_LIMITS.title),
-    body: cleanText($('#pg-body').value, TEXT_LIMITS.body, true), art: draft.art
-  });
-  album.pages[idx] = sanitizePage(next);
-  let focusId = stored.id, newId_ = null, padded = false;
-  if (next.type === 'spread' && r !== 'prev' && r !== 'next') {
-    const e = physicalPages(paginate(album, state.photos)).find(x => x.pg.id === stored.id);
-    if (e && e.pg.demoted) { album.pages.splice(idx, 0, blankTextPage()); padded = true; }
-  }
-  if (r === 'prev' || r === 'next') {
-    const j = idx + (r === 'prev' ? -1 : 1);
-    if (j >= 0 && j < album.pages.length) [album.pages[idx], album.pages[j]] = [album.pages[j], album.pages[idx]];
-  } else if (r === 'insert') {
+  const renderHead = () => {
+    const pg = cur(), i = album.pages.indexOf(pg);
+    const info = pageLabels(physicalPages(paginate(album, state.photos))).get(pg.id);
+    $('#pg-heading').textContent = `Página ${info ? info.label : i + 1}`;
+    $('#pg-prev').disabled = i <= 0;
+    $('#pg-next').disabled = i >= album.pages.length - 1;
+  };
+  const render = () => { if (!cur()) return; renderHead(); renderFields(); renderSlots(); schedulePaint(); };
+
+  // Mover, acrescentar e apagar
+  const movePage = dir => {
+    const i = album.pages.indexOf(cur()), j = i + dir;
+    if (j < 0 || j >= album.pages.length) return;
+    [album.pages[i], album.pages[j]] = [album.pages[j], album.pages[i]];
+    render(); touch(0);
+  };
+  $('#pg-prev').onclick = () => movePage(-1);
+  $('#pg-next').onclick = () => movePage(1);
+  $('#pg-insert').onclick = () => {
     const np = blankTextPage();
-    album.pages.splice(idx + 1, 0, np);
-    focusId = newId_ = np.id;
-  }
-  await saveAlbum(album);
-  afterPagesChanged(focusId);
-  if (padded) toast('Entrou uma página em branco antes, para a fotografia ficar nas duas páginas lado a lado. Podes escrever nela.', 5200);
-  if (newId_) { toast('Página de texto acrescentada.'); await editPage(newId_); }
+    album.pages.splice(album.pages.indexOf(cur()) + 1, 0, np);
+    curId = np.id;
+    loadText(); render(); touch(0);
+    body.scrollTop = 0;
+    toast('Página de texto acrescentada a seguir.');
+  };
+  $('#pg-delete').onclick = async () => {
+    const pg = cur(), n = pg.ids.filter(id => state.photos.has(id)).length;
+    const r = n
+      ? await ask({ title: 'Apagar esta página?', text: n === 1 ? 'Tem uma fotografia: podes apagá-la também ou passá-la para o fim do álbum.' : `Tem ${n} fotografias: podes apagá-las também ou passá-las para o fim do álbum.`,
+          ok: n === 1 ? 'Apagar com a fotografia' : 'Apagar com as fotografias', alt: 'Passar para o fim', danger: true })
+      : await ask({ title: 'Apagar esta página?', text: hasText(pg) ? 'O texto desta página será apagado.' : 'A página está vazia.', ok: 'Apagar', danger: true });
+    if (!r || !cur()) return;
+    const ids = pg.ids.filter(id => state.photos.has(id));
+    album.pages.splice(album.pages.indexOf(pg), 1);
+    if (ids.length && r === 'alt') album.pages.push(...autoPages(ids, state.photos, lastPhotoType(album)));
+    else for (const id of ids) await removePhoto(id);
+    pending = true;
+    d.close('deleted');
+  };
+
+  render(); loadText();
+  body.scrollTop = 0;
+  const r = await openSheet(d);
+  closed = true; ptoken++;
+  clearTimeout(paintTimer);
+  if (sLazy) sLazy.destroy();
+  $('#pg-slots').replaceChildren(); artBox.replaceChildren(); posBox.replaceChildren(); $('#pg-bg').replaceChildren();
+  eyeIn.oninput = titleIn.oninput = bodyIn.oninput = tszIn.oninput = null;
+  const moved = settleOverflow(album, state.photos);
+  if (moved) pending = true;
+  await flush();
+  if (moved) toast(`${moved === 1 ? 'Uma fotografia passou' : `${moved} fotografias passaram`} para uma página nova a seguir, porque não cabia${moved === 1 ? '' : 'm'} no layout escolhido.`, 5200);
+  else if (r === 'deleted') toast('Página apagada.');
   return true;
 }
-
 /* ---------- Organizador em páginas duplas ---------- */
-function miniPage(pg, label, lazy, { wide = false } = {}) {
-  const bleed = !!state.album && state.album.pageStyle === 'bleed' && pg.type !== 'text';
+function miniPage(pg, label, lazy, { wide = false, num = 0, jobs = null } = {}) {
+  const album = state.album;
+  const bleed = !!album && album.pageStyle === 'bleed' && pg.type !== 'text';
   const el = h('button', { type: 'button', class: `mini t-${pg.type}${wide ? ' wide' : ''}${bleed ? ' bleed' : ''}`, 'aria-label': `Página ${label}: ${LAYOUT_NAMES[pg.type] || ''}`, onclick: () => editPage(pg.id) });
   const bg = validColor(pg.bg);
   if (bg) { el.style.backgroundColor = bg; el.style.color = onColor(bg); }
   const photos = pg.ids.map(id => state.photos.get(id)).filter(Boolean);
-  const im = (p, cls) => lazyImg(p.id, 'thumb', lazy, { class: cls });
-  if (pg.type === 'quote' && photos.length) {
-    el.append(h('span', { class: 'mini-q' }, h('span', { class: 'mini-q-ph' }, im(photos[0], 'mini-cover')), h('span', { class: 'mini-q-tx', text: pg.body ? '“ ”' : '' })));
+  const im = (p, cls) => lazyImg(p.id, 'thumb', lazy, { class: cls }, { zoom: zoomOf(p) });
+  let drawn = false;
+  if (pg.type === 'text' || (pg.type === 'quote' && photos.length)) {     // texto e frase: desenhados como vão sair impressos
+    const c = h('canvas', { class: 'mini-canvas', 'aria-hidden': 'true' });
+    el.append(c);
+    if (jobs) jobs.push({ c, pg, num });
+    drawn = true;
+  } else if (!photos.length) {
+    el.append(h('span', { class: 'mini-empty' }, icon('plus'), h('span', { text: 'Sem fotografia' })));
   } else if (bleed && photos.length > 1 && (pg.type === 'duo' || pg.type === 'grid')) {
     const kind = pg.type === 'duo' ? (photos.every(isPortrait) ? 'side' : 'stack') : 'n' + photos.length;
     el.append(h('span', { class: 'mini-bl ' + kind }, photos.map(p => h('span', null, im(p, 'mini-cover')))));
-  } else if (bleed && photos.length && pg.type !== 'text') {
+  } else if (bleed) {
     el.append(im(photos[0], 'mini-cover'));
-  } else if (pg.type === 'text') {
-    el.append(h('span', { class: 'mini-tx' }, pg.art ? artSvg(pg.art) : null,
-      h('span', { class: 'mini-title', text: pg.title || pg.eyebrow || (pg.body ? '¶' : '') })));
-  } else if ((pg.type === 'full' || pg.type === 'spread') && photos.length) {
+  } else if (pg.type === 'full' || pg.type === 'spread') {
     el.append(im(photos[0], 'mini-cover'));
     if (wide) el.append(h('span', { class: 'mini-fold', 'aria-hidden': 'true' }));
   } else if (pg.type === 'hero' || photos.length === 1) el.append(h('span', { class: 'mini-box' }, im(photos[0], 'mini-contain')));
   else if (pg.type === 'duo') el.append(h('span', { class: 'mini-duo' + (photos.every(isPortrait) ? ' side' : '') }, photos.map(p => im(p, 'mini-contain'))));
   else el.append(h('span', { class: `mini-grid n${photos.length}` }, photos.map(p => h('span', null, im(p, 'mini-cover')))));
   if (pg.demoted) el.append(h('span', { class: 'mini-warn', text: 'Página dupla: tem de começar à esquerda' }));
-  el.append(h('span', { class: 'mini-num', text: String(label) }));
+  if (!drawn || (album && album.pageNumbers === false)) el.append(h('span', { class: 'mini-num' + (drawn ? ' on-canvas' : ''), text: String(label) }));
   return el;
 }
 async function organize() {
@@ -3126,20 +3748,31 @@ async function organize() {
   if (!album) return;
   const d = $('#dlg-organize'), list = $('#org-list'), body = $('#org-body');
   applyFonts(list, album);
-  let lazy = null;
+  let lazy = null, token = 0;
+  const paintMinis = async (jobs, my) => {
+    if (!jobs.length) return;
+    await usePrintFonts(album);
+    const spec = printSpec(album, { preview: true }), fmt = spec.fmt;
+    const k = Math.min(3, 380 / fmt.w);
+    for (const { c, pg, num } of jobs) {
+      if (my !== token || !d.open) return;
+      await paintOps(c, layoutInterior(pg, num, spec), fmt.w, fmt.h, k, 'thumb');
+    }
+  };
   const render = () => {
+    const my = ++token;
     const keep = body.scrollTop;
     if (lazy) lazy.destroy();
     lazy = new Lazy(body, '300px 0px');
+    list.querySelectorAll('canvas').forEach(c => { c.width = c.height = 1; });
     const pages = paginate(album, state.photos);
     state.pages = pages;
-    if (syncPages(album, pages)) saveAlbum(album);
     const phys = physicalPages(pages);
     state.phys = phys; state.labels = pageLabels(phys);
     const n = phys.length, fmt = FORMATS[album.format];
     list.style.setProperty('--fmt', `${fmt.w} / ${fmt.h}`);
     list.style.setProperty('--fmt2', `${2 * fmt.w} / ${fmt.h}`);
-    $('#org-summary').textContent = `${plural(n, 'página', 'páginas')} · ${plural(album.photoIds.length, 'fotografia', 'fotografias')} · ${fmt.name}`;
+    $('#org-summary').textContent = `${plural(n, 'página', 'páginas')} · ${plural(placedIds(album).size, 'fotografia', 'fotografias')} · ${fmt.name}`;
     const need = Math.max(PRINT_MIN_PAGES, n + (n % 2)) - n;
     $('#org-print').textContent = need
       ? `Para imprimir são precisas pelo menos ${PRINT_MIN_PAGES} páginas, em número par: faltam ${need}. Podes acrescentá-las aqui; se não, entram em branco no fim do PDF.`
@@ -3148,15 +3781,17 @@ async function organize() {
     const byNum = new Map(phys.map(e => [e.num, e]));
     const rows = n ? [[null, 1]] : [];
     for (let i = 2; i <= n; i += 2) rows.push([i, i + 1 <= n ? i + 1 : null]);
+    const jobs = [];
     list.replaceChildren(...rows.map(([l, r]) => {
       const L = l === null ? null : byNum.get(l), R = r === null ? null : byNum.get(r);
       const label = l === null ? '1' : r === null ? String(l) : `${l}–${r}`;
       const inner = L && L.half === 'L'
-        ? [miniPage(L.pg, label, lazy, { wide: true })]
-        : [L ? miniPage(L.pg, String(L.num), lazy) : blank(), R ? miniPage(R.pg, String(R.num), lazy) : blank()];
+        ? [miniPage(L.pg, label, lazy, { wide: true, num: L.num, jobs })]
+        : [L ? miniPage(L.pg, String(L.num), lazy, { num: L.num, jobs }) : blank(), R ? miniPage(R.pg, String(R.num), lazy, { num: R.num, jobs }) : blank()];
       return h('li', { class: 'spread' }, h('span', { class: 'spread-label caps', text: label }), h('div', { class: 'spread-pages' }, inner));
     }));
     body.scrollTop = keep;
+    paintMinis(jobs, my).catch(e => console.warn(e));
   };
   $('#org-add').onclick = async () => {
     album.pages.push(blankTextPage(), blankTextPage());
@@ -3164,13 +3799,17 @@ async function organize() {
     toast('2 páginas acrescentadas no fim. Toca numa delas para escrever ou mudar o fundo.');
     body.scrollTop = body.scrollHeight;
   };
+  const placedOrder = () => { const pl = placedIds(album); return album.photoIds.filter(id => pl.has(id)); };
   $('#org-auto').onclick = async () => {
-    album.pages = album.pages.map(p => p.type === 'text' || p.type === 'quote' ? p : { ...p, type: null });
+    const ok = await ask({ title: 'Repaginar?', text: 'Os layouts das páginas de fotografias voltam a ser escolhidos automaticamente, pela ordem atual. As páginas de texto e de frases ficam.', ok: 'Repaginar' });
+    if (ok !== 'ok') return;
+    album.pages = flowPages(album.pages.map(p => p.type === 'text' || p.type === 'quote' ? p : { ...p, type: null }), placedOrder(), state.photos).map(sanitizePage).filter(p => p && p.type);
     await saveAlbum(album); render(); toast('Paginação automática aplicada.');
   };
   $('#org-sort').onclick = async () => {
     const key = id => { const p = state.photos.get(id); return Number.isFinite(p && p.ts) ? p.ts : (p && p.date ? toDate(p.date).getTime() : 9e15); };
-    album.photoIds = album.photoIds.slice().sort((a, b) => key(a) - key(b));
+    const sorted = placedOrder().sort((a, b) => key(a) - key(b));
+    album.pages = flowPages(album.pages, sorted, state.photos).map(sanitizePage).filter(p => p && p.type);
     await saveAlbum(album); render(); toast('Fotografias ordenadas por data.');
   };
   state.orgRender = render;
@@ -3178,7 +3817,9 @@ async function organize() {
   render();
   await openSheet(d);
   state.orgRender = null;
+  token++;
   if (lazy) lazy.destroy();
+  list.querySelectorAll('canvas').forEach(c => { c.width = c.height = 1; });
   list.replaceChildren();
   renderReader({ page: state.pageIdx });
 }
@@ -3203,48 +3844,25 @@ async function ingestFile(file, albumId) {
 async function addPhotos(files) {
   const album = state.album;
   if (!album || !files.length) return;
-  const room = MAX_PHOTOS - album.photoIds.length;
-  if (room <= 0) { notify('Álbum cheio', `Cada álbum pode ter até ${MAX_PHOTOS} fotografias. Cria um novo álbum para continuar.`); return; }
-  const list = files.slice(0, room);
-  Busy.show('A preparar as fotografias', { cancellable: true });
-  await wakeLock(true);
-  const added = [];
-  let failed = 0, fatal = null;
-  for (let i = 0; i < list.length; i++) {
-    if (Busy.cancelled) break;
-    Busy.progress(i, list.length, `${i + 1} de ${list.length} · a comprimir e a remover metadados`);
-    try { added.push(await ingestFile(list[i], album.id)); }
-    catch (e) {
-      if (e && e.name === 'QuotaExceededError') { fatal = e; break; }
-      failed++; console.warn('Falha ao importar', e);
-    }
+  const added = await ingestFiles(files);
+  if (!added.length || state.album !== album) return;
+  const info = added.info;
+  added.sort((a, b) => (a.ts ?? 9e15) - (b.ts ?? 9e15));
+  const ids = added.map(p => p.id);
+  album.photoIds.push(...ids);
+  album.pages.push(...autoPages(ids, state.photos, lastPhotoType(album)));   // páginas novas no fim
+  if (!album.startDate && !album.endDate) {
+    const dates = added.map(p => p.date).filter(Boolean).sort();
+    if (dates.length) { album.startDate = dates[0]; album.endDate = dates[dates.length - 1]; }
   }
-  Busy.progress(1, 1, 'A guardar…');
-  if (added.length) {
-    added.sort((a, b) => (a.ts ?? 9e15) - (b.ts ?? 9e15));
-    album.photoIds.push(...added.map(p => p.id));
-    for (const p of added) state.photos.set(p.id, p);
-    if (!album.startDate && !album.endDate) {
-      const dates = added.map(p => p.date).filter(Boolean).sort();
-      if (dates.length) { album.startDate = dates[0]; album.endDate = dates[dates.length - 1]; }
-    }
-    if (!(await saveAlbum(album))) fatal = fatal || new Error('save');
-    requestPersistence();
-  }
-  const wasCancelled = Busy.cancelled;
-  Busy.hide();
-  if (state.view === 'album' && state.album === album) renderReader({ page: state.pageIdx, pid: added.length ? added[0].id : null });
-  if (fatal) notify('Sem espaço suficiente', explain(fatal, 'Não foi possível guardar todas as fotografias.'));
-  else if (added.length === 0 && failed > 0) notify('Não foi possível ler as fotografias', 'O Chrome não conseguiu abrir estes ficheiros (por exemplo, fotografias HEIC). Experimenta escolher fotografias em JPEG, ou muda a câmara para o formato “Mais compatível”.');
-  else if (added.length) {
-    let msg = plural(added.length, 'fotografia adicionada', 'fotografias adicionadas');
-    if (failed) msg += ` · ${failed} não suportada${failed === 1 ? '' : 's'}`;
-    if (files.length > list.length) msg += ` · limite de ${MAX_PHOTOS} atingido`;
-    if (wasCancelled) msg += ' (cancelado)';
-    toast(msg, 4600);
-  }
+  await saveAlbum(album);
+  if (state.view === 'album' && state.album === album) renderReader({ page: state.pageIdx, pid: ids[0] });
+  let msg = plural(added.length, 'fotografia adicionada', 'fotografias adicionadas');
+  if (info.failed) msg += ` · ${info.failed} não suportada${info.failed === 1 ? '' : 's'}`;
+  if (info.limited) msg += ` · limite de ${MAX_PHOTOS} atingido`;
+  if (info.cancelled) msg += ' (cancelado)';
+  toast(msg, 4600);
 }
-
 /* =====================================================================
    12. EXPORTAR / IMPORTAR ÁLBUM (partilha P2P, sem nuvem)
    ===================================================================== */
@@ -3256,6 +3874,8 @@ async function exportAlbum(album) {
   try {
     const metas = album.photoIds.map(id => state.photos.get(id)).filter(Boolean);
     const coverIndex = metas.findIndex(p => p.id === album.coverPhotoId);
+    const index = new Map(metas.map((p, i) => [p.id, i]));
+    const cf = validFocus(album.coverFocus);
     const manifest = {
       format: FORMAT_ID, version: FORMAT_VERSION, app: 'Folio ' + APP_VERSION, exportedAt: new Date().toISOString(),
       album: {
@@ -3264,10 +3884,17 @@ async function exportAlbum(album) {
         coverArt: album.coverArt || null, format: album.format,
         coverStyle: album.coverStyle || 'classic', pageStyle: album.pageStyle || 'classic', showDates: album.showDates !== false,
         font: album.font || 'classic', textSize: album.textSize || 'normal',
+        titleAlign: album.titleAlign || 'left', titleSize: album.titleSize || 'normal', dateStyle: album.dateStyle || 'full', pageNumbers: album.pageNumbers !== false,
+        coverFx: cf ? cf.fx : null, coverFy: cf ? cf.fy : null, coverZoom: clampZoom(album.coverZoom),
         back: { text: album.back.text || '', photoIndexes: album.back.photoIds.map(id => metas.findIndex(p => p.id === id)).filter(i => i >= 0) },
-        pages: paginate(album, state.photos).map(storedPage).map(({ id, ...rest }) => rest)
+        pages: album.pages.map(pg => {
+          const out = { type: pg.type, bg: pg.bg || null, photos: (pg.ids || []).filter(id => index.has(id)).slice(0, capOf(pg.type)).map(id => index.get(id)) };
+          for (const k of ['eyebrow', 'title', 'body', 'art']) if (pg[k]) out[k] = pg[k];
+          if (pg.type === 'text') { out.pos = pg.pos || 'mc'; out.tsz = clampTsz(pg.tsz); }
+          return out;
+        })
       },
-      photos: metas.map((p, i) => ({ file: `photos/${String(i + 1).padStart(4, '0')}.jpg`, caption: p.caption || '', date: p.date || null, ts: Number.isFinite(p.ts) ? p.ts : null, fx: Number.isFinite(p.fx) ? p.fx : null, fy: Number.isFinite(p.fy) ? p.fy : null }))
+      photos: metas.map((p, i) => ({ file: `photos/${String(i + 1).padStart(4, '0')}.jpg`, caption: p.caption || '', date: p.date || null, ts: Number.isFinite(p.ts) ? p.ts : null, fx: Number.isFinite(p.fx) ? p.fx : null, fy: Number.isFinite(p.fy) ? p.fy : null, z: zoomOf(p) || null }))
     };
     const json = new Blob([JSON.stringify(manifest, null, 1)], { type: 'application/json' });
     const entries = [{ name: 'album.json', get: async () => json }]
@@ -3343,7 +3970,7 @@ async function importAlbumFile(file) {
 
   Busy.show('A importar o álbum', { cancellable: true });
   await wakeLock(true);
-  const albumId = newId(), written = [];
+  const albumId = newId(), written = [], metas = [];
   try {
     for (let i = 0; i < data.photos.length; i++) {
       if (Busy.cancelled) throw new CancelError();
@@ -3359,6 +3986,8 @@ async function importAlbumFile(file) {
       const meta = { id: newId(), albumId, w: out.w, h: out.h, caption: ph.caption, date: ph.date, ts: ph.ts, addedAt: Date.now() + i, bytes: out.full.size };
       if (ph.fx !== null) meta.fx = ph.fx;
       if (ph.fy !== null) meta.fy = ph.fy;
+      if (ph.z) meta.z = ph.z;
+      metas.push(meta);
       await DB.addPhoto(meta, { full: out.full, thumb: out.thumb });
       written.push(meta.id);
     }
@@ -3368,9 +3997,16 @@ async function importAlbumFile(file) {
       id: albumId, uid: a.uid, title: a.title, subtitle: a.subtitle, startDate: a.startDate, endDate: a.endDate, color: a.color,
       coverPhotoId: a.coverIndex !== null ? written[a.coverIndex] : null, coverArt: a.coverArt, format: a.format,
       coverStyle: a.coverStyle, pageStyle: a.pageStyle, showDates: a.showDates, font: a.font, textSize: a.textSize,
+      titleAlign: a.titleAlign, titleSize: a.titleSize, dateStyle: a.dateStyle, pageNumbers: a.pageNumbers, coverFocus: a.coverFocus, coverZoom: a.coverZoom,
       back: { text: a.back.text, photoIds: a.back.photoIndexes.map(i => written[i]).filter(Boolean) },
-      photoIds: written.slice(), pages: a.pages.map(pg => sanitizePage({ ...pg, id: newId() })).filter(Boolean), createdAt: now, updatedAt: now
+      photoIds: written.slice(), pages: [], createdAt: now, updatedAt: now
     };
+    const map = new Map(metas.map(m => [m.id, m]));
+    const pages = data.version === 3
+      ? a.pages.map(({ photos, ...pg }) => ({ ...pg, ids: photos.map(i => written[i]) }))
+      : flowPages(a.pages, written, map);                   // ficheiros antigos: fotografias pela ordem, como eram mostradas
+    album.pages = pages.map(sanitizePage).filter(Boolean);
+    normalizeAlbum(album, map);
     await DB.putAlbum(album);
     if (replace) await DB.deleteAlbum(replace.id).catch(() => {});
     Busy.hide();
@@ -3448,6 +4084,15 @@ const printFonts = (s, t = PF.ts) => ({
   title: { family: 'title', size: 9.5 * s * t, caps: PF.upper },
   body: { family: 'serif', italic: true, size: 4.1 * s * t }
 });
+/** Retângulo onde a fotografia fica desenhada numa caixa (com zoom e enquadramento), cortado pela caixa. */
+function drawnRect(p, x, y, w, hh, z = zoomOf(p), f = focusOf(p)) {
+  if (!p || !p.w || !p.h || !z) return { x, y, w, h: hh };
+  const C = Math.max(w / p.w, hh / p.h), c0 = Math.min(w / p.w, hh / p.h);
+  const sc = C * zoomScale(z, C / c0), iw = p.w * sc, ih = p.h * sc;
+  const ix = x + (w - iw) * f.fx, iy = y + (hh - ih) * f.fy;
+  const x0 = Math.max(x, ix), y0 = Math.max(y, iy), x1 = Math.min(x + w, ix + iw), y1 = Math.min(y + hh, iy + ih);
+  return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+}
 const fitContain = (p, bw, bh) => { const r = ratio(p); let w = bw, hh = bw / r; if (hh > bh) { hh = bh; w = bh * r; } return { w: Math.max(1, w), h: Math.max(1, hh) }; };
 
 /** Paginação de uma página interior, em mm (origem = canto da sangria). */
@@ -3482,20 +4127,25 @@ function layoutInterior(pg, num, spec) {
   const img = (p, x, y, w, hh, mode = 'contain') => ({ t: 'img', pid: p.id, mode, x, y, w, h: hh });
 
   if (pg.type === 'text') {
-    const cx = cb.x + cb.w / 2, colW = cb.w * 0.86;
+    const tk = clampTsz(pg.tsz), pos = TEXT_POS.includes(pg.pos) ? pg.pos : 'mc';
+    const T = printFonts(s, PF.ts * tk);
+    const colW = cb.w * 0.86, x0 = cb.x + (cb.w - colW) / 2;
+    const al = pos[1] === 'l' ? 'left' : pos[1] === 'r' ? 'right' : 'center';
+    const ax = al === 'left' ? x0 : al === 'right' ? x0 + colW : x0 + colW / 2;
+    const at = w => (al === 'left' ? x0 : al === 'right' ? x0 + colW - w : ax - w / 2);
     const parts = [];
-    if (pg.art) { const size = Math.min(cb.w * 0.3, 48 * s); parts.push({ h: size, after: 8 * s, emit: y => [{ t: 'art', name: pg.art, x: cx - size / 2, y, size, color: ink.ink }] }); }
-    if (pg.eyebrow) { const l = measureLines(pg.eyebrow, F.eyebrow, colW, 2); parts.push({ h: blockH(l, F.eyebrow, 1.4), after: 4.5 * s, emit: y => [linesOp(l, F.eyebrow, cx, y, { align: 'center', color: ink.muted, lineH: 1.4 })] }); }
-    if (pg.title) { const l = measureLines(pg.title, F.title, colW, 3); parts.push({ h: blockH(l, F.title, 1.1), after: 0, emit: y => [linesOp(l, F.title, cx, y, { align: 'center', color: ink.ink, lineH: 1.1 })] }); }
-    if ((pg.title || pg.eyebrow) && pg.body) parts.push({ h: 0, before: 7 * s, after: 7 * s, emit: y => [{ t: 'line', x1: cx - 6 * s, x2: cx + 6 * s, y1: y, y2: y, color: ink.muted, width: 0.25 * s }] });
+    if (pg.art) { const size = Math.min(colW, Math.min(cb.w * 0.3, 48 * s) * tk); parts.push({ h: size, after: 8 * s * tk, emit: y => [{ t: 'art', name: pg.art, x: at(size), y, size, color: ink.ink }] }); }
+    if (pg.eyebrow) { const l = measureLines(pg.eyebrow, T.eyebrow, colW, 2); parts.push({ h: blockH(l, T.eyebrow, 1.4), after: 4.5 * s * tk, emit: y => [linesOp(l, T.eyebrow, ax, y, { align: al, color: ink.muted, lineH: 1.4 })] }); }
+    if (pg.title) { const l = measureLines(pg.title, T.title, colW, 3); parts.push({ h: blockH(l, T.title, 1.1), after: 0, emit: y => [linesOp(l, T.title, ax, y, { align: al, color: ink.ink, lineH: 1.1 })] }); }
+    if ((pg.title || pg.eyebrow) && pg.body) { const rw = 12 * s; parts.push({ h: 0, before: 7 * s * tk, after: 7 * s * tk, emit: y => [{ t: 'line', x1: at(rw), x2: at(rw) + rw, y1: y, y2: y, color: ink.muted, width: 0.25 * s }] }); }
     if (pg.body) {
       const used = parts.reduce((a, p) => a + p.h + (p.before || 0) + (p.after || 0), 0);
-      const maxLines = Math.max(1, Math.floor((cb.h - used) / (F.body.size * 1.55)));
-      const l = measureLines(pg.body, F.body, colW, maxLines);
-      parts.push({ h: blockH(l, F.body, 1.55), after: 0, emit: y => [linesOp(l, F.body, cx, y, { align: 'center', color: ink.ink2, lineH: 1.55 })] });
+      const maxLines = Math.max(1, Math.floor((cb.h - used) / (T.body.size * 1.55)));
+      const l = measureLines(pg.body, T.body, colW, maxLines);
+      parts.push({ h: blockH(l, T.body, 1.55), after: 0, emit: y => [linesOp(l, T.body, ax, y, { align: al, color: ink.ink2, lineH: 1.55 })] });
     }
-    const total = parts.reduce((a, p) => a + p.h + (p.before || 0) + (p.after || 0), 0);
-    let y = cb.y + Math.max(0, (cb.h - total) / 2);
+    const total = parts.reduce((a, p) => a + p.h + (p.before || 0) + (p.after || 0), 0), free = Math.max(0, cb.h - total);
+    let y = cb.y + (pos[0] === 't' ? 0 : pos[0] === 'b' ? free : free / 2);
     for (const p of parts) { y += p.before || 0; ops.push(...p.emit(y)); y += p.h + (p.after || 0); }
   } else if (!list.length) {
     return ops;
@@ -3551,24 +4201,30 @@ function layoutInterior(pg, num, spec) {
     list.forEach((p, k) => {
       const [x, y, w, hh] = rects[k];
       ops.push(img(p, x, y, w, hh, 'cover'));
-      const vx0 = Math.max(x, b), vx1 = Math.min(x + w, b + W), vy1 = Math.min(y + hh, b + H);
+      const rr = drawnRect(p, x, y, w, hh);                 // afastada: a legenda fica sobre a fotografia, não sobre a margem
+      const vx0 = Math.max(rr.x, b), vx1 = Math.min(rr.x + rr.w, b + W), vy1 = Math.min(rr.y + rr.h, b + H);
       const pad = Math.min(0.055 * S, (vx1 - vx0) * 0.09);
       const c = capBlock(p, Math.min(vx1 - vx0 - 2 * pad, 110 * s), 2, wht);
       if (c.h) {
-        const ty = vy1 - pad - c.h, gy = Math.max(y, ty - 18 * s);
-        ops.push({ t: 'grad', x, y: gy, w, h: y + hh - gy }, ...c.emit(vx0 + pad, ty));
+        const ty = vy1 - pad - c.h, gy = Math.max(rr.y, ty - 18 * s);
+        ops.push({ t: 'grad', x: rr.x, y: gy, w: rr.w, h: rr.y + rr.h - gy }, ...c.emit(vx0 + pad, ty));
       }
     });
     return ops;                                           // sem número de página
   } else if (type === 'full') {
-    const p = list[0];
-    ops.push(img(p, 0, 0, W + 2 * b, H + 2 * b, 'cover'));
+    const p = list[0], PW = W + 2 * b, PH = H + 2 * b;
+    ops.push(img(p, 0, 0, PW, PH, 'cover'));
     if (p.caption || p.date) {
-      const white = { ink: '#ffffff', ink2: 'rgba(255,255,255,0.95)', muted: 'rgba(255,255,255,0.8)' };
-      const c = capBlock(p, Math.min(cb.w, 110 * s), 2, white);
-      const y = b + H - m.outer - c.h;
-      ops.push({ t: 'grad', x: 0, y: y - 22 * s, w: W + 2 * b, h: H + 2 * b - (y - 22 * s) });
-      ops.push(...c.emit(cb.x, y));
+      const r = drawnRect(p, 0, 0, PW, PH), below = b + H - (r.y + r.h);
+      const plain = capBlock(p, Math.min(cb.w, 110 * s), 2);
+      if (below >= plain.h + 0.1 * S) ops.push(...plain.emit(cb.x, r.y + r.h + (below - plain.h) / 2));   // afastada: legenda na margem, por baixo
+      else {
+        const white = { ink: '#ffffff', ink2: 'rgba(255,255,255,0.95)', muted: 'rgba(255,255,255,0.8)' };
+        const c = capBlock(p, Math.min(cb.w, 110 * s), 2, white);
+        const y = Math.min(b + H, r.y + r.h) - m.outer - c.h, gy = Math.max(r.y, y - 22 * s);
+        ops.push({ t: 'grad', x: r.x, y: gy, w: r.w, h: r.y + r.h - gy });
+        ops.push(...c.emit(Math.max(cb.x, r.x + 0.04 * S), y));
+      }
     }
     return ops;                                           // página inteira: sem número
   } else if (pg.type === 'hero' || list.length === 1) {
@@ -3634,7 +4290,7 @@ function layoutInterior(pg, num, spec) {
       py += itemH(it) + 2.2 * s;
     }
   }
-  ops.push(linesOp([String(num)], F.folio, b + W / 2, b + H - m.bottom / 2 - F.folio.size / 2, { align: 'center', color: ink.muted }));
+  if (spec.pageNumbers !== false) ops.push(linesOp([String(num)], F.folio, b + W / 2, b + H - m.bottom / 2 - F.folio.size / 2, { align: 'center', color: ink.muted }));
   return ops;
 }
 
@@ -3652,45 +4308,49 @@ function layoutCoverSpread(album, spec) {
   const hasPhoto = !!(album.coverPhotoId && album.photoIds.includes(album.coverPhotoId) && photos.has(album.coverPhotoId));
   const art = !hasPhoto && Object.hasOwn(ARTS, album.coverArt || '') ? album.coverArt : null;
   const datesF = { family: 'sans', weight: 500, size: 2.7 * cq, letter: 0.5 * cq, caps: true };
-  const dates = fmtRange(FMT_LONG, album.startDate, album.endDate);
+  const dates = coverDates(album, true);
+  const tk = titleK(album), tal = Object.hasOwn(TITLE_ALIGNS, album.titleAlign || '') ? album.titleAlign : 'left';
+  const ax = tal === 'center' ? fx + fw / 2 : tal === 'right' ? fx + fw : fx;
+  const rule = y => { const rw = 14 * cq, rx = tal === 'center' ? ax - rw / 2 : tal === 'right' ? ax - rw : ax; return { t: 'line', x1: rx, x2: rx + rw, y1: y, y2: y, color: ink.muted, width: 0.3 }; };
+  const coverImg = (x, y, w, hh) => ({ t: 'img', pid: album.coverPhotoId, mode: 'cover', x, y, w, h: hh, focus: validFocus(album.coverFocus), z: clampZoom(album.coverZoom) });
   if (album.coverStyle === 'big') {                      // título grande em cima, fotografia mais pequena
     const title = album.title || 'Sem título', nWords = title.split(/\s+/).filter(Boolean).length;
-    const maxTH = (hasPhoto || art ? 0.34 : 0.58) * H;     // o título não pode tapar a fotografia
+    const maxTH = (hasPhoto || art ? 0.34 : 0.58) * H * Math.max(1, tk);   // o título não pode tapar a fotografia
     let tf = null, tl = [];
-    for (let sz = 30; sz >= 8; sz -= 0.5) {
+    for (let sz = 30 * tk; sz >= 8; sz -= 0.5) {
       tf = { family: 'title', size: sz * cq, caps: PF.upper };
       const all = measureLines(title, tf, fw, 99);
       if (all.length <= 3 && blockH(all, tf, 0.96) <= maxTH && all.join(' ').split(/\s+/).filter(Boolean).length === nWords) { tl = all; break; }
     }
     if (!tl.length) tl = measureLines(title, tf, fw, 3);
     let y = top + pad.t;
-    ops.push(linesOp(tl, tf, fx, y, { color: ink.ink, lineH: 0.96 }));
+    ops.push(linesOp(tl, tf, ax, y, { align: tal, color: ink.ink, lineH: 0.96 }));
     y += blockH(tl, tf, 0.96);
     if (album.subtitle) {
       const sf = { family: 'serif', italic: true, size: 4.6 * cq }, sl = measureLines(album.subtitle, sf, fw, 2);
       y += 4 * cq;
-      ops.push(linesOp(sl, sf, fx, y, { color: ink.ink2, lineH: 1.25 }));
+      ops.push(linesOp(sl, sf, ax, y, { align: tal, color: ink.ink2, lineH: 1.25 }));
       y += blockH(sl, sf, 1.25);
     }
-    const datesY = top + H - pad.b - datesF.size, ry = datesY - 4 * cq;
-    ops.push({ t: 'line', x1: fx, x2: fx + 14 * cq, y1: ry, y2: ry, color: ink.muted, width: 0.3 });
-    if (dates) ops.push(linesOp([dates], datesF, fx, datesY, { color: ink.ink2 }));
+    const datesY = top + H - pad.b - datesF.size, ry = dates ? datesY - 4 * cq : top + H - pad.b;
+    ops.push(rule(ry));
+    if (dates) ops.push(linesOp([dates], datesF, ax, datesY, { align: tal, color: ink.ink2 }));
     const areaY = y + 8 * cq, areaH = ry - 7 * cq - areaY;
-    if (hasPhoto && areaH > 10) { const iw = fw * 0.86; ops.push({ t: 'img', pid: album.coverPhotoId, mode: 'cover', x: fx + (fw - iw) / 2, y: areaY, w: iw, h: areaH }); }
+    if (hasPhoto && areaH > 10) { const iw = fw * 0.86; ops.push(coverImg(fx + (fw - iw) / 2, areaY, iw, areaH)); }
     else if (art && areaH > 10) { const size = Math.min(fw * 0.7, areaH * 0.95); ops.push({ t: 'art', name: art, x: fx + (fw - size) / 2, y: areaY + (areaH - size) / 2, size, color: ink.ink }); }
   } else {
     const eyebrowF = { family: 'sans', weight: 500, size: 3.0 * cq, letter: 0.65 * cq, caps: true };
-    const titleF = { family: 'title', size: (hasPhoto || art ? 10.5 : 12.5) * cq, caps: PF.upper };
-    ops.push(linesOp(measureLines(album.subtitle || 'Caderno de viagem', eyebrowF, fw, 1), eyebrowF, fx, top + pad.t, { color: ink.ink2 }));
+    const titleF = { family: 'title', size: (hasPhoto || art ? 10.5 : 12.5) * cq * tk, caps: PF.upper };
+    if (album.subtitle) ops.push(linesOp(measureLines(album.subtitle, eyebrowF, fw, 1), eyebrowF, ax, top + pad.t, { align: tal, color: ink.ink2 }));
     const titleL = measureLines(album.title || 'Sem título', titleF, fw, hasPhoto || art ? 2 : 4);
-    const titleH = blockH(titleL, titleF, 1.04);
-    const bottomY = top + H - pad.b - (titleH + 9 * cq + datesF.size);
-    ops.push(linesOp(titleL, titleF, fx, bottomY, { color: ink.ink, lineH: 1.04 }));
+    const titleH = blockH(titleL, titleF, 1.04), dH = dates ? 4 * cq + datesF.size : 0;
+    const bottomY = top + H - pad.b - (titleH + 5 * cq + dH);
+    ops.push(linesOp(titleL, titleF, ax, bottomY, { align: tal, color: ink.ink, lineH: 1.04 }));
     const ry = bottomY + titleH + 5 * cq;
-    ops.push({ t: 'line', x1: fx, x2: fx + 14 * cq, y1: ry, y2: ry, color: ink.muted, width: 0.3 });
-    if (dates) ops.push(linesOp([dates], datesF, fx, ry + 4 * cq, { color: ink.ink2 }));
-    const areaY = top + pad.t + eyebrowF.size + 7 * cq, areaH = bottomY - 6 * cq - areaY;
-    if (hasPhoto && areaH > 10) ops.push({ t: 'img', pid: album.coverPhotoId, mode: 'cover', x: fx, y: areaY, w: fw, h: areaH });
+    ops.push(rule(ry));
+    if (dates) ops.push(linesOp([dates], datesF, ax, ry + 4 * cq, { align: tal, color: ink.ink2 }));
+    const areaY = top + pad.t + (album.subtitle ? eyebrowF.size + 7 * cq : 0), areaH = bottomY - 6 * cq - areaY;
+    if (hasPhoto && areaH > 10) ops.push(coverImg(fx, areaY, fw, areaH));
     else if (art && areaH > 10) { const size = Math.min(fw * 0.8, areaH * 0.95); ops.push({ t: 'art', name: art, x: fx + (fw - size) / 2, y: areaY + (areaH - size) / 2, size, color: ink.ink }); }
   }
   // Lombada
@@ -3743,10 +4403,14 @@ async function paintOps(canvas, ops, wMm, hMm, k, kind) {
       try { bmp = await createImageBitmap(await getBlob(op.pid, kind)); }
       catch (_) { ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(dx, dy, dw, dh); continue; }
       if (op.mode === 'cover') {
-        const sc = Math.max(dw / bmp.width, dh / bmp.height), sw = dw / sc, sh = dh / sc;
-        const ph = state.photos.get(op.pid);                  // enquadramento escolhido (centro por omissão)
-        const { fx, fy } = focusOf(ph);
-        ctx.drawImage(bmp, (bmp.width - sw) * fx, (bmp.height - sh) * fy, sw, sh, dx, dy, dw, dh);
+        const ph = state.photos.get(op.pid);                  // enquadramento e zoom escolhidos (centro, a preencher, por omissão)
+        const { fx, fy } = op.focus || focusOf(ph);
+        const z = op.z !== undefined ? clampZoom(op.z) : zoomOf(ph);
+        const C = Math.max(dw / bmp.width, dh / bmp.height), c0 = Math.min(dw / bmp.width, dh / bmp.height);
+        const sc = z ? C * zoomScale(z, C / c0) : C, iw = bmp.width * sc, ih = bmp.height * sc;
+        ctx.save(); ctx.beginPath(); ctx.rect(dx, dy, dw, dh); ctx.clip();
+        ctx.drawImage(bmp, dx + (dw - iw) * fx, dy + (dh - ih) * fy, iw, ih);
+        ctx.restore();
       } else ctx.drawImage(bmp, dx, dy, dw, dh);
       bmp.close();
     } else if (op.t === 'lines') {
@@ -3783,7 +4447,12 @@ function dpiReport(opsList, photos) {
     if (op.t !== 'img') continue;
     const p = photos.get(op.pid);
     if (!p || !p.w || !p.h) continue;
-    const dpi = op.mode === 'cover' ? 25.4 / Math.max(op.w / p.w, op.h / p.h) : p.w / (op.w / 25.4);
+    let mmPx = op.mode === 'cover' ? Math.max(op.w / p.w, op.h / p.h) : op.w / p.w;
+    if (op.mode === 'cover') {
+      const z = op.z !== undefined ? clampZoom(op.z) : zoomOf(p), A = op.w / op.h, r = p.w / p.h;
+      if (z) mmPx *= zoomScale(z, Math.max(A / r, r / A));
+    }
+    const dpi = 25.4 / mmPx;
     worst.set(op.pid, Math.min(worst.has(op.pid) ? worst.get(op.pid) : Infinity, dpi));
   }
   const v = [...worst.values()];
@@ -3845,12 +4514,12 @@ function layoutSpread(pg, spec) {
   if (!p) return { ops, w, h: hh };
   ops.push({ t: 'img', pid: p.id, mode: 'cover', x: 0, y: 0, w, h: hh });
   if (p.caption || p.date) {                               // legenda no canto inferior da página da direita
-    const F = printFonts(s);
-    const x = b + W + 0.09 * S, maxW = Math.min(W - 0.16 * S, 110 * s);
+    const F = printFonts(s), r = drawnRect(p, 0, 0, w, hh);
+    const x = Math.max(b + W + 0.09 * S, r.x + 0.04 * S), maxW = Math.min(W - 0.16 * S, 110 * s);
     const lines = p.caption ? measureLines(p.caption, F.cap, maxW, 2) : [];
     const hL = blockH(lines, F.cap, 1.32), dGap = lines.length && p.date ? 1.8 * s : 0;
-    const y = b + H - 0.07 * S - (hL + (p.date ? dGap + F.date.size : 0));
-    ops.push({ t: 'grad', x: 0, y: y - 22 * s, w, h: hh - (y - 22 * s) });
+    const y = Math.min(b + H, r.y + r.h) - 0.07 * S - (hL + (p.date ? dGap + F.date.size : 0)), gy = Math.max(r.y, y - 22 * s);
+    ops.push({ t: 'grad', x: r.x, y: gy, w: r.w, h: r.y + r.h - gy });
     if (lines.length) ops.push(linesOp(lines, F.cap, x, y, { color: 'rgba(255,255,255,0.95)', lineH: 1.32 }));
     if (p.date) ops.push(linesOp([fmtDate(p.date)], F.date, x, y + hL + dGap, { color: 'rgba(255,255,255,0.8)' }));
   }
@@ -3877,7 +4546,7 @@ function printSpec(album, { preview = false, cover = false } = {}) {
   const pr = album.print;
   return {
     fmt: FORMATS[album.format], b: preview ? 0 : (cover ? pr.coverBleed : pr.bleed), spine: pr.spine, binding: pr.binding,
-    pageStyle: album.pageStyle === 'bleed' ? 'bleed' : 'classic',
+    pageStyle: album.pageStyle === 'bleed' ? 'bleed' : 'classic', pageNumbers: album.pageNumbers !== false,
     photos: album.showDates === false ? datelessPhotos() : state.photos, paperBg: pr.paper === 'cream' ? PAPER : '#ffffff'
   };
 }
@@ -3931,6 +4600,8 @@ async function printDialog() {
     const bname = BINDINGS[pr.binding].name.toLowerCase();
     const lines = [`Miolo: ${plan.total} páginas · ${fmt.name} · ${bname} · ${pr.dpi} dpi`];
     if (plan.pad) lines.push(`Vão entrar ${plural(plan.pad, 'página', 'páginas')} em branco no fim (mínimo ${PRINT_MIN_PAGES}, número par). Podes acrescentar páginas em “Páginas”.`);
+    const empty = plan.pages.filter(p => p.type !== 'text' && !p.ids.length).length;
+    if (empty) lines.push(`⚠ ${plural(empty, 'página de fotografias está', 'páginas de fotografias estão')} sem fotografia e ${empty === 1 ? 'sai' : 'saem'} em branco. Em “Páginas”, escolhe a fotografia ou apaga a página.`);
     if (plan.demoted) lines.push(`⚠ ${plural(plan.demoted, 'fotografia em página dupla começa', 'fotografias em página dupla começam')} numa página da direita e ${plan.demoted === 1 ? 'vai' : 'vão'} sair numa só página. Em “Páginas”, acrescenta ou retira uma página antes.`);
     if (plan.spreads && pr.binding !== 'layflat') lines.push(`Com a encadernação ${bname}, o centro das fotografias em página dupla fica na dobra do livro.`);
     if (rep.low) lines.push(`⚠ ${plural(rep.low, 'fotografia tem', 'fotografias têm')} resolução baixa para este tamanho (menos de 150 dpi). Escolhe um layout mais pequeno para ${rep.low === 1 ? 'ela' : 'elas'}.`);
@@ -4371,7 +5042,7 @@ function albumMenu() {
   if (!a) return;
   actionSheet(a.title, [
     { label: 'Adicionar fotografias', hint: 'Da galeria · comprimidas e sem metadados', icon: 'image', now: pickPhotos },
-    { label: 'Capa e contracapa', hint: 'Título, cor, estilo da capa e das páginas, formato', icon: 'edit', run: () => editAlbum(state.album) },
+    { label: 'Capa e contracapa', hint: 'Título, fotografia da capa, letras, páginas e contracapa', icon: 'edit', run: () => editAlbum(state.album) },
     { label: 'Páginas', hint: 'Páginas duplas, layouts, frases, texto e fundos', icon: 'layout', run: organize },
     { label: 'Legendas', hint: 'Escrever legendas só nas fotografias que escolheres', icon: 'edit', run: captionsEditor, disabled: !state.album.photoIds.length },
     { label: 'Ver livro em 3D', hint: 'Folhear o livro como vai ficar impresso', icon: 'book', run: openBook, disabled: !state.pages.length },
@@ -4610,7 +5281,7 @@ function init() {
   $('#lk-form').addEventListener('submit', onUnlockSubmit);
   $('#lk-forgot').addEventListener('click', forgotPassword);
   let hiddenAt = 0, pickingFiles = false;
-  for (const sel of ['#file-photos', '#file-album', '#file-replace', '#file-auto']) $(sel).addEventListener('click', () => { pickingFiles = true; });
+  for (const sel of ['#file-photos', '#file-album', '#file-pick', '#file-auto']) $(sel).addEventListener('click', () => { pickingFiles = true; });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
     const away = hiddenAt ? Date.now() - hiddenAt : 0, picking = pickingFiles;
@@ -4625,7 +5296,15 @@ function init() {
   $('#ub-go').addEventListener('click', applyUpdate);
   $('#ub-later').addEventListener('click', hideUpdateBar);
   $('#info-update-btn').addEventListener('click', () => checkForUpdate({ manual: true }));
-  $('#file-replace').addEventListener('change', e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; const pid = state.replaceTarget; if (pid && f) replaceWithFile(pid, f); else state.replaceTarget = null; });
+  $('#file-pick').addEventListener('change', e => {
+    const files = Array.from(e.target.files || []), t = state.pickTarget;
+    e.target.value = ''; state.pickTarget = null;
+    if (t && files.length) Promise.resolve(t.done(files)).catch(err => { Busy.hide(); notify('Não foi possível usar esta fotografia', explain(err, 'O Chrome não conseguiu abrir este ficheiro (por exemplo, fotografias HEIC).')); });
+  });
+  $('#file-pick').addEventListener('cancel', () => { state.pickTarget = null; });
+  $('#busy').addEventListener('cancel', e => e.preventDefault());           // o botão "voltar" não fecha o aviso de trabalho
+  let zoomTimer = 0;
+  window.addEventListener('resize', () => { clearTimeout(zoomTimer); zoomTimer = setTimeout(() => document.querySelectorAll('img.zm[data-z]').forEach(fitZoom), 150); });
 
   const track = $('#track');
   let raf = 0;

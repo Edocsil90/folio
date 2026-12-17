@@ -7,16 +7,19 @@
 ## O que faz
 
 - **Álbum automático:** escolhes o estilo e as fotografias, e o Folio monta o álbum sozinho (título pelas datas, capa, contracapa e páginas pela ordem das fotografias). No fim abre o livro em 3D.
-- **Álbuns** com capa personalizável: título, subtítulo, datas, cor, fotografia ou ilustração, em estilo **clássico** ou com **título grande**.
-- **Contracapa** com texto e até 4 fotografias.
+- **Álbuns** com capa personalizável: título, subtítulo, datas, cor, fotografia ou ilustração, em estilo **clássico** ou com **título grande**. O título pode ficar à esquerda, ao centro ou à direita, em três tamanhos, e as datas aparecem completas, só com o mês e o ano, só com o ano, ou não aparecem.
+- **Fotografia da capa** do álbum ou diretamente da galeria (só para a capa), com posição e zoom à escolha.
+- **Contracapa** com texto e até 4 fotografias, do álbum ou da galeria.
 - **Importação da galeria** de várias fotografias de uma vez, com compressão automática.
-- **Layouts de página:** Destaque, Inteira, Duas fotos, Grelha, Página dupla, Frase e foto, e Texto, com cor de fundo à escolha.
+- **Layouts de página:** Destaque, Inteira, Duas fotos, Grelha, Página dupla, Frase e foto, e Texto, com cor de fundo à escolha. Cada página guarda as suas fotografias: escolhes quais vão para cada página (do álbum ou da galeria) e, ao mover uma página, as fotografias vão com ela.
+- **Guardar automático:** tudo o que mudas fica guardado logo, sem botão Guardar.
 - **Páginas com margens ou de ponta a ponta:** no estilo ponta a ponta, as fotografias ocupam a página toda, até ao corte.
-- **Letras:** seis tipos de letra (Clássica, Garamond, Editorial, Moderna, Cartaz e Manuscrita) e três tamanhos de texto, por álbum. As letras vêm com a app, por isso o PDF sai igual em qualquer aparelho.
-- **Enquadramento:** em cada fotografia escolhes o ponto que tem de ficar à vista quando a página a corta. Nas fotografias altas (telemóvel na vertical, 16:9, 20:9) o corte automático fica um pouco acima do centro.
+- **Letras:** nove tipos de letra (Clássica, Garamond, Editorial, Moderna, Cartaz, Manuscrita, Elegante, Minimal e Caligrafia) e três tamanhos de texto, por álbum. As letras vêm com a app, por isso o PDF sai igual em qualquer aparelho.
+- **Enquadramento e zoom:** em cada fotografia escolhes o ponto que tem de ficar à vista quando a página a corta, e podes aproximar ou afastar. Afastar mostra mais da fotografia, mesmo que apareçam margens numa página de ponta a ponta (a app avisa). Nas fotografias altas (telemóvel na vertical, 16:9, 20:9) o corte automático fica um pouco acima do centro.
 - **Legendas:** um ecrã para escrever legendas só nas fotografias que escolheres, e mostrar ou esconder as datas.
-- **Páginas de texto** com antetítulo, título, texto e ilustrações originais.
-- **Organizador** em páginas duplas, para ver o livro como vai ficar.
+- **Páginas de texto** com antetítulo, título, texto e ilustrações originais. O texto pode ficar em 9 posições da página e ter outro tamanho.
+- **Números de página** visíveis ou escondidos.
+- **Organizador** em páginas duplas, para ver o livro como vai ficar, com a pré-visualização de cada página como sai impressa.
 - **Trocar fotografia** com outra do álbum, ou por uma nova da galeria.
 - **Livro 3D** para folhear o álbum: frente, lombada, perfil e contracapa.
 - **Imprimir para gráfica:** gera dois PDF, o miolo e a capa completa (contracapa, lombada e capa), com sangria. Formatos 20×20, 19×27, 27×19 e 27×27 cm; encadernação de abertura plana, tradicional ou capa mole.

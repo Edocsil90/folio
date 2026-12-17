@@ -17,6 +17,12 @@ gelasio-400.woff, gelasio-400i.woff — Gelasio
   Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)
 caveat-500.woff — Caveat
   Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+bodoni-500.woff — Bodoni Moda
+  Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
+outfit-300.woff — Outfit
+  Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+pinyon-400.woff — Pinyon Script
+  Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
 
 -----------------------------------------------------------------------------
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
