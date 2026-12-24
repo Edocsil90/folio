@@ -11,7 +11,7 @@
   • a página não pode enviar dados para nenhum servidor externo.
   Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jwJ817obWVSleZdsKwR09TIkC2ZnR+CdXZFWcbipLic='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1EiMr1wkR5DB8THZYg58lLjfJSgUBMUFkZ0XYT6/rmo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
   ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
@@ -582,6 +582,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
 .page-full.zo .full-cap,.bl-cell.zo .bl-cap{background:none}
 .page-full.zo .full-cap .cap-text,.bl-cell.zo .bl-cap .cap-text{color:var(--pg-ink2,var(--ink-2))}
 .page-full.zo .full-cap .cap-date,.bl-cell.zo .bl-cap .cap-date{color:var(--pg-muted,var(--muted))}
+.zp-err{margin:0 0 14px}
 /* 2.6: páginas sem fotografia */
 .slot-page{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(78vw,420px);aspect-ratio:1;border:1px dashed currentColor;border-radius:2px;color:var(--pg-muted,var(--muted));text-align:center;padding:20px}
 .slot-page .ico{width:34px;height:34px}
@@ -853,6 +854,21 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
   </form>
 </dialog>
 
+<dialog id="dlg-zpass" class="sheet" aria-labelledby="zp-title">
+  <form id="zp-form" class="sheet-body" novalidate>
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="zp-title" class="sheet-title">Proteger o ficheiro</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <p id="zp-text" class="sheet-text"></p>
+    <label class="field"><span>Palavra-passe do ficheiro</span><input id="zp-pass" class="input" type="password" autocomplete="off" autofocus></label>
+    <label class="field" id="zp-rep-f"><span>Repetir a palavra-passe</span><input id="zp-rep" class="input" type="password" autocomplete="off"></label>
+    <p id="zp-tip" class="sup-note">Usa uma frase com quatro ou mais palavras: quem apanhar o ficheiro pode tentar adivinhá-la sem limite de tentativas.</p>
+    <p id="zp-err" class="lk-err zp-err" role="alert" hidden></p>
+    <div class="sheet-actions"><button type="submit" id="zp-go" class="btn btn-ink">Proteger</button></div>
+  </form>
+</dialog>
 <dialog id="dlg-pass" class="sheet" aria-labelledby="pw-title">
   <form id="pw-form" class="sheet-body" novalidate>
     <div class="sheet-grab" aria-hidden="true"></div>
@@ -994,13 +1010,14 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
     <div class="sheet-actions col">
       <button type="button" id="ex-share" class="btn btn-ink"><svg class="ico"><use href="#i-share"/></svg>Partilhar…</button>
       <button type="button" id="ex-save" class="btn"><svg class="ico"><use href="#i-import"/></svg>Guardar no telemóvel</button>
+      <button type="button" id="ex-lock" class="btn"><svg class="ico"><use href="#i-lock"/></svg>Proteger com palavra-passe</button>
     </div>
     <ol class="steps">
       <li>O ficheiro fica na pasta <em>Transferências</em>.</li>
       <li>Envia-o ao outro telemóvel por WhatsApp (como <em>Documento</em>), Quick Share, Bluetooth ou cabo USB.</li>
       <li>No outro telemóvel: Folio → ⋯ → <em>Importar álbum</em>.</li>
     </ol>
-    <p class="note"><svg class="ico"><use href="#i-lock"/></svg>O ficheiro contém as tuas fotografias. Envia-o só a quem confias.</p>
+    <p class="note"><svg class="ico"><use href="#i-lock"/></svg><span id="ex-note"></span></p>
   </div>
 </dialog>
 
@@ -1091,7 +1108,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
 /* =====================================================================
    1. CONFIGURAÇÃO
    ===================================================================== */
-const APP_VERSION = '2.6.0';
+const APP_VERSION = '2.6.1';
 const DB_NAME = 'folio';
 const DB_VERSION = 2;                     // 2: + meta (palavra-passe)
 const FORMAT_ID = 'folio-album';
@@ -1330,7 +1347,21 @@ const DB = {
     const b = await sealBlobs(meta.id, blobs.full, blobs.thumb), m = await sealRec('photos', meta);
     return tx(['photos', 'blobs'], 'readwrite', t => { t.objectStore('blobs').put(b); t.objectStore('photos').put(m); });
   },
-  blobs: async id => openBlobs(await readTx('blobs', t => t.objectStore('blobs').get(id))),
+  rawBlobs: id => readTx('blobs', t => t.objectStore('blobs').get(id)),
+  /** Apaga fotografias sem álbum: restos de uma importação que ficou a meio (a app foi fechada). */
+  sweep: () => tx(['albums', 'photos', 'blobs'], 'readwrite', t => {
+    const keys = t.objectStore('albums').getAllKeys();
+    keys.onsuccess = () => {
+      const alive = new Set(keys.result), photos = t.objectStore('photos'), blobs = t.objectStore('blobs');
+      const cur = photos.index('albumId').openKeyCursor();
+      cur.onsuccess = () => {
+        const c = cur.result;
+        if (!c) return;
+        if (!alive.has(c.key)) { photos.delete(c.primaryKey); blobs.delete(c.primaryKey); }
+        c.continue();
+      };
+    };
+  }),
   deletePhotos: ids => tx(['photos', 'blobs'], 'readwrite', t => {
     for (const id of ids) { t.objectStore('photos').delete(id); t.objectStore('blobs').delete(id); }
   }),
@@ -1426,11 +1457,12 @@ async function sealBlobs(id, full, thumb) {
   const one = async (b, f) => new Blob([await encBytes(await b.arrayBuffer(), aad('blobs', id, f))], { type: 'application/octet-stream' });
   return { id, enc: 1, full: await one(full, 'full'), thumb: await one(thumb, 'thumb'), fullType: full.type, thumbType: thumb.type };
 }
-async function openBlobs(rec) {
-  if (!rec || !rec.enc) return rec;
+/** Decifra só uma das imagens do registo: 'full' ou 'thumb'. */
+async function openBlob(rec, kind) {
+  if (!rec.enc) return rec[kind];
   if (!Vault.key) throw new LockedError();
-  const one = async (b, f, type) => new Blob([await decBytes(await b.arrayBuffer(), aad('blobs', rec.id, f))], { type: IMG_TYPES.includes(type) ? type : 'image/jpeg' });
-  return { id: rec.id, full: await one(rec.full, 'full', rec.fullType), thumb: await one(rec.thumb, 'thumb', rec.thumbType) };
+  const type = rec[kind + 'Type'];
+  return new Blob([await decBytes(await rec[kind].arrayBuffer(), aad('blobs', rec.id, kind))], { type: IMG_TYPES.includes(type) ? type : 'image/jpeg' });
 }
 /** Volta a gravar cada registo, cifrado (toPlain = false) ou decifrado (toPlain = true).
     Só mexe nos que ainda não estão como devem: se for interrompido, retoma no próximo desbloqueio. */
@@ -1446,7 +1478,7 @@ async function recryptAll(toPlain, onProgress = () => {}) {
       const [store, id] = jobs[i];
       const raw = await get(store, id);
       if (raw && !!raw.enc === toPlain) {
-        if (store === 'blobs') { const b = await openBlobs(raw); await put(store, await sealBlobs(id, b.full, b.thumb)); }
+        if (store === 'blobs') await put(store, await sealBlobs(id, await openBlob(raw, 'full'), await openBlob(raw, 'thumb')));
         else await put(store, await sealRec(store, await openRec(store, raw)));
       }
       onProgress(i + 1, jobs.length);
@@ -1507,16 +1539,19 @@ async function unlockVault(pw) {
   return true;
 }
 
-const blobCache = new Map();   // id → { full, thumb } (referências, não bytes)
+// Sem palavra-passe, os Blobs são só referências ao disco. Decifrados, ocupam memória: por isso
+// guardam-se só as miniaturas; as fotografias inteiras são decifradas de cada vez que são precisas.
+const blobCache = new Map();   // id → { full?, thumb }
 async function getBlob(id, kind) {
-  let rec = blobCache.get(id);
-  if (!rec) {
-    rec = await DB.blobs(id);
-    if (!rec) throw new Error('Imagem em falta: ' + id);
-    blobCache.set(id, rec);
-    if (blobCache.size > 400) blobCache.delete(blobCache.keys().next().value);
-  }
-  return kind === 'thumb' ? rec.thumb : rec.full;
+  const k = kind === 'thumb' ? 'thumb' : 'full', hit = blobCache.get(id);
+  if (hit && hit[k]) return hit[k];
+  const key = Vault.key, rec = await DB.rawBlobs(id);
+  if (!rec) throw new Error('Imagem em falta: ' + id);
+  const blob = await openBlob(rec, k);
+  if (rec.enc && (k === 'full' || Vault.key !== key)) return blob;      // Vault.key mudou: bloqueou entretanto
+  blobCache.set(id, rec.enc ? { thumb: blob } : { full: rec.full, thumb: rec.thumb });
+  if (blobCache.size > 400) blobCache.delete(blobCache.keys().next().value);
+  return blob;
 }
 
 async function requestPersistence() {
@@ -1627,6 +1662,15 @@ function drawTo(canvas, source, w, ht) {
 function toJpeg(canvas, quality) {
   return new Promise((resolve, reject) => canvas.toBlob(b => (b && b.type === 'image/jpeg') ? resolve(b) : reject(new Error('Falha ao codificar JPEG')), 'image/jpeg', quality));
 }
+/** Lê só as dimensões (o navegador lê o cabeçalho, em qualquer formato), sem descodificar os píxeis. */
+async function imageDims(blob) {
+  const url = URL.createObjectURL(blob), img = new Image();
+  img.decoding = 'async';
+  try {
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error('Formato de imagem não suportado')); img.src = url; });
+    return { w: img.naturalWidth, h: img.naturalHeight };
+  } finally { img.onload = img.onerror = null; img.removeAttribute('src'); URL.revokeObjectURL(url); }
+}
 async function decodeImage(blob) {
   if (typeof createImageBitmap === 'function') {
     try {
@@ -1645,7 +1689,9 @@ async function decodeImage(blob) {
  * Redesenha a imagem num <canvas> e volta a codificá-la em JPEG.
  * O ficheiro resultante contém apenas píxeis: EXIF, GPS, XMP e afins ficam para trás.
  */
-async function processImage(blob, quality) {
+async function processImage(blob, quality, known = null) {
+  const dim = known && known.width && known.height ? { w: known.width, h: known.height } : await imageDims(blob);   // antes de gastar memória a descodificar
+  if (dim.w * dim.h > MAX_PIXELS) throw new Error('Imagem com demasiados píxeis');
   const d = await decodeImage(blob);
   try {
     if (!d.w || !d.h) throw new Error('Imagem vazia');
@@ -1670,10 +1716,10 @@ const CRC_TABLE = (() => {
   for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
   return t;
 })();
-function crc32(u8) {
-  let c = 0xFFFFFFFF;
+function crc32(u8, prev = 0) {
+  let c = ~prev;
   for (let i = 0; i < u8.length; i++) c = CRC_TABLE[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
-  return (c ^ 0xFFFFFFFF) >>> 0;
+  return ~c >>> 0;
 }
 function dosDateTime(d) {
   return {
@@ -1689,9 +1735,9 @@ async function buildZip(entries, onStep) {
   for (let i = 0; i < entries.length; i++) {
     onStep(i, entries.length);
     const blob = await entries[i].get();
-    const data = new Uint8Array(await blob.arrayBuffer());
-    const name = enc.encode(entries[i].name);
-    const crc = crc32(data), size = data.length;
+    const name = enc.encode(entries[i].name), size = blob.size;
+    let crc = 0;
+    for (let o = 0; o < size; o += 4194304) crc = crc32(new Uint8Array(await blob.slice(o, o + 4194304).arrayBuffer()), crc);   // aos bocados: nunca tudo em memória
     const lh = new DataView(new ArrayBuffer(30));
     lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
     lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true);
@@ -1782,6 +1828,114 @@ async function readZip(file) {
 }
 
 /** Validação estrita do album.json (versões 1 e 2): tipos, tamanhos, chaves permitidas e referências. */
+/* ---------- .zip protegido com palavra-passe ----------
+   Um .zip normal com dois ficheiros: "album.enc" (o .zip do álbum, cifrado) e "LEIA-ME.txt".
+   album.enc = cabeçalho de 40 bytes + blocos de 1 MB em AES-GCM de 256 bits. A chave vem da palavra-passe
+   (PBKDF2-SHA-256, sal novo em cada ficheiro). O número do bloco é o nonce e o cabeçalho, com o tamanho total,
+   é autenticado em todos os blocos: trocar, cortar ou alterar dados faz a abertura falhar.
+   Cabeçalho: "FOLIOENC" · versão (1) · 3 zeros · iterações (4) · sal (16) · tamanho (8). */
+const SEAL_NAME = 'album.enc', SEAL_HEAD = 40, SEAL_CHUNK = 1048576, SEAL_OFF = 30 + SEAL_NAME.length;
+const SEAL_MAGIC = enc8.encode('FOLIOENC');
+async function sealKey(password, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', enc8.encode(password.normalize('NFC')), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+const sealAlg = (i, head) => { const iv = new Uint8Array(12); new DataView(iv.buffer).setUint32(8, i); return { name: 'AES-GCM', iv, additionalData: head }; };
+async function sealZip(zip, password, onStep) {
+  const head = new Uint8Array(SEAL_HEAD), dv = new DataView(head.buffer), salt = rand(16);
+  head.set(SEAL_MAGIC); head[8] = 1;
+  dv.setUint32(12, KDF_ITER); head.set(salt, 16);
+  dv.setUint32(32, Math.floor(zip.size / 0x100000000)); dv.setUint32(36, zip.size >>> 0);
+  const key = await sealKey(password, salt, KDF_ITER), parts = [head], n = Math.ceil(zip.size / SEAL_CHUNK);
+  for (let i = 0; i < n; i++) {
+    onStep(i, n);
+    parts.push(new Blob([await crypto.subtle.encrypt(sealAlg(i, head), key, await zip.slice(i * SEAL_CHUNK, (i + 1) * SEAL_CHUNK).arrayBuffer())]));
+  }
+  const readme = 'Este álbum do Folio está protegido com palavra-passe.\r\n\r\nPara o abrir: https://edocsil90.github.io/folio/ > menu > Importar álbum (versão 2.6.1 ou mais recente).\r\nEscolhe este ficheiro .zip tal como está, sem o extrair, e escreve a palavra-passe que te deram.\r\n';
+  return buildZip([{ name: SEAL_NAME, get: async () => new Blob(parts) }, { name: 'LEIA-ME.txt', get: async () => new Blob([readme]) }], () => {});
+}
+/** Se o ficheiro for um .zip protegido, devolve o que é preciso para o abrir; se não, null. */
+async function sealedInfo(file) {
+  const h0 = new Uint8Array(await file.slice(0, SEAL_OFF + SEAL_HEAD).arrayBuffer());
+  if (h0.length < SEAL_OFF + SEAL_HEAD) return null;
+  const lh = new DataView(h0.buffer);
+  if (lh.getUint32(0, true) !== 0x04034b50 || lh.getUint16(26, true) !== SEAL_NAME.length || !enc8.encode(SEAL_NAME).every((b, i) => h0[30 + i] === b)) return null;
+  const bad = () => new UserError('O ficheiro protegido está danificado ou foi alterado. Pede para o enviarem outra vez.');
+  const head = h0.slice(SEAL_OFF), dv = new DataView(head.buffer), len = lh.getUint32(18, true);
+  if (file.size > MAX_IMPORT_BYTES) throw new UserError('O ficheiro é demasiado grande para importar.');
+  if (lh.getUint16(8, true) !== 0 || lh.getUint16(28, true) !== 0 || !SEAL_MAGIC.every((b, i) => head[i] === b)) throw bad();
+  if (head[8] !== 1) throw new UserError('Este ficheiro foi protegido por uma versão mais recente do Folio. Atualiza a app.');
+  const iter = dv.getUint32(12), size = dv.getUint32(32) * 0x100000000 + dv.getUint32(36);
+  if (iter < 100000 || iter > 2000000 || size < 22 || size > MAX_IMPORT_BYTES) throw bad();
+  if (len !== SEAL_HEAD + size + 16 * Math.ceil(size / SEAL_CHUNK) || SEAL_OFF + len > file.size) throw bad();
+  return { file, head, iter, size, salt: head.slice(16, 32) };
+}
+/** Abre o .zip protegido. Devolve um "ficheiro" que decifra só os blocos pedidos, ou null se a palavra-passe não servir. */
+async function openSealed(info, password) {
+  const key = await sealKey(password, info.salt, info.iter), recent = new Map(), at = SEAL_OFF + SEAL_HEAD;
+  const chunk = async i => {
+    let u = recent.get(i);
+    if (!u) {
+      const from = at + i * (SEAL_CHUNK + 16), len = Math.min(SEAL_CHUNK, info.size - i * SEAL_CHUNK) + 16;
+      u = new Uint8Array(await crypto.subtle.decrypt(sealAlg(i, info.head), key, await info.file.slice(from, from + len).arrayBuffer()));
+      recent.set(i, u);
+      if (recent.size > 2) recent.delete(recent.keys().next().value);
+    }
+    return u;
+  };
+  try { await chunk(0); } catch (_) { return null; }
+  return {
+    size: info.size,
+    slice: (a, b = info.size) => ({
+      async arrayBuffer() {
+        const end = Math.min(b, info.size), start = Math.min(a, end), out = new Uint8Array(end - start);
+        for (let p = start; p < end;) {
+          const i = Math.floor(p / SEAL_CHUNK);
+          let u;
+          try { u = await chunk(i); } catch (_) { throw new UserError('O ficheiro protegido está danificado ou foi alterado. Pede para o enviarem outra vez.'); }
+          const part = u.subarray(p - i * SEAL_CHUNK, end - i * SEAL_CHUNK);
+          out.set(part, p - start); p += part.length;
+        }
+        return out.buffer;
+      }
+    })
+  };
+}
+/** Pede a palavra-passe de um .zip. Com `info`, abre-o; sem `info`, escolhe-se uma nova. Devolve null se cancelar. */
+async function zipPassword(info = null) {
+  const d = $('#dlg-zpass'), pw = $('#zp-pass'), rep = $('#zp-rep'), err = $('#zp-err'), go = $('#zp-go');
+  if (d.open) return null;
+  $('#zp-title').textContent = info ? 'Álbum protegido' : 'Proteger o ficheiro';
+  $('#zp-text').textContent = info ? 'Este ficheiro está cifrado. Escreve a palavra-passe que te deram.'
+    : 'O ficheiro fica cifrado: só o abre no Folio quem souber esta palavra-passe. Não tem de ser igual à da app.';
+  $('#zp-rep-f').hidden = $('#zp-tip').hidden = !!info;
+  const label = info ? 'Abrir' : 'Proteger';
+  go.textContent = label; go.disabled = false;
+  pw.value = rep.value = ''; err.hidden = true;
+  const fail = m => { err.textContent = m; err.hidden = false; };
+  let out = null, busy = false;
+  $('#zp-form').onsubmit = async e => {
+    e.preventDefault();
+    if (busy) return;
+    err.hidden = true;
+    if (!info) {
+      if ([...pw.value].length < PW_MIN) { fail(`Usa pelo menos ${PW_MIN} caracteres.`); return; }
+      if (pw.value !== rep.value) { fail('As duas palavras-passe não são iguais.'); return; }
+      out = pw.value; d.close('ok'); return;
+    }
+    if (!pw.value) { fail('Escreve a palavra-passe.'); return; }
+    busy = go.disabled = true; go.textContent = 'A abrir…';
+    const src = await openSealed(info, pw.value).catch(() => null);
+    busy = go.disabled = false; go.textContent = label;
+    if (!d.open) return;
+    if (!src) { fail('Palavra-passe errada, ou ficheiro danificado.'); pw.select(); return; }
+    out = src; d.close('ok');
+  };
+  const r = await openSheet(d);
+  pw.value = rep.value = ''; $('#zp-form').onsubmit = null;
+  return r === 'ok' ? out : null;
+}
+
 function validateManifest(raw, entries) {
   const bad = m => { throw new UserError(m || 'O ficheiro album.json tem uma estrutura inválida.'); };
   const isPlain = v => v !== null && typeof v === 'object' && Object.getPrototypeOf(v) === Object.prototype;
@@ -3832,8 +3986,7 @@ async function ingestFile(file, albumId) {
   if (file.size === 0 || file.size > MAX_INPUT_BYTES) throw new Error('Tamanho inválido');
   const head = new Uint8Array(await file.slice(0, 256 * 1024).arrayBuffer());
   const info = jpegInfo(head);   // null se não for JPEG
-  if (info && info.width * info.height > MAX_PIXELS) throw new Error('Demasiados píxeis');
-  const out = await processImage(file, JPEG_QUALITY);
+  const out = await processImage(file, JPEG_QUALITY, info);
   let date = info ? info.date : null, ts = info ? info.ts : null;
   // Sem EXIF: usa a data do ficheiro, exceto se for "agora" (cópia feita pelo seletor de fotos).
   if (!date && file.lastModified && Date.now() - file.lastModified > 5 * 60e3) { date = isoDay(new Date(file.lastModified)); ts = file.lastModified; }
@@ -3913,39 +4066,76 @@ async function exportAlbum(album) {
   }
 }
 async function showExport(blob, filename) {
-  const d = $('#dlg-export');
-  const file = new File([blob], filename, { type: 'application/zip' });
-  $('#ex-name').textContent = filename;
-  $('#ex-size').textContent = formatBytes(file.size);
-  let canShare = false;
-  try { canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
-  $('#ex-share').hidden = !canShare;
-  $('#ex-save').className = canShare ? 'btn' : 'btn btn-ink';
-  const url = URL.createObjectURL(file);
+  const d = $('#dlg-export'), urls = [];
+  let file = null;
+  const use = (b, name, locked) => {
+    file = new File([b], name, { type: 'application/zip' });
+    urls.push(URL.createObjectURL(file));
+    $('#ex-name').textContent = name;
+    $('#ex-size').textContent = formatBytes(file.size);
+    let canShare = false;
+    try { canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (_) {}
+    $('#ex-share').hidden = !canShare;
+    $('#ex-save').className = canShare ? 'btn' : 'btn btn-ink';
+    $('#ex-lock').hidden = locked;
+    $('#ex-note').textContent = locked ? 'Protegido com palavra-passe. Diz a palavra-passe por outro meio, não na mesma mensagem. Se a perderes, este ficheiro não se abre.'
+      : 'Este ficheiro não está cifrado: quem o tiver consegue ver as fotografias.';
+  };
+  use(blob, filename, false);
+  $('#ex-lock').onclick = async () => {
+    const pw = await zipPassword();
+    if (!pw) return;
+    Busy.show('A proteger o ficheiro', { cancellable: true });
+    await wakeLock(true);
+    try {
+      const sealed = await sealZip(blob, pw, (i, n) => { if (Busy.cancelled) throw new CancelError(); Busy.progress(i, n, 'A cifrar as fotografias'); });
+      Busy.hide();
+      use(sealed, filename.replace(/\.zip$/, '-protegido.zip'), true);
+    } catch (e) {
+      Busy.hide();
+      if (!(e instanceof CancelError)) notify('Não foi possível proteger o ficheiro', explain(e, 'Ocorreu um erro ao cifrar. O ficheiro sem palavra-passe continua disponível.'));
+    }
+  };
   $('#ex-save').onclick = () => {
-    const a = h('a', { href: url, download: filename, rel: 'noopener' });
+    const a = h('a', { href: urls[urls.length - 1], download: file.name, rel: 'noopener' });
     document.body.append(a); a.click(); a.remove();
     d.close('saved');
   };
   $('#ex-share').onclick = async () => {
-    try { await navigator.share({ files: [file], title: filename }); d.close('shared'); }
+    try { await navigator.share({ files: [file], title: file.name }); d.close('shared'); }
     catch (e) { if (e && e.name !== 'AbortError') toast('Não foi possível partilhar. Usa “Guardar no telemóvel”.'); }
   };
   const r = await openSheet(d);
-  setTimeout(() => URL.revokeObjectURL(url), 120000);
+  setTimeout(() => urls.forEach(u => URL.revokeObjectURL(u)), 120000);
   if (r === 'saved') toast('A guardar em Transferências…', 4200);
 }
 
+/** Trinco partilhado entre separadores: enquanto houver uma importação a decorrer, não se limpa nada. */
+function importLock() {
+  if (!navigator.locks) return Promise.resolve(() => {});
+  return new Promise(resolve => {
+    navigator.locks.request('folio-import', { mode: 'shared' }, () => new Promise(release => resolve(release))).catch(() => resolve(() => {}));
+  });
+}
+function sweepLeftovers() {
+  if (!navigator.locks) return;
+  navigator.locks.request('folio-import', { ifAvailable: true }, async lock => { if (lock) await DB.sweep(); }).catch(e => console.warn('Limpeza:', e));
+}
 async function importAlbumFile(file) {
   if (!file) return;
   if (!/\.zip$/i.test(file.name || '') && !/zip/i.test(file.type || '')) {
     notify('Ficheiro não suportado', 'Escolhe o ficheiro .zip criado com “Exportar álbum para partilha”.');
     return;
   }
+  let src = file;
+  try {
+    const sealed = await sealedInfo(file);
+    if (sealed) { src = await zipPassword(sealed); if (!src) return; }
+  } catch (e) { notify('Importação recusada', explain(e, 'Não foi possível ler o ficheiro.')); return; }
   Busy.show('A verificar o ficheiro');
   let zip, data;
   try {
-    zip = await readZip(file);
+    zip = await readZip(src);
     if (!zip.entries.has('album.json')) throw new UserError('O pacote não contém album.json — não é um álbum do Folio.');
     let raw;
     try { raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(await zip.bytes('album.json'))); }
@@ -3971,6 +4161,7 @@ async function importAlbumFile(file) {
   Busy.show('A importar o álbum', { cancellable: true });
   await wakeLock(true);
   const albumId = newId(), written = [], metas = [];
+  const release = await importLock();
   try {
     for (let i = 0; i < data.photos.length; i++) {
       if (Busy.cancelled) throw new CancelError();
@@ -3981,7 +4172,7 @@ async function importAlbumFile(file) {
       if (!info) throw new UserError(`${ph.file} não é uma imagem JPEG válida.`);
       if (!info.width || !info.height || info.width > MAX_IMPORT_DIM || info.height > MAX_IMPORT_DIM) throw new UserError(`${ph.file} tem dimensões inválidas.`);
       let out;
-      try { out = await processImage(new Blob([bytes], { type: 'image/jpeg' }), REIMPORT_QUALITY); }
+      try { out = await processImage(new Blob([bytes], { type: 'image/jpeg' }), REIMPORT_QUALITY, info); }
       catch (_) { throw new UserError(`${ph.file} não pôde ser descodificada.`); }
       const meta = { id: newId(), albumId, w: out.w, h: out.h, caption: ph.caption, date: ph.date, ts: ph.ts, addedAt: Date.now() + i, bytes: out.full.size };
       if (ph.fx !== null) meta.fx = ph.fx;
@@ -4019,7 +4210,7 @@ async function importAlbumFile(file) {
     Busy.hide();
     if (e instanceof CancelError) toast('Importação cancelada. Nada foi guardado.');
     else notify('Importação interrompida', explain(e, 'Ocorreu um erro ao importar. Nada foi guardado.'));
-  }
+  } finally { release(); }
 }
 
 /* =====================================================================
@@ -5334,7 +5525,7 @@ function init() {
 
   history.replaceState({ view: 'library', sheets: [] }, '');
   registerServiceWorker();
-  loadVault().then(() => { if (Vault.enabled) showLockScreen(); else showLibrary(); });
+  loadVault().then(() => { if (Vault.enabled) showLockScreen(); else showLibrary(); sweepLeftovers(); });
 }
 
 init();

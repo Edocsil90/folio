@@ -23,7 +23,7 @@
 - **Trocar fotografia** com outra do álbum, ou por uma nova da galeria.
 - **Livro 3D** para folhear o álbum: frente, lombada, perfil e contracapa.
 - **Imprimir para gráfica:** gera dois PDF, o miolo e a capa completa (contracapa, lombada e capa), com sangria. Formatos 20×20, 19×27, 27×19 e 27×27 cm; encadernação de abertura plana, tradicional ou capa mole.
-- **Partilha entre telemóveis** num único ficheiro `.zip`, sem passar por nenhuma nuvem.
+- **Partilha entre telemóveis** num único ficheiro `.zip`, sem passar por nenhuma nuvem. O ficheiro pode ser **protegido com palavra-passe** (opcional).
 - **Palavra-passe (opcional):** cifra os álbuns, as legendas e as fotografias neste aparelho. A app bloqueia-se sozinha ao fim de 5 minutos em segundo plano, e há também **Bloquear agora** no menu.
 - **Funciona sem internet** depois da primeira visita.
 - **Aviso de atualização:** quando há uma versão nova, aparece “Há uma versão nova do Folio” com o botão **Atualizar**. Também podes procurar em **Privacidade e armazenamento → Procurar atualizações**.
@@ -39,7 +39,9 @@ As fotografias guardam a proporção original (4:3, 16:9, 20:9…). São reduzid
 - A app não tem contas, publicidade, estatísticas nem cookies.
 - Os álbuns ficam no navegador onde foram criados. Num **computador partilhado**, quem usar o mesmo navegador na mesma conta do computador consegue abri-los, a não ser que ligues a palavra-passe em **Privacidade e armazenamento**. Com ela, os álbuns ficam cifrados; sem ela, não há forma de os recuperar.
 
-Para levar um álbum para outro telemóvel, usa **Exportar álbum para partilha** e envia o ficheiro como quiseres (cabo, Bluetooth, Quick Share…).
+Para levar um álbum para outro telemóvel, usa **Exportar álbum para partilha** e envia o ficheiro como quiseres (cabo, Bluetooth, Quick Share…). Sem palavra-passe, quem tiver o `.zip` consegue ver as fotografias; com **Proteger com palavra-passe**, só o abre no Folio (2.6.1 ou mais recente) quem a souber. Se a perderes, esse ficheiro não se abre.
+
+A cifra impede de ler, não de apagar: guarda uma cópia dos originais e dos álbuns exportados num disco que fique desligado.
 
 ## Instalar no Android
 
@@ -63,6 +65,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 - **Content Security Policy** restritiva: só recursos do próprio site, `data:` e `blob:` para imagens. O script é autorizado por hash e os Trusted Types estão ativos.
 - **Sem `innerHTML`** com dados do utilizador ou de ficheiros importados: o texto entra sempre com `textContent` e os elementos são criados com `document.createElement`.
 - **Cifra opcional:** AES-GCM de 256 bits com WebCrypto. A chave dos dados é aleatória e fica protegida por uma chave derivada da palavra-passe (PBKDF2-SHA-256, 600 000 iterações). A palavra-passe nunca é guardada e a chave só existe em memória enquanto a app está desbloqueada.
+- **`.zip` protegido:** AES-GCM de 256 bits por blocos, com chave derivada da palavra-passe do ficheiro (PBKDF2-SHA-256, 600 000 iterações, sal novo em cada ficheiro). Qualquer alteração, corte ou troca de blocos impede a abertura.
 - **Importação validada:** estrutura do `.zip`, nomes dos ficheiros, tamanhos, CRC e todos os campos do `album.json` são verificados antes de guardar.
 
 ## Ficheiros
@@ -70,7 +73,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 | Ficheiro | Para que serve |
 | --- | --- |
 | `index.html` | A app inteira (HTML, CSS e JavaScript) |
-| `sw.js` | Service worker: guarda a app para funcionar sem internet |
+| `sw.js` | Service worker: guarda só os ficheiros da app, para funcionar sem internet |
 | `manifest.json` | Nome, ícones e cores da app instalada |
 | `icon-*.png` | Ícones da app |
 | `fonts/` | Tipos de letra (WOFF, licença SIL Open Font License — ver `fonts/OFL.txt`) |
@@ -78,7 +81,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 ## Publicar uma nova versão
 
 1. Substitui os ficheiros alterados neste repositório.
-2. Em `sw.js`, muda o número em `VERSION` (por exemplo `folio-v2.2.0` → `folio-v2.2.1`) e, no `index.html`, o `APP_VERSION`. Sem a mudança no `sw.js`, os telemóveis não descarregam a versão nova.
+2. Em `sw.js`, muda o número em `VERSION` (por exemplo `folio-v2.2.0` → `folio-v2.2.1`) e, no `index.html`, o `APP_VERSION`. Os dois números têm de ser iguais: sem isso, os telemóveis ficam na versão que já têm.
 3. Se alterares o JavaScript do `index.html`, atualiza também o hash `sha256-…` em `script-src`, na `Content-Security-Policy` no topo do ficheiro. Sem isso, a app não arranca. A consola do Chrome mostra o hash correto na mensagem de erro.
 4. O bloco `<script type="application/json" id="folio-config">` (opções de apoio) pode ser editado sem mudar o hash.
 

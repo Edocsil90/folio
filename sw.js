@@ -4,11 +4,12 @@
  * Nunca interceta pedidos a outros domínios e nunca guarda fotografias:
  * as fotografias vivem só no IndexedDB do telemóvel.
  *
- * Quando publicares uma nova versão, muda o número em VERSION.
+ * Quando publicares uma nova versão, muda o número em VERSION e em APP_VERSION (index.html): têm de ser iguais.
+ * Sem isso, os telemóveis ficam na versão que já têm.
  */
 'use strict';
 
-const VERSION = 'folio-v2.6.0';
+const VERSION = 'folio-v2.6.1';
 const SHELL = [
   './',
   './index.html',
@@ -21,12 +22,19 @@ const SHELL = [
   './fonts/bodoni-500.woff', './fonts/outfit-300.woff', './fonts/pinyon-400.woff'
 ];
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
+const SHELL_URLS = new Set(SHELL.map(u => new URL(u, self.registration.scope).href));   // só isto é guardado e servido
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
     // cache: 'reload' ignora a cache HTTP para garantir ficheiros acabados de publicar
     await cache.addAll(SHELL.map(url => new Request(url, { cache: 'reload' })));
+    // Publicação ainda a meio (sw.js novo, index.html antigo): desiste e o navegador volta a tentar mais tarde
+    const html = await (await cache.match(INDEX_URL)).text();
+    if (!html.includes(`const APP_VERSION = '${VERSION.slice('folio-v'.length)}';`)) {
+      await caches.delete(VERSION);
+      throw new Error('index.html e sw.js são de versões diferentes');
+    }
     await self.skipWaiting();
   })());
 });
@@ -34,43 +42,33 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => k.startsWith('folio-') && k !== VERSION).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => /^folio-v\d+(\.\d+)*$/.test(k) && k !== VERSION).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });
 
-/** Responde logo com a cópia local e, em segundo plano, procura uma versão mais recente. */
-async function cacheFirstThenRefresh(event, key) {
+/** Serve a cópia local. Só vai à rede se faltar (por exemplo, se o navegador a tiver apagado). */
+async function fromCache(key) {
   const cache = await caches.open(VERSION);
-  const cached = await cache.match(key, { ignoreSearch: true });
-  const refresh = fetch(key, { cache: 'no-cache', credentials: 'same-origin' })
-    .then(res => {
-      if (res && res.ok && res.type === 'basic') cache.put(key, res.clone());
-      return res;
-    })
-    .catch(() => null);
-  if (cached) {
-    event.waitUntil(refresh);
-    return cached;
+  const cached = await cache.match(key);
+  if (cached) return cached;
+  try {
+    const res = await fetch(key, { cache: 'no-cache', credentials: 'same-origin' });
+    if (res.ok && res.type === 'basic') await cache.put(key, res.clone()).catch(() => {});
+    return res;
+  } catch (_) {
+    return new Response('Sem ligação à internet e sem cópia offline desta página.', {
+      status: 503,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    });
   }
-  const fresh = await refresh;
-  return fresh || new Response('Sem ligação à internet e sem cópia offline desta página.', {
-    status: 503,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-  });
 }
 
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;        // nada externo é intercetado
-  if (!url.href.startsWith(self.registration.scope)) return;
-
-  if (req.mode === 'navigate') {
-    event.respondWith(cacheFirstThenRefresh(event, INDEX_URL));
-    return;
-  }
-  url.search = '';
-  event.respondWith(cacheFirstThenRefresh(event, url.href));
+  url.search = ''; url.hash = '';
+  if (!SHELL_URLS.has(url.href)) return;                  // tudo o resto segue para a rede, sem ser guardado
+  event.respondWith(fromCache(req.mode === 'navigate' ? INDEX_URL : url.href));
 });
