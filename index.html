@@ -11,7 +11,7 @@
   • a página não pode enviar dados para nenhum servidor externo.
   Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1EiMr1wkR5DB8THZYg58lLjfJSgUBMUFkZ0XYT6/rmo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1ILkgG4qFI/Xgb8NOlHifD5OlCiGBMTIJ8K2oTQH7Ew='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
   ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
@@ -1031,7 +1031,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
     <div class="prose">
       <p><strong>As tuas fotografias nunca saem deste telemóvel.</strong> Ficam na base de dados local do navegador (IndexedDB). Não há servidor, contas, cookies nem estatísticas. A app só descarrega atualizações do seu próprio código, a partir do GitHub Pages.</p>
       <p>Cada imagem é redesenhada num <em>canvas</em> e recomprimida antes de ser guardada. Assim desaparecem todos os metadados EXIF, incluindo a localização GPS e o modelo da câmara. Só a data da fotografia é lida, para a legenda.</p>
-      <p>Para passar um álbum a outro telemóvel, usa <em>Exportar álbum para partilha</em> e envia o .zip diretamente. Quem tiver esse ficheiro vê as fotografias.</p>
+      <p>Para passar um álbum a outro telemóvel, usa <em>Exportar álbum para partilha</em> e envia o .zip diretamente. Quem tiver esse ficheiro vê as fotografias, a não ser que o protejas com palavra-passe ao exportar.</p>
       <p>Num computador partilhado, quem usar o mesmo navegador na mesma conta do computador consegue abrir estes álbuns, a não ser que estejam protegidos com palavra-passe. Com ela, ficam cifrados neste aparelho.</p>
       <p class="warn">Desinstalar a app ou limpar os dados do Chrome apaga os álbuns. Exporta uma cópia de segurança de vez em quando.</p>
     </div>
@@ -1108,7 +1108,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
 /* =====================================================================
    1. CONFIGURAÇÃO
    ===================================================================== */
-const APP_VERSION = '2.6.1';
+const APP_VERSION = '2.6.2';
 const DB_NAME = 'folio';
 const DB_VERSION = 2;                     // 2: + meta (palavra-passe)
 const FORMAT_ID = 'folio-album';

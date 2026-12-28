@@ -9,7 +9,7 @@
  */
 'use strict';
 
-const VERSION = 'folio-v2.6.1';
+const VERSION = 'folio-v2.6.2';
 const SHELL = [
   './',
   './index.html',

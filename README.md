@@ -78,6 +78,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 | `icon-*.png` | Ícones da app |
 | `fonts/` | Tipos de letra (WOFF, licença SIL Open Font License — ver `fonts/OFL.txt`) |
 | `testes/integridade.py` | Verificação antes de publicar (não faz parte da app) |
+| `testes/app.mjs` | Testes da app num Chrome real (não faz parte da app) |
 | `.github/workflows/publicar.yml` | Corre a verificação e só publica se ela passar |
 
 ## Publicar uma nova versão
@@ -86,7 +87,7 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 2. Em `sw.js`, muda o número em `VERSION` (por exemplo `folio-v2.2.0` → `folio-v2.2.1`) e, no `index.html`, o `APP_VERSION`. Os dois números têm de ser iguais: sem isso, os telemóveis ficam na versão que já têm.
 3. Se alterares o JavaScript do `index.html`, atualiza também o hash `sha256-…` em `script-src`, na `Content-Security-Policy` no topo do ficheiro. Sem isso, a app não arranca. O teste do passo 5 mostra o hash correto na mensagem de erro.
 4. O bloco `<script type="application/json" id="folio-config">` (opções de apoio) pode ser editado sem mudar o hash.
-5. O GitHub corre `testes/integridade.py` em cada alteração: versões, hash, CSP e ficheiros offline. Se algo estiver errado, não publica e o site fica na versão anterior; o motivo aparece no separador **Actions**. No computador: `python3 testes/integridade.py`.
+5. O GitHub corre `testes/integridade.py` em cada alteração: versões, hash, CSP e ficheiros offline. Depois corre `testes/app.mjs`, que experimenta a app num Chrome: metadados, exportar e importar, ficheiros adulterados, cancelar, falta de espaço, palavras-passe, atualização e uso sem internet. Se algo estiver errado, não publica e o site fica na versão anterior; o motivo aparece no separador **Actions**. No computador: `python3 testes/integridade.py` e `node testes/app.mjs` (só precisam de Python, Node e Google Chrome).
 
 Isto exige que, em **Settings → Pages → Source**, esteja escolhido **GitHub Actions**.
 
