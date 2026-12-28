@@ -1,6 +1,6 @@
-# Verifica o Folio e só o publica no GitHub Pages se a verificação passar.
-# Exige: Settings > Pages > Build and deployment > Source: GitHub Actions.
-name: Verificar e publicar
+# Checks Folio and publishes it to GitHub Pages only if the checks pass.
+# Requires: Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: Check and publish
 on:
   push:
     branches: [main]
@@ -9,27 +9,27 @@ on:
 permissions:
   contents: read
 jobs:
-  verificar:
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Juntar só os ficheiros do site
+      - name: Collect only the site files
         run: |
           mkdir _site
           cp -r index.html sw.js manifest.json icon-*.png fonts LICENSE README.md _site/
-      - name: Verificar o que vai ser publicado
-        run: python3 testes/integridade.py _site
-      - name: Testar a app no Chrome
-        run: node testes/app.mjs _site
+      - name: Check what will be published
+        run: python3 tests/integrity.py _site
+      - name: Test the app in Chrome
+        run: node tests/app.mjs _site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: _site
-  publicar:
-    needs: verificar
+  publish:
+    needs: check
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

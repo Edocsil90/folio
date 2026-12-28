@@ -1,15 +1,15 @@
 /*
- * Folio — Service Worker
- * Guarda apenas os ficheiros da própria app (HTML, manifest, ícones) para funcionar 100% offline.
- * Nunca interceta pedidos a outros domínios e nunca guarda fotografias:
- * as fotografias vivem só no IndexedDB do telemóvel.
+ * Folio: Service Worker
+ * Stores only the app's own files (HTML, manifest, icons, fonts) so that it works fully offline.
+ * It never intercepts requests to other domains and never stores photos:
+ * photos live only in the phone's IndexedDB.
  *
- * Quando publicares uma nova versão, muda o número em VERSION e em APP_VERSION (index.html): têm de ser iguais.
- * Sem isso, os telemóveis ficam na versão que já têm.
+ * When you publish a new version, change the number in VERSION and in APP_VERSION (index.html): they must match.
+ * Otherwise, phones stay on the version they already have.
  */
 'use strict';
 
-const VERSION = 'folio-v2.6.2';
+const VERSION = 'folio-v2.6.3';
 const SHELL = [
   './',
   './index.html',
@@ -22,18 +22,18 @@ const SHELL = [
   './fonts/bodoni-500.woff', './fonts/outfit-300.woff', './fonts/pinyon-400.woff'
 ];
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
-const SHELL_URLS = new Set(SHELL.map(u => new URL(u, self.registration.scope).href));   // só isto é guardado e servido
+const SHELL_URLS = new Set(SHELL.map(u => new URL(u, self.registration.scope).href));   // only these are stored and served
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(VERSION);
-    // cache: 'reload' ignora a cache HTTP para garantir ficheiros acabados de publicar
+    // cache: 'reload' bypasses the HTTP cache to make sure the files are the ones just published
     await cache.addAll(SHELL.map(url => new Request(url, { cache: 'reload' })));
-    // Publicação ainda a meio (sw.js novo, index.html antigo): desiste e o navegador volta a tentar mais tarde
+    // Publication still in progress (new sw.js, old index.html): give up, and the browser tries again later
     const html = await (await cache.match(INDEX_URL)).text();
     if (!html.includes(`const APP_VERSION = '${VERSION.slice('folio-v'.length)}';`)) {
       await caches.delete(VERSION);
-      throw new Error('index.html e sw.js são de versões diferentes');
+      throw new Error('index.html and sw.js are different versions');
     }
     await self.skipWaiting();
   })());
@@ -47,7 +47,7 @@ self.addEventListener('activate', event => {
   })());
 });
 
-/** Serve a cópia local. Só vai à rede se faltar (por exemplo, se o navegador a tiver apagado). */
+/** Serves the local copy. Only goes to the network if it is missing (for example, if the browser deleted it). */
 async function fromCache(key) {
   const cache = await caches.open(VERSION);
   const cached = await cache.match(key);
@@ -69,6 +69,6 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   url.search = ''; url.hash = '';
-  if (!SHELL_URLS.has(url.href)) return;                  // tudo o resto segue para a rede, sem ser guardado
+  if (!SHELL_URLS.has(url.href)) return;                  // everything else goes to the network and is not stored
   event.respondWith(fromCache(req.mode === 'navigate' ? INDEX_URL : url.href));
 });

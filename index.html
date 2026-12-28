@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <!--
-  Política de Segurança de Conteúdo (CSP):
-  • só corre o bloco de script principal desta página (verificado por hash SHA-256) — nada de CDNs nem scripts injetados;
-  • imagens só locais: 'self', data: e blob:;
-  • Trusted Types: qualquer tentativa de usar innerHTML/eval é bloqueada pelo próprio Chrome;
-  • a página não pode enviar dados para nenhum servidor externo.
-  Se alterares o código JavaScript principal, tens de recalcular o hash (ver instruções).
+  Content Security Policy (CSP):
+  • only this page's main script block runs (checked by its SHA-256 hash): no CDNs, no injected scripts;
+  • images are local only: 'self', data: and blob:;
+  • Trusted Types: Chrome itself blocks any attempt to use innerHTML/eval;
+  • the page cannot send data to any external server.
+  If you change the main JavaScript code, you must update the hash (see README.md).
 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1ILkgG4qFI/Xgb8NOlHifD5OlCiGBMTIJ8K2oTQH7Ew='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3ZDMsScIfxu3XXzy/koy9lP6FstXQbTU8ScOiYM6BoY='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types folio-sw">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-  ⚙️  CONFIGURAÇÃO DO APOIO — edita só os textos entre aspas.
-  • "githubSponsors": o teu link do GitHub Sponsors (https://github.com/sponsors/UTILIZADOR).
-  • "liberapay": o teu link do Liberapay (https://liberapay.com/UTILIZADOR/donate).
-  Deixa "" num link para esconder esse botão.
-  • "crypto": o endereço de cada moeda. Deixa "" para esconder essa moeda.
-  • "network" é o nome da rede mostrado a quem doa (evita envios pela rede errada).
-  Este bloco é só DADOS (JSON, nunca é executado): podes editá-lo à vontade
-  sem mexer no hash de segurança. Atenção às vírgulas e às aspas.
+  ⚙️  SUPPORT SETTINGS — edit only the text between the quotes.
+  • "githubSponsors": your GitHub Sponsors link (https://github.com/sponsors/USERNAME).
+  • "liberapay": your Liberapay link (https://liberapay.com/USERNAME/donate).
+  Leave a link as "" to hide its button.
+  • "crypto": the address for each coin. Leave it as "" to hide that coin.
+  • "network" is the network name shown to donors (it helps avoid sending on the wrong network).
+  This block is DATA only (JSON, never executed): you can edit it freely
+  without touching the security hash. Mind the commas and the quotes.
 ═══════════════════════════════════════════════════════════════════════════ -->
 <script type="application/json" id="folio-config">
 {
@@ -71,7 +71,7 @@ img{-webkit-user-drag:none;user-select:none}
 .caps{font-family:var(--sans);font-size:.66rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase}
 .muted{color:var(--muted)}
 
-/* Botões */
+/* Buttons */
 .btn{color:inherit;text-decoration:none;font-family:var(--sans);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;min-height:46px;padding:0 18px;border:1px solid var(--ink);border-radius:2px;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-align:center}
 .btn .ico{width:18px;height:18px}
 .btn:active{background:rgba(0,0,0,.06)}
@@ -83,7 +83,7 @@ img{-webkit-user-drag:none;user-select:none}
 .btn-block{display:flex;width:100%}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* Estante (biblioteca) */
+/* Shelf (library) */
 .library{min-height:100dvh;max-width:1040px;margin:0 auto;padding:calc(var(--sat) + 22px) 22px calc(var(--sab) + 26px);display:flex;flex-direction:column}
 .masthead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .masthead p{margin:0}
@@ -112,7 +112,7 @@ img{-webkit-user-drag:none;user-select:none}
 .support:hover,.support:active{border-color:var(--ink-2);color:var(--ink)}
 .support .ico{width:17px;height:17px}
 
-/* Capa — usada na estante, na pré-visualização e no leitor */
+/* Cover: used on the shelf, in previews and in the reader */
 .cover{--c:#1f3047;--on:#f4f1ea;position:relative;display:block;container-type:inline-size;background-color:var(--c);color:var(--on);aspect-ratio:3/4;overflow:hidden;width:100%}
 .cover-in{position:absolute;inset:0;display:flex;flex-direction:column;padding:10cqw 9cqw 9cqw}
 .cover-eyebrow{display:block;font-family:var(--sans);font-size:max(3.2cqw,8.5px);font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.85;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none}
@@ -130,11 +130,11 @@ img{-webkit-user-drag:none;user-select:none}
 .cover-full.has-photo .cover-title{font-size:min(11cqw,3.4rem)}
 .cover-full .cover-dates{font-size:min(2.8cqw,12px)}
 
-/* Imagens: aparecem suavemente quando terminam de carregar */
+/* Images: fade in once they finish loading */
 .ph,.cell img,.cover-photo img,.thumb img,.pick img{opacity:0;transition:opacity .35s ease}
 img.ready{opacity:1}
 
-/* Leitor (livro) */
+/* Reader (book) */
 .reader{position:fixed;inset:0;background:var(--paper);overflow:hidden;--on-cover:#f4f1ea}
 .reader-bar{position:absolute;top:0;left:0;right:0;z-index:3;display:grid;grid-template-columns:52px 1fr 52px;align-items:center;justify-items:center;height:calc(var(--sat) + 56px);padding:var(--sat) 4px 0;background:rgba(244,241,234,.94);color:var(--ink);transition:background-color .25s,color .25s}
 .reader-title{margin:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink-2);transition:opacity .25s}
@@ -154,7 +154,7 @@ img.ready{opacity:1}
   .nav-prev{left:14px}.nav-next{right:14px}
 }
 
-/* Layouts das páginas */
+/* Page layouts */
 .lay{display:flex;width:var(--page-w);justify-content:center}
 .lay-hero{flex-direction:column;align-items:center;--max-w:var(--page-w);--max-h:calc(var(--avail-h) - 100px)}
 .lay-side{flex-direction:row;align-items:flex-start;gap:4vw;--max-w:calc((var(--page-w) - 4vw) / 2);--max-h:calc(var(--avail-h) - 110px)}
@@ -187,7 +187,7 @@ img.ready{opacity:1}
 .end .local{margin-top:24px;font-size:.88rem;font-style:italic;color:var(--muted);display:flex;align-items:center;gap:7px;justify-content:center}
 .end .local .ico{width:15px;height:15px}
 
-/* Folhas (diálogos) */
+/* Sheets (dialogs) */
 dialog.sheet{padding:0;border:0;background:var(--paper);color:var(--ink);width:100%;max-width:560px;max-height:min(92dvh,900px);margin:auto auto 0;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);overflow:hidden}
 dialog.sheet[open]{display:flex;flex-direction:column;animation:sheet-in .28s cubic-bezier(.2,.8,.2,1)}
 dialog::backdrop{background:rgba(24,22,19,.42)}
@@ -248,7 +248,7 @@ input[type=date].input{font-family:var(--sans);font-size:1rem;min-height:44px}
 .note .ico{width:16px;height:16px;margin-top:3px}
 .steps{margin:18px 0 0;padding-left:1.2em;color:var(--ink-2);font-size:.95rem}
 .steps li{margin-bottom:6px}
-/* Apoio: GitHub Sponsors + Liberapay + criptomoedas */
+/* Support: GitHub Sponsors + Liberapay + cryptocurrencies */
 .sup-section{padding:18px 0 6px;border-top:1px solid var(--rule)}
 .sup-h{margin:0 0 12px;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .sup-note{margin:12px 0 0;font-size:.88rem;font-style:italic;color:var(--muted)}
@@ -291,19 +291,19 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .thumb{width:64px;height:64px;background:var(--paper-2);overflow:hidden;display:block;line-height:0}
 .thumb img{width:100%;height:100%;object-fit:cover}
 
-/* Páginas: cores conforme o fundo escolhido */
+/* Pages: colours that follow the chosen background */
 .page{color:var(--pg-ink,var(--ink))}
 .cap-text,.plates .t{color:var(--pg-ink2,var(--ink-2))}
 .cap-date,.folio,.plates .n,.plates .d{color:var(--pg-muted,var(--muted))}
 .art{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;display:block}
-/* Página inteira */
+/* Full page */
 .page-full{padding:0}
 .full-btn{position:absolute;inset:0;display:block;background:var(--paper-2);line-height:0}
 .full-img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
 .full-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 7vw calc(var(--sab) + 26px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));pointer-events:none}
 .full-cap .cap-text{color:rgba(255,255,255,.95);-webkit-line-clamp:3}
 .full-cap .cap-date{color:rgba(255,255,255,.78)}
-/* Página de texto */
+/* Text page */
 .textpage{display:flex;flex-direction:column;align-items:center;text-align:center;width:min(86vw,480px);color:inherit;padding:8px}
 .textpage .tp-art{width:34%;max-width:150px;height:auto;margin-bottom:26px}
 .tp-eyebrow{font-family:var(--sans);font-size:.64rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--pg-muted,var(--muted));margin-bottom:12px}
@@ -311,12 +311,12 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .tp-rule{display:block;width:36px;height:1px;background:currentColor;opacity:.5;margin:22px 0}
 .tp-body{font-style:italic;font-size:1.05rem;line-height:1.55;color:var(--pg-ink2,var(--ink-2));white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:16;overflow:hidden}
 .tp-hint{font-style:italic;color:var(--pg-muted,var(--muted));padding:40px 16px;border:1px dashed currentColor;border-radius:2px}
-/* Capa com ilustração */
+/* Cover with an illustration */
 .cover-art{display:flex;flex:1 1 auto;min-height:0;align-items:center;justify-content:center;margin:6cqw 0}
 .cover-art .art{width:72%;max-height:100%;height:auto}
 .has-art .cover-title{margin-top:0;font-size:10.5cqw;-webkit-line-clamp:2}
 .cover-full.has-art .cover-title{font-size:min(11cqw,3.4rem)}
-/* Contracapa */
+/* Back cover */
 .page-back{padding:calc(var(--sat) + 76px) 9vw calc(var(--sab) + 56px)}
 .back-in{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;height:100%;width:100%;max-width:520px;color:inherit;text-align:center}
 .back-text{font-style:italic;font-size:1.1rem;line-height:1.45;max-width:22rem;opacity:.92;min-height:1.4em;white-space:pre-line}
@@ -329,7 +329,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .back-foot{display:flex;flex-direction:column;align-items:center;gap:12px}
 .back-rule{display:block;width:36px;height:1px;background:currentColor;opacity:.55}
 .back-title{font-family:var(--sans);font-size:.6rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;opacity:.8}
-/* Seletores */
+/* Selectors */
 .swatch-paper{background:var(--paper)}
 .seg-grid{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border:0;gap:0;overflow:visible}
 .seg-grid button{border:1px solid var(--ink);margin:0 -1px -1px 0;min-height:40px}
@@ -338,7 +338,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .row3 .field span{white-space:normal;line-height:1.25}
 .sw-grid .thumb{width:calc((100% - 18px)/4);height:auto;aspect-ratio:1}
 .sw-grid{gap:6px}
-/* Página dupla (leitor) */
+/* Double-page spread (reader) */
 .page-spread{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 0 40px}
 .spread-frame{position:relative;width:100%;aspect-ratio:var(--fmt2,2/1);min-height:0;overflow:hidden;background:var(--paper-2);line-height:0;display:block;flex:none}
 .spread-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
@@ -348,7 +348,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .mini.wide{grid-column:span 2;aspect-ratio:var(--fmt2,2)}
 .mini-fold{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(0,0,0,.25);box-shadow:0 0 6px rgba(0,0,0,.25)}
 .mini-warn{position:absolute;top:4px;left:4px;right:4px;padding:3px 5px;background:#9a2a1c;color:#fff;font-family:var(--sans);font-size:.5rem;line-height:1.25;letter-spacing:.02em;text-align:left}
-/* Livro 3D */
+/* 3D book */
 .bk-stage{position:relative;flex:1 1 auto;min-height:300px;perspective:1600px;perspective-origin:50% 40%;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;background:radial-gradient(ellipse at 50% 62%,rgba(0,0,0,.07),rgba(0,0,0,0) 60%)}
 .bk-anchor{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
 .bk-book{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
@@ -379,7 +379,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .pick .pick-art-btn .art{width:76%;height:auto}
 .pick-n{position:absolute;top:4px;right:4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:.6rem;line-height:18px;text-align:center}
 .al-sub{margin:26px 0 14px;padding-top:18px;border-top:1px solid var(--rule)}
-/* Organizador em páginas duplas */
+/* Double-page organiser */
 .org-hint{margin:14px 0 0}
 .org-spreads{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:18px}
 @media (min-width:700px){.org-spreads{grid-template-columns:1fr 1fr}}
@@ -406,7 +406,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .mini-title{font-size:.62rem;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .mini-num{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:.55rem;font-style:italic;line-height:1;color:currentColor;opacity:.55}
 .t-full .mini-num{color:#fff;opacity:.9}
-/* Impressão */
+/* Printing */
 .pr-status{margin:6px 0 4px;padding:12px 14px;background:var(--paper-2);border-radius:2px}
 .pr-status:empty{display:none}
 .pr-status p{margin:0 0 6px;font-size:.95rem;color:var(--ink-2)}
@@ -422,7 +422,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .prr-gap{margin-top:22px}
 .prr-spec{white-space:pre-line;font-size:.95rem}
 
-/* Ocupado + avisos */
+/* Busy indicator + notices */
 .busy{position:fixed;inset:0;z-index:50;background:rgba(244,241,234,.95);display:grid;place-items:center;padding:24px}
 .busy-card{width:min(360px,100%);text-align:center}
 .busy-title{font-weight:400;font-size:1.6rem;line-height:1.2;margin:10px 0 20px}
@@ -444,7 +444,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .check{display:flex;gap:12px;align-items:flex-start;margin:4px 0 18px;font-size:.95rem;color:var(--ink-2);line-height:1.4}
 .check input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
 .info-lock{flex-wrap:wrap}
-/* Capa: título grande */
+/* Cover: large title */
 .cover.big .cover-title{order:-2;margin:0;font-size:var(--tsize,20cqw);line-height:.96;letter-spacing:-.025em;-webkit-line-clamp:3}
 .cover.big .cover-eyebrow{order:-1;margin-top:4cqw;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;font-size:max(5.2cqw,11px);white-space:normal;opacity:.9}
 .cover.big .cover-eyebrow:empty{display:none}
@@ -453,7 +453,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .cover.big .cover-rule{margin-top:auto}
 .cover.big.has-photo .cover-rule,.cover.big.has-art .cover-rule{margin-top:5cqw}
 .cover-full.big .cover-title,.cover-full.big.has-photo .cover-title,.cover-full.big.has-art .cover-title{font-size:min(var(--tsize,20cqw),8.5rem)}
-/* Páginas de ponta a ponta */
+/* Edge-to-edge pages */
 .page.bleed{padding:0}
 .bl{position:absolute;inset:0;display:grid;gap:3px}
 .bl-stack,.bl-grid.n2{grid-template-rows:1fr 1fr}
@@ -468,7 +468,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .bl-cap .cap-text{color:rgba(255,255,255,.95);-webkit-line-clamp:2}
 .bl-cap .cap-date{display:block;color:rgba(255,255,255,.78);margin-top:4px}
 .bl>.bl-cell:last-child .bl-cap,.bl-side .bl-cap{padding-bottom:calc(var(--sab) + 20px)}
-/* Página com frase e foto */
+/* Page with a quote and a photo */
 .qp{position:absolute;inset:0;display:grid;grid-template-rows:58fr 42fr}
 .qp:not(.qp-bleed){padding:calc(var(--sat) + 64px) 7vw calc(var(--sab) + 56px);row-gap:16px}
 .qp-ph{display:block;min-height:0;line-height:0;padding:0;width:100%;height:100%}
@@ -481,7 +481,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .qp-sign{margin-top:14px;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--pg-muted,var(--muted))}
 #pg-text-fields.q{display:flex;flex-direction:column}
 #pg-text-fields.q #pg-body-f{order:-1}
-/* Organizador: ponta a ponta e frase */
+/* Organiser: edge to edge and quote */
 .mini-bl{position:absolute;inset:0;display:grid;gap:1px;background:#fff}
 .mini-bl.stack,.mini-bl.n2{grid-template-rows:1fr 1fr}
 .mini-bl.side{grid-template-columns:1fr 1fr}
@@ -494,7 +494,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .mini-q-ph{position:relative;overflow:hidden;background:var(--paper-2)}
 .mini-q-tx{display:flex;align-items:center;justify-content:center;font-style:italic;font-size:.9rem;line-height:1;opacity:.55}
 .bleed .mini-num{color:#fff;opacity:.9}
-/* Legendas */
+/* Captions */
 .cp-list{list-style:none;margin:10px 0 0;padding:0}
 .cp-row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--rule)}
 .cp-thumb{flex:none;width:76px;height:76px}
@@ -516,7 +516,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 @font-face{font-family:"Folio Bodoni";src:url(fonts/bodoni-500.woff) format("woff");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Folio Outfit";src:url(fonts/outfit-300.woff) format("woff");font-weight:300;font-style:normal;font-display:swap}
 @font-face{font-family:"Folio Pinyon";src:url(fonts/pinyon-400.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
-/* Letras do álbum */
+/* Album fonts */
 .cover-title,.tp-title,.mini-title{font-family:var(--ftitle,var(--serif));font-weight:var(--ftw,400)}
 .f-upper .cover-title,.f-upper .tp-title,.f-upper .mini-title{text-transform:uppercase;letter-spacing:.005em}
 #track .cap-text{font-size:calc(1.02rem * var(--ts,1))}
@@ -533,7 +533,7 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .fpick[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .fp-aa{font-size:1.55rem;line-height:1.1}
 .fp-name{font-family:var(--sans);font-size:.56rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-/* Enquadramento */
+/* Framing */
 .cover-photo img,.cell img,.full-img,.back-cell img,.spread-frame img,.mini-cover,.mini-grid img,.bl-cell img,.thumb img,.pick img,.cp-thumb img{object-position:var(--fp,50% 50%)}
 .ph-fwrap{position:relative;display:inline-block;line-height:0;max-width:100%}
 .ph-frame .ph-fwrap img{max-height:min(36dvh,340px);cursor:crosshair}
@@ -543,11 +543,11 @@ a.btn.is-disabled{opacity:.4;pointer-events:none}
 .ub-text{flex:1;margin:0;font-family:var(--sans);font-size:.86rem;line-height:1.35}
 .ub-btn{flex:none;font-family:var(--sans);font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);padding:0 12px;min-height:40px;border-radius:2px}
 .ub-go{background:var(--paper);color:var(--ink)}
-/* 2.6: ocupado por cima das folhas */
+/* 2.6: busy indicator above the sheets */
 dialog.busy{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:var(--ink)}
 dialog.busy:not([open]){display:none}
 dialog.busy::backdrop{background:transparent}
-/* 2.6: capa — título à esquerda, ao centro ou à direita, e mais ou menos grande */
+/* 2.6: cover title on the left, centred or on the right, in different sizes */
 .cover-title{font-size:calc(12.5cqw * var(--tk,1))}
 .has-photo .cover-title,.has-art .cover-title{font-size:calc(10.5cqw * var(--tk,1))}
 .cover-full .cover-title{font-size:calc(min(14cqw,4.4rem) * var(--tk,1))}
@@ -564,7 +564,7 @@ dialog.busy::backdrop{background:transparent}
 .al-auto{margin:0 0 14px;text-align:center}
 .pick-add{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .pick-add .ico{width:20px;height:20px}
-/* 2.6: zoom (afastar/aproximar) */
+/* 2.6: zoom (out/in) */
 img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-origin:var(--fp,50% 50%);transform:scale(var(--zk,1))}
 .bl-cell:has(img.zm),.cell:has(img.zm),.cover-photo:has(img.zm),.spread-frame:has(img.zm),.mini-grid>span:has(img.zm),.mini-bl>span:has(img.zm){background:transparent}
 .fr .ph-frame{text-align:center;margin-bottom:12px}
@@ -583,7 +583,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
 .page-full.zo .full-cap .cap-text,.bl-cell.zo .bl-cap .cap-text{color:var(--pg-ink2,var(--ink-2))}
 .page-full.zo .full-cap .cap-date,.bl-cell.zo .bl-cap .cap-date{color:var(--pg-muted,var(--muted))}
 .zp-err{margin:0 0 14px}
-/* 2.6: páginas sem fotografia */
+/* 2.6: pages without a photo */
 .slot-page{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(78vw,420px);aspect-ratio:1;border:1px dashed currentColor;border-radius:2px;color:var(--pg-muted,var(--muted));text-align:center;padding:20px}
 .slot-page .ico{width:34px;height:34px}
 .slot-t{font-style:italic;font-size:1.1rem;color:var(--pg-ink,var(--ink))}
@@ -591,7 +591,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
 .mini-empty{position:absolute;inset:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px dashed currentColor;opacity:.55;line-height:1.2;font-family:var(--sans);font-size:.48rem;letter-spacing:.08em;text-transform:uppercase;text-align:center}
 .mini-empty .ico{width:16px;height:16px}
 .mini-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* 2.6: texto das páginas — posição e tamanho */
+/* 2.6: page text position and size */
 .page-text.tv-t{justify-content:flex-start}
 .page-text.tv-b{justify-content:flex-end}
 .textpage.th-l{align-items:flex-start;text-align:left}
@@ -615,7 +615,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
 .tsz-a{font-size:.85rem;line-height:1}
 .tsz-a.big{font-size:1.4rem}
 #pg-tsz-reset{padding-left:0}
-/* 2.6: editor de página — pré-visualização e fotografias */
+/* 2.6: page editor preview and photos */
 .pg-prev-wrap{position:sticky;top:-8px;z-index:3;display:flex;justify-content:center;background:var(--paper);margin:0 -22px 10px;padding:8px 22px 12px;box-shadow:0 8px 10px -10px rgba(0,0,0,.25)}
 .pg-canvas{display:block;width:auto;height:min(26dvh,190px);max-width:100%;box-shadow:0 1px 2px rgba(0,0,0,.12),0 10px 22px -12px rgba(0,0,0,.45);background:#fff}
 .pg-canvas.wide{height:auto;width:min(100%,330px)}
@@ -658,7 +658,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
   <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H15.5"/><path d="M8.5 3.5c0 1 1 1.2 1 2.2M12 3.5c0 1 1 1.2 1 2.2"/></symbol>
 </svg>
 
-<!-- ============ Estante ============ -->
+<!-- ============ Shelf ============ -->
 <main id="view-lock" class="lockv" hidden>
   <form id="lk-form" class="lk-card" novalidate>
     <p class="caps muted">Arquivo pessoal de viagens</p>
@@ -700,7 +700,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
   </footer>
 </main>
 
-<!-- ============ Leitor ============ -->
+<!-- ============ Reader ============ -->
 <div id="view-reader" class="reader" hidden>
   <header class="reader-bar">
     <button type="button" id="btn-back" class="icon-btn" aria-label="Voltar à estante"><svg class="ico"><use href="#i-back"/></svg></button>
@@ -713,7 +713,7 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 </div>
 
-<!-- ============ Folhas / diálogos ============ -->
+<!-- ============ Sheets / dialogs ============ -->
 <dialog id="dlg-album" class="sheet" aria-labelledby="al-heading">
   <form method="dialog" class="sheet-body" novalidate>
     <div class="sheet-grab" aria-hidden="true"></div>
@@ -1106,43 +1106,43 @@ img.zm{object-fit:contain!important;object-position:var(--fp,50% 50%);transform-
 'use strict';
 
 /* =====================================================================
-   1. CONFIGURAÇÃO
+   1. CONFIGURATION
    ===================================================================== */
-const APP_VERSION = '2.6.2';
+const APP_VERSION = '2.6.3';
 const DB_NAME = 'folio';
-const DB_VERSION = 2;                     // 2: + meta (palavra-passe)
+const DB_VERSION = 2;                     // 2: + meta (password)
 const FORMAT_ID = 'folio-album';
-const FORMAT_VERSION = 3;                // 3: cada página guarda as suas fotografias; capa, datas e zoom
+const FORMAT_VERSION = 3;                // 3: each page keeps its own photos; cover, dates and zoom
 
-const MAX_EDGE = 4800;              // lado maior depois de comprimir (px), no máximo
-const MAX_AREA = 3200 * 2400;       // ~7,7 MP: 4:3 fica 3200 × 2400; 16:9 e 20:9 ficam com mais resolução no lado menor
-const JPEG_QUALITY = 0.85;          // qualidade ao importar da galeria
-const REIMPORT_QUALITY = 0.9;       // qualidade ao importar um álbum recebido
-const THUMB_SHORT = 480;            // miniaturas: lado menor
-const THUMB_LONG = 1200;            // miniaturas: lado maior (limite)
+const MAX_EDGE = 4800;              // longest side after compression (px), at most
+const MAX_AREA = 3200 * 2400;       // ~7.7 MP: 4:3 becomes 3200 × 2400; 16:9 and 20:9 keep more resolution on the short side
+const JPEG_QUALITY = 0.85;          // quality when importing from the gallery
+const REIMPORT_QUALITY = 0.9;       // quality when importing a received album
+const THUMB_SHORT = 480;            // thumbnails: short side
+const THUMB_LONG = 1200;            // thumbnails: long side (limit)
 const THUMB_QUALITY = 0.72;
-const MAX_INPUT_BYTES = 80 * 1024 * 1024;     // por fotografia da galeria
-const MAX_PIXELS = 120e6;                      // proteção contra "bombas" de descompressão
-const MAX_PHOTOS = 1000;                       // por álbum
-const MAX_IMPORT_BYTES = 1536 * 1024 * 1024;   // ficheiro .zip recebido
-const MAX_ENTRY_BYTES = 40 * 1024 * 1024;      // cada imagem dentro do .zip
+const MAX_INPUT_BYTES = 80 * 1024 * 1024;     // per gallery photo
+const MAX_PIXELS = 120e6;                      // protection against decompression bombs
+const MAX_PHOTOS = 1000;                       // per album
+const MAX_IMPORT_BYTES = 1536 * 1024 * 1024;   // received .zip file
+const MAX_ENTRY_BYTES = 40 * 1024 * 1024;      // each image inside the .zip
 const MAX_JSON_BYTES = 2 * 1024 * 1024;        // album.json
 const MAX_IMPORT_DIM = 8192;
 
 const PAPER = '#f4f1ea';
 const DEFAULT_COLOR = '#1f3047';
-const LAYOUTS = Object.freeze({ hero: 1, full: 1, duo: 2, grid: 4, spread: 1, quote: 1, text: 0 });   // fotografias por página
+const LAYOUTS = Object.freeze({ hero: 1, full: 1, duo: 2, grid: 4, spread: 1, quote: 1, text: 0 });   // photos per page
 const PHOTO_LAYOUTS = Object.freeze(['hero', 'full', 'duo', 'grid', 'spread', 'quote']);
 const V1_LAYOUTS = Object.freeze(['hero', 'duo', 'grid']);
 const LAYOUT_NAMES = Object.freeze({ hero: 'Destaque', full: 'Inteira', duo: 'Duas fotos', grid: 'Grelha', spread: 'Página dupla', quote: 'Frase e foto', text: 'Texto' });
-const FORMATS = Object.freeze({                 // formato final do livro, em mm
+const FORMATS = Object.freeze({                 // final book size, in mm
   '20x20': Object.freeze({ w: 200, h: 200, short: '20×20', name: '20 × 20 cm' }),
   '19x27': Object.freeze({ w: 190, h: 270, short: '19×27', name: '19 × 27 cm (vertical)' }),
   '27x19': Object.freeze({ w: 270, h: 190, short: '27×19', name: '27 × 19 cm (horizontal)' }),
   '27x27': Object.freeze({ w: 270, h: 270, short: '27×27', name: '27 × 27 cm' })
 });
 const DEFAULT_FORMAT = '20x20';
-const PRINT_MIN_PAGES = 20;                     // mínimo habitual de um fotolivro (sempre em número par)
+const PRINT_MIN_PAGES = 20;                     // usual minimum for a photo book (always an even number)
 const PREVIEW_MAX_PAGES = 40;
 const MAX_PAGES = 600;
 const COLORS = Object.freeze([
@@ -1166,26 +1166,26 @@ const PAGE_KEYS_V3 = PAGE_KEYS.concat(['photos', 'pos', 'tsz']);
 const PHOTO_KEYS = ['file', 'caption', 'date', 'ts', 'fx', 'fy', 'z'];
 
 /* =====================================================================
-   2. UTILITÁRIOS SEGUROS (nunca innerHTML: só createElement + textContent)
+   2. SAFE HELPERS (never innerHTML: only createElement + textContent)
    ===================================================================== */
 const $ = (sel, root = document) => root.querySelector(sel);
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const BLOCKED_PROPS = new Set(['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'srcdoc']);
 
-class UserError extends Error {}     // mensagem pensada para mostrar ao utilizador
+class UserError extends Error {}     // message meant to be shown to the user
 class CancelError extends Error {}
 
-/** Cria elementos de forma segura. Texto vai sempre por textContent / nós de texto. */
+/** Creates elements safely. Text always goes through textContent / text nodes. */
 function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   if (props) {
     for (const [k, v] of Object.entries(props)) {
       if (v === null || v === undefined || v === false) continue;
-      if (BLOCKED_PROPS.has(k)) throw new Error('Propriedade proibida: ' + k);
+      if (BLOCKED_PROPS.has(k)) throw new Error('Forbidden property: ' + k);
       if (k === 'class') el.className = v;
       else if (k === 'text') el.textContent = v;
       else if (k.startsWith('on')) {
-        if (typeof v !== 'function') throw new Error('Handler inválido: ' + k);
+        if (typeof v !== 'function') throw new Error('Invalid handler: ' + k);
         el.addEventListener(k.slice(2), v);
       } else el.setAttribute(k, v === true ? '' : String(v));
     }
@@ -1216,7 +1216,7 @@ function newId() {
   return `${x.slice(0, 8)}-${x.slice(8, 12)}-${x.slice(12, 16)}-${x.slice(16, 20)}-${x.slice(20)}`;
 }
 
-// Remove caracteres de controlo e de inversão de direção (anti-spoofing).
+// Removes control and direction-override characters (anti-spoofing).
 const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 function cleanText(v, max, multiline = false) {
   if (typeof v !== 'string') return '';
@@ -1237,7 +1237,7 @@ const toDate = s => { const m = DATE_RE.exec(s); return new Date(+m[1], +m[2] - 
 const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const validColor = c => (typeof c === 'string' && COLOR_RE.test(c)) ? c.toLowerCase() : null;
 
-/** Cor do texto da capa (tinta ou papel) com o melhor contraste. */
+/** Cover text colour (ink or paper) with the best contrast. */
 function onColor(hex) {
   const n = parseInt(hex.slice(1), 16);
   const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -1298,8 +1298,8 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 const setTheme = c => themeMeta.setAttribute('content', validColor(c) || PAPER);
 
 /* =====================================================================
-   3. INDEXEDDB — tudo fica no telemóvel
-   albums: metadados do álbum · photos: metadados das fotos · blobs: imagens
+   3. INDEXEDDB: everything stays on the phone
+   albums: album metadata · photos: photo metadata · blobs: images
    ===================================================================== */
 let dbPromise = null;
 function openDB() {
@@ -1331,11 +1331,11 @@ async function tx(stores, mode, fn) {
     let out;
     t.oncomplete = () => resolve(out instanceof IDBRequest ? out.result : out);
     t.onerror = () => reject(t.error);
-    t.onabort = () => reject(t.error || new Error('Transação cancelada'));
+    t.onabort = () => reject(t.error || new Error('Transaction aborted'));
     try { out = fn(t); } catch (e) { try { t.abort(); } catch (_) {} reject(e); }
   });
 }
-/* Todas as leituras e escritas passam por aqui: com a palavra-passe ligada, cifra ao gravar e decifra ao ler. */
+/* Every read and write goes through here: with the password on, it encrypts on write and decrypts on read. */
 const readTx = (store, fn) => tx([store], 'readonly', fn);
 const DB = {
   albums: async () => Promise.all((await readTx('albums', t => t.objectStore('albums').getAll())).map(r => openRec('albums', r))),
@@ -1348,7 +1348,7 @@ const DB = {
     return tx(['photos', 'blobs'], 'readwrite', t => { t.objectStore('blobs').put(b); t.objectStore('photos').put(m); });
   },
   rawBlobs: id => readTx('blobs', t => t.objectStore('blobs').get(id)),
-  /** Apaga fotografias sem álbum: restos de uma importação que ficou a meio (a app foi fechada). */
+  /** Deletes photos without an album: leftovers of an interrupted import (the app was closed). */
   sweep: () => tx(['albums', 'photos', 'blobs'], 'readwrite', t => {
     const keys = t.objectStore('albums').getAllKeys();
     keys.onsuccess = () => {
@@ -1380,15 +1380,15 @@ const DB = {
   putMeta: rec => tx(['meta'], 'readwrite', t => { t.objectStore('meta').put(rec); }),
   deleteMeta: id => tx(['meta'], 'readwrite', t => { t.objectStore('meta').delete(id); })
 };
-/* ---------- Palavra-passe e cifra (opcional) ----------
-   Com a palavra-passe ligada, os álbuns, as legendas e as fotografias ficam cifrados no IndexedDB com
-   AES-GCM de 256 bits (WebCrypto, sem bibliotecas). A chave dos dados é aleatória e fica guardada
-   "embrulhada" por uma chave derivada da palavra-passe (PBKDF2-SHA-256, 600 000 iterações).
-   A palavra-passe nunca é guardada: sem ela, ninguém consegue ler as fotografias — nem o autor da app.
-   A chave só existe em memória enquanto a app está desbloqueada. */
+/* ---------- Password and encryption (optional) ----------
+   With the password on, albums, captions and photos are encrypted in IndexedDB with
+   256-bit AES-GCM (WebCrypto, no libraries). The data key is random and is stored
+   wrapped by a key derived from the password (PBKDF2-SHA-256, 600,000 iterations).
+   The password is never stored: without it nobody can read the photos, not even the app's author.
+   The key exists only in memory while the app is unlocked. */
 const KDF_ITER = 600000;
 const PW_MIN = 8;
-const AUTO_LOCK_MS = 5 * 60e3;               // bloqueia ao voltar, se a app esteve escondida mais do que isto
+const AUTO_LOCK_MS = 5 * 60e3;               // locks on return if the app was hidden for longer than this
 const enc8 = new TextEncoder(), dec8 = new TextDecoder();
 const Vault = {
   rec: null, key: null, plain: false,
@@ -1414,7 +1414,7 @@ async function wrapDek(dek, password) {
   const wrapped = new Uint8Array(await crypto.subtle.wrapKey('raw', dek, kek, { name: 'AES-GCM', iv, additionalData: enc8.encode('folio:dek') }));
   return { kdf: 'PBKDF2-SHA256', iter: KDF_ITER, salt, iv, wrapped };
 }
-/** Devolve a chave dos dados, ou null se a palavra-passe estiver errada. */
+/** Returns the data key, or null if the password is wrong. */
 async function unwrapDek(rec, password, extractable = false) {
   if (!validLockRec(rec) || typeof password !== 'string' || !password) return null;
   try {
@@ -1432,10 +1432,10 @@ async function encBytes(data, ad) {
 }
 async function decBytes(buf, ad) {
   const u = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
-  if (u.length < 29) throw new Error('Dados cifrados inválidos');
+  if (u.length < 29) throw new Error('Invalid encrypted data');
   return crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(0, 12), additionalData: ad }, Vault.key, u.subarray(12));
 }
-const PLAIN_KEYS = Object.freeze({ albums: ['id'], photos: ['id', 'albumId'] });   // o resto do registo vai cifrado
+const PLAIN_KEYS = Object.freeze({ albums: ['id'], photos: ['id', 'albumId'] });   // the rest of the record is encrypted
 async function sealRec(store, rec) {
   if (!Vault.rec || Vault.plain) return rec;
   if (!Vault.key) throw new LockedError();
@@ -1448,7 +1448,7 @@ async function openRec(store, rec) {
   if (!rec || !rec.enc) return rec;
   if (!Vault.key) throw new LockedError();
   const obj = JSON.parse(dec8.decode(await decBytes(rec.enc, aad(store, rec.id, 'rec'))));
-  if (!obj || typeof obj !== 'object' || obj.id !== rec.id) throw new Error('Registo cifrado inválido');
+  if (!obj || typeof obj !== 'object' || obj.id !== rec.id) throw new Error('Invalid encrypted record');
   return obj;
 }
 async function sealBlobs(id, full, thumb) {
@@ -1457,15 +1457,15 @@ async function sealBlobs(id, full, thumb) {
   const one = async (b, f) => new Blob([await encBytes(await b.arrayBuffer(), aad('blobs', id, f))], { type: 'application/octet-stream' });
   return { id, enc: 1, full: await one(full, 'full'), thumb: await one(thumb, 'thumb'), fullType: full.type, thumbType: thumb.type };
 }
-/** Decifra só uma das imagens do registo: 'full' ou 'thumb'. */
+/** Decrypts only one of the record's images: 'full' or 'thumb'. */
 async function openBlob(rec, kind) {
   if (!rec.enc) return rec[kind];
   if (!Vault.key) throw new LockedError();
   const type = rec[kind + 'Type'];
   return new Blob([await decBytes(await rec[kind].arrayBuffer(), aad('blobs', rec.id, kind))], { type: IMG_TYPES.includes(type) ? type : 'image/jpeg' });
 }
-/** Volta a gravar cada registo, cifrado (toPlain = false) ou decifrado (toPlain = true).
-    Só mexe nos que ainda não estão como devem: se for interrompido, retoma no próximo desbloqueio. */
+/** Rewrites every record, encrypted (toPlain = false) or decrypted (toPlain = true).
+    Only touches records that are not yet as they should be: if interrupted, it resumes at the next unlock. */
 async function recryptAll(toPlain, onProgress = () => {}) {
   const keysOf = store => tx([store], 'readonly', t => t.objectStore(store).getAllKeys());
   const get = (store, id) => tx([store], 'readonly', t => t.objectStore(store).get(id));
@@ -1491,7 +1491,7 @@ async function loadVault() {
 }
 const vaultChannel = 'BroadcastChannel' in window ? new BroadcastChannel('folio-vault') : null;
 const announceVault = () => { try { if (vaultChannel) vaultChannel.postMessage('changed'); } catch (_) {} };
-/** Termina uma cifra ou decifra que tenha ficado a meio. */
+/** Finishes an encryption or decryption that was left halfway. */
 async function finishVault() {
   const rec = Vault.rec;
   if (!rec || rec.state === 'on') return;
@@ -1510,7 +1510,7 @@ async function enablePassword(pw) {
   const dek = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
   const w = await wrapDek(dek, pw);
   const raw = new Uint8Array(await crypto.subtle.exportKey('raw', dek));
-  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);   // em memória: não exportável
+  const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);   // in memory: not exportable
   raw.fill(0);
   const rec = { id: 'lock', v: 1, state: 'encrypting', ...w };
   await DB.putMeta(rec);
@@ -1539,16 +1539,16 @@ async function unlockVault(pw) {
   return true;
 }
 
-// Sem palavra-passe, os Blobs são só referências ao disco. Decifrados, ocupam memória: por isso
-// guardam-se só as miniaturas; as fotografias inteiras são decifradas de cada vez que são precisas.
+// Without a password, Blobs are just references to the disk. Decrypted ones take up memory, so
+// only thumbnails are kept; full photos are decrypted each time they are needed.
 const blobCache = new Map();   // id → { full?, thumb }
 async function getBlob(id, kind) {
   const k = kind === 'thumb' ? 'thumb' : 'full', hit = blobCache.get(id);
   if (hit && hit[k]) return hit[k];
   const key = Vault.key, rec = await DB.rawBlobs(id);
-  if (!rec) throw new Error('Imagem em falta: ' + id);
+  if (!rec) throw new Error('Missing image: ' + id);
   const blob = await openBlob(rec, k);
-  if (rec.enc && (k === 'full' || Vault.key !== key)) return blob;      // Vault.key mudou: bloqueou entretanto
+  if (rec.enc && (k === 'full' || Vault.key !== key)) return blob;      // Vault.key changed: the app was locked in the meantime
   blobCache.set(id, rec.enc ? { thumb: blob } : { full: rec.full, thumb: rec.thumb });
   if (blobCache.size > 400) blobCache.delete(blobCache.keys().next().value);
   return blob;
@@ -1573,9 +1573,9 @@ async function wakeLock(on) {
 }
 
 /* =====================================================================
-   4. IMAGENS — leitura do cabeçalho JPEG, canvas, compressão
+   4. IMAGES: JPEG header reading, canvas, compression
    ===================================================================== */
-/** Lê dimensões (SOF) e a data de captura (EXIF DateTimeOriginal). Nunca lê GPS. */
+/** Reads the dimensions (SOF) and the capture date (EXIF DateTimeOriginal). Never reads GPS. */
 function jpegInfo(u8) {
   try {
     const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
@@ -1660,14 +1660,14 @@ function drawTo(canvas, source, w, ht) {
   ctx.drawImage(source, 0, 0, w, ht);
 }
 function toJpeg(canvas, quality) {
-  return new Promise((resolve, reject) => canvas.toBlob(b => (b && b.type === 'image/jpeg') ? resolve(b) : reject(new Error('Falha ao codificar JPEG')), 'image/jpeg', quality));
+  return new Promise((resolve, reject) => canvas.toBlob(b => (b && b.type === 'image/jpeg') ? resolve(b) : reject(new Error('JPEG encoding failed')), 'image/jpeg', quality));
 }
-/** Lê só as dimensões (o navegador lê o cabeçalho, em qualquer formato), sem descodificar os píxeis. */
+/** Reads only the dimensions (the browser reads the header, in any format), without decoding the pixels. */
 async function imageDims(blob) {
   const url = URL.createObjectURL(blob), img = new Image();
   img.decoding = 'async';
   try {
-    await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error('Formato de imagem não suportado')); img.src = url; });
+    await new Promise((ok, no) => { img.onload = ok; img.onerror = () => no(new Error('Unsupported image format')); img.src = url; });
     return { w: img.naturalWidth, h: img.naturalHeight };
   } finally { img.onload = img.onerror = null; img.removeAttribute('src'); URL.revokeObjectURL(url); }
 }
@@ -1676,26 +1676,26 @@ async function decodeImage(blob) {
     try {
       const bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' });
       return { src: bmp, w: bmp.width, h: bmp.height, done: () => bmp.close() };
-    } catch (_) { /* tenta com <img> */ }
+    } catch (_) { /* try with <img> */ }
   }
   const url = URL.createObjectURL(blob);
   const img = new Image();
   img.decoding = 'async';
   img.src = url;
-  try { await img.decode(); } catch (e) { URL.revokeObjectURL(url); throw new Error('Formato de imagem não suportado'); }
+  try { await img.decode(); } catch (e) { URL.revokeObjectURL(url); throw new Error('Unsupported image format'); }
   return { src: img, w: img.naturalWidth, h: img.naturalHeight, done: () => { img.removeAttribute('src'); URL.revokeObjectURL(url); } };
 }
 /**
- * Redesenha a imagem num <canvas> e volta a codificá-la em JPEG.
- * O ficheiro resultante contém apenas píxeis: EXIF, GPS, XMP e afins ficam para trás.
+ * Redraws the image on a <canvas> and encodes it as JPEG again.
+ * The resulting file contains only pixels: EXIF, GPS, XMP and the like are left behind.
  */
 async function processImage(blob, quality, known = null) {
-  const dim = known && known.width && known.height ? { w: known.width, h: known.height } : await imageDims(blob);   // antes de gastar memória a descodificar
-  if (dim.w * dim.h > MAX_PIXELS) throw new Error('Imagem com demasiados píxeis');
+  const dim = known && known.width && known.height ? { w: known.width, h: known.height } : await imageDims(blob);   // before spending memory on decoding
+  if (dim.w * dim.h > MAX_PIXELS) throw new Error('Image has too many pixels');
   const d = await decodeImage(blob);
   try {
-    if (!d.w || !d.h) throw new Error('Imagem vazia');
-    if (d.w * d.h > MAX_PIXELS) throw new Error('Imagem com demasiados píxeis');
+    if (!d.w || !d.h) throw new Error('Empty image');
+    if (d.w * d.h > MAX_PIXELS) throw new Error('Image has too many pixels');
     const [work, thumb] = canvases();
     const s = Math.min(1, MAX_EDGE / Math.max(d.w, d.h), Math.sqrt(MAX_AREA / (d.w * d.h)));
     const w = Math.max(1, Math.round(d.w * s)), ht = Math.max(1, Math.round(d.h * s));
@@ -1709,7 +1709,7 @@ async function processImage(blob, quality, known = null) {
 }
 
 /* =====================================================================
-   5. ZIP (sem compressão — as imagens já são JPEG) — escrita e leitura
+   5. ZIP (no compression, the images are already JPEG): writing and reading
    ===================================================================== */
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
@@ -1737,7 +1737,7 @@ async function buildZip(entries, onStep) {
     const blob = await entries[i].get();
     const name = enc.encode(entries[i].name), size = blob.size;
     let crc = 0;
-    for (let o = 0; o < size; o += 4194304) crc = crc32(new Uint8Array(await blob.slice(o, o + 4194304).arrayBuffer()), crc);   // aos bocados: nunca tudo em memória
+    for (let o = 0; o < size; o += 4194304) crc = crc32(new Uint8Array(await blob.slice(o, o + 4194304).arrayBuffer()), crc);   // in chunks: never everything in memory
     const lh = new DataView(new ArrayBuffer(30));
     lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
     lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true);
@@ -1760,7 +1760,7 @@ async function buildZip(entries, onStep) {
   return new Blob([...parts, ...central, eocd], { type: 'application/zip' });
 }
 
-/** Lê um .zip de forma defensiva: só aceita a estrutura exata que o Folio produz. */
+/** Reads a .zip defensively: only accepts the exact structure that Folio produces. */
 async function readZip(file) {
   const bad = m => new UserError(m || 'O ficheiro está danificado ou não é um álbum exportado pelo Folio.');
   if (file.size < 22) throw bad();
@@ -1798,7 +1798,7 @@ async function readZip(file) {
     if (usize === 0 || usize > (name === 'album.json' ? MAX_JSON_BYTES : MAX_ENTRY_BYTES)) throw bad();
     entries.set(name, { name, crc, size: usize, lho, nlen });
   }
-  // Os dados de cada entrada têm de estar antes do diretório central e não se podem sobrepor.
+  // Each entry's data must come before the central directory, and entries must not overlap.
   const sorted = [...entries.values()].sort((a, b) => a.lho - b.lho);
   let prevEnd = 0;
   for (const en of sorted) {
@@ -1827,13 +1827,13 @@ async function readZip(file) {
   };
 }
 
-/** Validação estrita do album.json (versões 1 e 2): tipos, tamanhos, chaves permitidas e referências. */
-/* ---------- .zip protegido com palavra-passe ----------
-   Um .zip normal com dois ficheiros: "album.enc" (o .zip do álbum, cifrado) e "LEIA-ME.txt".
-   album.enc = cabeçalho de 40 bytes + blocos de 1 MB em AES-GCM de 256 bits. A chave vem da palavra-passe
-   (PBKDF2-SHA-256, sal novo em cada ficheiro). O número do bloco é o nonce e o cabeçalho, com o tamanho total,
-   é autenticado em todos os blocos: trocar, cortar ou alterar dados faz a abertura falhar.
-   Cabeçalho: "FOLIOENC" · versão (1) · 3 zeros · iterações (4) · sal (16) · tamanho (8). */
+/** Strict validation of album.json (versions 1 to 3): types, sizes, allowed keys and references. See validateManifest. */
+/* ---------- Password-protected .zip ----------
+   A regular .zip with two files: "album.enc" (the album's .zip, encrypted) and "LEIA-ME.txt" (read me).
+   album.enc = 40-byte header + 1 MB chunks in 256-bit AES-GCM. The key comes from the password
+   (PBKDF2-SHA-256, new salt for each file). The chunk number is the nonce, and the header, with the total size,
+   is authenticated in every chunk: swapping, truncating or changing data makes opening fail.
+   Header: "FOLIOENC" · version (1) · 3 zeros · iterations (4) · salt (16) · size (8). */
 const SEAL_NAME = 'album.enc', SEAL_HEAD = 40, SEAL_CHUNK = 1048576, SEAL_OFF = 30 + SEAL_NAME.length;
 const SEAL_MAGIC = enc8.encode('FOLIOENC');
 async function sealKey(password, salt, iter) {
@@ -1854,7 +1854,7 @@ async function sealZip(zip, password, onStep) {
   const readme = 'Este álbum do Folio está protegido com palavra-passe.\r\n\r\nPara o abrir: https://edocsil90.github.io/folio/ > menu > Importar álbum (versão 2.6.1 ou mais recente).\r\nEscolhe este ficheiro .zip tal como está, sem o extrair, e escreve a palavra-passe que te deram.\r\n';
   return buildZip([{ name: SEAL_NAME, get: async () => new Blob(parts) }, { name: 'LEIA-ME.txt', get: async () => new Blob([readme]) }], () => {});
 }
-/** Se o ficheiro for um .zip protegido, devolve o que é preciso para o abrir; se não, null. */
+/** If the file is a protected .zip, returns what is needed to open it; otherwise null. */
 async function sealedInfo(file) {
   const h0 = new Uint8Array(await file.slice(0, SEAL_OFF + SEAL_HEAD).arrayBuffer());
   if (h0.length < SEAL_OFF + SEAL_HEAD) return null;
@@ -1870,7 +1870,7 @@ async function sealedInfo(file) {
   if (len !== SEAL_HEAD + size + 16 * Math.ceil(size / SEAL_CHUNK) || SEAL_OFF + len > file.size) throw bad();
   return { file, head, iter, size, salt: head.slice(16, 32) };
 }
-/** Abre o .zip protegido. Devolve um "ficheiro" que decifra só os blocos pedidos, ou null se a palavra-passe não servir. */
+/** Opens the protected .zip. Returns a file-like object that decrypts only the requested chunks, or null if the password does not work. */
 async function openSealed(info, password) {
   const key = await sealKey(password, info.salt, info.iter), recent = new Map(), at = SEAL_OFF + SEAL_HEAD;
   const chunk = async i => {
@@ -1901,7 +1901,7 @@ async function openSealed(info, password) {
     })
   };
 }
-/** Pede a palavra-passe de um .zip. Com `info`, abre-o; sem `info`, escolhe-se uma nova. Devolve null se cancelar. */
+/** Asks for a .zip password. With `info`, opens the file; without `info`, a new password is chosen. Returns null if cancelled. */
 async function zipPassword(info = null) {
   const d = $('#dlg-zpass'), pw = $('#zp-pass'), rep = $('#zp-rep'), err = $('#zp-err'), go = $('#zp-go');
   if (d.open) return null;
@@ -1987,7 +1987,7 @@ function validateManifest(raw, entries) {
       if (typeof pg.type !== 'string' || !Object.hasOwn(LAYOUTS, pg.type)) bad('Paginação inválida.');
       if (pg.bg !== undefined && pg.bg !== null && !validColor(pg.bg)) bad('Cor de fundo inválida.');
       const out = { type: pg.type, bg: validColor(pg.bg) };
-      if (v === 3) {                                       // texto guardado em qualquer página; fotografias por índice
+      if (v === 3) {                                       // text can be stored on any page; photos by index
         out.eyebrow = optStr(pg.eyebrow, TEXT_LIMITS.eyebrow);
         out.title = optStr(pg.title, TEXT_LIMITS.title);
         out.body = optStr(pg.body, TEXT_LIMITS.body, true);
@@ -2011,7 +2011,7 @@ function validateManifest(raw, entries) {
       } else if (['eyebrow', 'title', 'body', 'art'].some(k => pg[k] !== undefined && pg[k] !== null && pg[k] !== '')) bad('Paginação inválida.');
       return out;
     });
-    if (v === 3) {                                          // cada fotografia numa só página
+    if (v === 3) {                                          // each photo on one page only
       const all = pages.flatMap(p => p.photos);
       if (new Set(all).size !== all.length) bad('Paginação inválida.');
     }
@@ -2089,14 +2089,14 @@ function validateManifest(raw, entries) {
 }
 
 /* =====================================================================
-   6. PÁGINAS — modelo, paginação automática e ilustrações originais
-   Cada álbum tem uma sequência de páginas (album.pages). As páginas de
-   fotografias recebem as fotografias por ordem, conforme o layout; as
-   páginas de texto ficam no lugar onde foram postas.
+   6. PAGES: model, automatic pagination and original illustrations
+   Each album has a sequence of pages (album.pages). Every photo page
+   keeps its own photos (ids), up to the number its layout holds; text
+   pages stay where they were placed.
    ===================================================================== */
 
-/* Ilustrações originais em traço fino (grelha 100×100). Desenhadas tanto
-   em SVG (ecrã) como em Path2D (impressão), a partir dos mesmos dados. */
+/* Original thin-line illustrations (100×100 grid). Drawn both as SVG
+   (screen) and as Path2D (print), from the same data. */
 const ARTS = Object.freeze({
   montanhas: { name: 'Montanhas', d: [
     'M4 80 H96', 'M8 80 L36 32 L50 52 L62 36 L92 80',
@@ -2163,9 +2163,9 @@ const TSZ_MIN = 0.6, TSZ_MAX = 1.8;
 const clampTsz = v => { const n = typeof v === 'number' ? v : parseFloat(v); return Number.isFinite(n) ? Math.round(Math.min(TSZ_MAX, Math.max(TSZ_MIN, n)) * 20) / 20 : 1; };
 const capOf = type => (typeof type === 'string' && Object.hasOwn(LAYOUTS, type) ? LAYOUTS[type] : 0);
 const hasText = pg => !!(pg && (pg.body || pg.eyebrow || pg.title));
-/** Normaliza uma página guardada (defensivo: nunca confia na forma dos dados).
-    Cada página guarda as suas fotografias (ids) e o texto, mesmo quando o layout não o mostra:
-    mudar de layout e voltar atrás não perde nada. */
+/** Normalises a stored page (defensive: never trusts the shape of the data).
+    Each page keeps its photos (ids) and its text, even when the layout does not show them:
+    changing the layout and going back loses nothing. */
 function sanitizePage(p) {
   if (!p || typeof p !== 'object') return null;
   const type = typeof p.type === 'string' && Object.hasOwn(LAYOUTS, p.type) ? p.type : null;
@@ -2179,8 +2179,8 @@ function sanitizePage(p) {
 }
 const blankTextPage = () => sanitizePage({ type: 'text' });
 
-/** Distribui fotografias pelas páginas, por ordem (como até à versão 2.5). As páginas de texto ficam onde estão;
-    as de fotografias que ficam sem nenhuma saem (exceto frases já escritas). */
+/** Spreads photos over the pages, in order (as up to version 2.5). Text pages stay where they are;
+    photo pages left without any photo are removed (except quotes already written). */
 function flowPages(pages, ids, photos) {
   const out = [];
   let i = 0, prev;
@@ -2194,7 +2194,7 @@ function flowPages(pages, ids, photos) {
   }
   return out.concat(autoPages(ids.slice(i), photos, prev));
 }
-/** Páginas novas, com layout automático, para uma lista de fotografias. */
+/** New pages, with automatic layout, for a list of photos. */
 function autoPages(ids, photos, prev) {
   const out = [];
   for (let i = 0; i < ids.length;) {
@@ -2205,11 +2205,11 @@ function autoPages(ids, photos, prev) {
   }
   return out;
 }
-/** Páginas como aparecem no livro: cada uma com as suas fotografias (no máximo as que o layout leva). */
+/** Pages as they appear in the book: each with its own photos (at most as many as the layout holds). */
 function paginate(album, photos) {
   return album.pages.map(pg => ({ ...pg, ids: (pg.ids || []).filter(id => photos.has(id)).slice(0, capOf(pg.type)) }));
 }
-/** Ordem das fotografias no livro; no fim, as que só aparecem na capa ou na contracapa. */
+/** Order of the photos in the book; last, those that only appear on the front or back cover. */
 function bookOrder(album) {
   const seen = new Set(), out = [];
   const add = id => { if (!seen.has(id)) { seen.add(id); out.push(id); } };
@@ -2225,7 +2225,7 @@ function slotOf(album, pid) {
   }
   return null;
 }
-/** Troca duas fotografias de lugar (podem estar em páginas diferentes). */
+/** Swaps two photos (they can be on different pages). */
 function swapSlots(album, a, b) {
   const A = slotOf(album, a), B = slotOf(album, b);
   if (!A || !B) return false;
@@ -2233,7 +2233,7 @@ function swapSlots(album, a, b) {
   return true;
 }
 const lastPhotoType = album => { const p = [...album.pages].reverse().find(x => x.type !== 'text'); return p ? p.type : undefined; };
-/** Fotografias a mais numa página (por ter mudado para um layout mais pequeno) passam para páginas novas logo a seguir. */
+/** Extra photos on a page (after switching to a smaller layout) move to new pages right after it. */
 function settleOverflow(album, photos) {
   let moved = 0;
   for (let i = 0; i < album.pages.length; i++) {
@@ -2248,21 +2248,21 @@ function settleOverflow(album, photos) {
   }
   return moved;
 }
-/** Tira uma fotografia da página onde está. Se a página ficar vazia (e sem texto), sai também. */
+/** Takes a photo off its page. If the page ends up empty (and has no text), it is removed too. */
 function unplace(album, pid, { keepPageId = null } = {}) {
   const s = slotOf(album, pid);
   if (!s) return;
   s.pg.ids.splice(s.k, 1);
   if (!s.pg.ids.length && s.pg.type !== 'text' && !hasText(s.pg) && s.pg.id !== keepPageId) album.pages.splice(s.i, 1);
 }
-/** Encadernações: muda a margem interior (junto à lombada). */
+/** Bindings: they change the inner margin (next to the spine). */
 const BINDINGS = Object.freeze({
   layflat: Object.freeze({ name: 'Abertura plana', inner: 0.07 }),
   hardcover: Object.freeze({ name: 'Tradicional', inner: 0.11 }),
   softcover: Object.freeze({ name: 'Capa mole', inner: 0.12 })
 });
-/** Páginas físicas do livro. Uma página dupla ocupa 2 números e começa sempre numa página par (à esquerda);
-    se calhar numa página ímpar, sai como página inteira e fica marcada (demoted). */
+/** Physical pages of the book. A double-page spread takes 2 numbers and always starts on an even (left) page;
+    if it falls on an odd page, it becomes a full page and is flagged (demoted). */
 function physicalPages(pages) {
   const out = [];
   let num = 1;
@@ -2272,7 +2272,7 @@ function physicalPages(pages) {
   }
   return out;
 }
-/** id da página → { label: '4' ou '4–5', demoted } */
+/** page id → { label: '4' or '4–5', demoted } */
 function pageLabels(phys) {
   const m = new Map();
   for (const e of phys) {
@@ -2285,7 +2285,7 @@ function clampNum(v, min, max, def) {
   const n = typeof v === 'number' ? v : parseFloat(v);
   return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n * 2) / 2)) : def;
 }
-/** Migra e repara um álbum guardado (versões antigas incluídas). Devolve true se mudou. */
+/** Migrates and repairs a stored album (including old versions). Returns true if it changed. */
 function normalizeAlbum(album, map) {
   let dirty = false;
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -2294,14 +2294,14 @@ function normalizeAlbum(album, map) {
   const orphans = [...map.values()].filter(p => !seen.has(p.id)).sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(p => p.id);
   if (orphans.length || ids.length !== (Array.isArray(album.photoIds) ? album.photoIds.length : -1)) dirty = true;
   album.photoIds = ids.concat(orphans);
-  if (!Array.isArray(album.pages)) {                     // álbuns da versão 1: "layouts" → "pages"
+  if (!Array.isArray(album.pages)) {                     // version 1 albums: "layouts" → "pages"
     album.pages = (Array.isArray(album.layouts) ? album.layouts : [])
       .filter(t => typeof t === 'string' && PHOTO_LAYOUTS.includes(t)).map(type => ({ id: newId(), type, bg: null }));
     dirty = true;
   }
   if ('layouts' in album) { delete album.layouts; dirty = true; }
-  // Até à 2.5 as fotografias corriam pelas páginas, por ordem. A partir da 2.6 cada página guarda as suas:
-  // os álbuns antigos são convertidos uma vez, exatamente como apareciam.
+  // Up to 2.5, photos flowed through the pages in order. Since 2.6, each page keeps its own:
+  // old albums are converted once, exactly as they looked.
   let raw = album.pages.filter(p => p && typeof p === 'object');
   if (raw.some(p => !Array.isArray(p.ids))) { raw = flowPages(raw, album.photoIds, map); dirty = true; }
   const placed = new Set();
@@ -2344,7 +2344,7 @@ function normalizeAlbum(album, map) {
   };
   if (!same(print, album.print)) { album.print = print; dirty = true; }
   if (!UID_RE.test(album.uid || '')) { album.uid = newId(); dirty = true; }
-  // Nenhuma fotografia se perde: as que não estão em nenhuma página (nem só na capa ou na contracapa) vão para o fim.
+  // No photo is lost: those on no page (and not only on the front or back cover) go to the end.
   const used = new Set([album.coverPhotoId, ...album.back.photoIds].filter(Boolean));
   const loose = album.photoIds.filter(id => !placed.has(id) && !used.has(id));
   if (loose.length) { album.pages.push(...autoPages(loose, map, lastPhotoType(album))); dirty = true; }
@@ -2354,7 +2354,7 @@ function normalizeAlbum(album, map) {
   return dirty;
 }
 /* =====================================================================
-   7. CARREGAMENTO PREGUIÇOSO DE IMAGENS (poupa memória no telemóvel)
+   7. LAZY IMAGE LOADING (saves memory on the phone)
    ===================================================================== */
 class Lazy {
   constructor(root, margin) {
@@ -2409,7 +2409,7 @@ function lazyImg(pid, kind, lazy, props = {}, { focus = null, zoom = 0 } = {}) {
   return img;
 }
 /* =====================================================================
-   8. FOLHAS + BOTÃO "VOLTAR" DO ANDROID (history API)
+   8. SHEETS + ANDROID BACK BUTTON (history API)
    ===================================================================== */
 const openSheets = [];
 function historyBack() {
@@ -2463,7 +2463,7 @@ async function actionSheet(title, items) {
     if (it.href) return h('a', { class: 'menu-item', href: it.href, target: '_blank', rel: 'noopener noreferrer', onclick: () => d.close('') }, content);
     return h('button', {
       type: 'button', class: 'menu-item' + (it.danger ? ' danger' : ''), disabled: !!it.disabled,
-      // "now" corre ainda dentro do toque (necessário para abrir o seletor de ficheiros)
+      // "now" still runs inside the tap (needed to open the file picker)
       onclick: () => { if (it.now) it.now(); d.close(String(i)); }
     }, content);
   }));
@@ -2474,11 +2474,11 @@ async function actionSheet(title, items) {
 }
 
 /* =====================================================================
-   9. ESTADO + VISTAS
+   9. STATE + VIEWS
    ===================================================================== */
 const state = { view: 'library', album: null, photos: new Map(), pages: [], phys: [], labels: new Map(), pageIdx: 0, backIdx: -1, lazy: null, libLazy: null, opening: false, orgRender: null, pickTarget: null, autoDraft: null };
 
-/* ---------- Configuração do apoio (lida do bloco JSON no topo do ficheiro) ---------- */
+/* ---------- Support settings (read from the JSON block at the top of the file) ---------- */
 const COINS = Object.freeze([
   { id: 'BTC',  name: 'Bitcoin',  net: 'Bitcoin',           re: /^(bc1[02-9ac-hj-np-z]{11,87}|BC1[02-9AC-HJ-NP-Z]{11,87}|[13][1-9A-HJ-NP-Za-km-z]{25,34})$/ },
   { id: 'ETH',  name: 'Ethereum', net: 'Ethereum (ERC-20)', re: /^0x[0-9a-fA-F]{40}$/ },
@@ -2487,22 +2487,22 @@ const COINS = Object.freeze([
   { id: 'DOGE', name: 'Dogecoin', net: 'Dogecoin',          re: /^[DA9][1-9A-HJ-NP-Za-km-z]{25,34}$/ }
 ]);
 const PLACEHOLDER_RE = /COLOCA_AQUI|O_TEU_|YOUR_|PLACEHOLDER/i;
-/** Lê e valida a configuração. Tudo o que não passar na validação fica escondido ou desativado. */
+/** Reads and validates the settings. Anything that fails validation is hidden or disabled. */
 function loadSupportConfig() {
   const cfg = { sponsors: null, liberapay: null, coins: [] };
   let raw = null;
   try {
     const el = document.getElementById('folio-config');
     if (el && el.type === 'application/json' && el.textContent.length < 20000) raw = JSON.parse(el.textContent);
-  } catch (e) { console.warn('Configuração do apoio com JSON inválido:', e.message); }
+  } catch (e) { console.warn('Support settings contain invalid JSON:', e.message); }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return cfg;
-  // Cada link só é aceite no domínio oficial da plataforma e no formato esperado.
+  // Each link is accepted only on the platform's official domain and in the expected format.
   const platformLink = (value, hostOk, pathRe, hint) => {
     if (typeof value !== 'string' || !value.trim()) return null;
     const url = safeHttpsUrl(value.trim());
     const u = url ? new URL(url) : null;
     if (u && hostOk(u.hostname) && pathRe.test(u.pathname) && !u.search && !u.hash) return { url: u.href, ready: !PLACEHOLDER_RE.test(u.pathname) };
-    console.warn('Link inválido — formato esperado: ' + hint);
+    console.warn('Invalid link, expected format: ' + hint);
     return null;
   };
   cfg.sponsors = platformLink(raw.githubSponsors, host => host === 'github.com',
@@ -2520,7 +2520,7 @@ function loadSupportConfig() {
       if (typeof entry.memo === 'string') memo = cleanText(entry.memo, 64);
     }
     address = address.trim();
-    if (!address) continue;                                    // vazio → moeda escondida
+    if (!address) continue;                                    // empty → coin hidden
     const status = PLACEHOLDER_RE.test(address) ? 'placeholder' : (c.re.test(address) ? 'ok' : 'invalid');
     if (status === 'invalid') console.warn(`Endereço ${c.id} com formato inválido — verifica a configuração.`);
     cfg.coins.push({ id: c.id, name: c.name, network, memo, status, address: status === 'ok' ? address : '' });
@@ -2539,7 +2539,7 @@ const Busy = {
     $('#busy-cancel').hidden = !cancellable;
     const b = $('#busy');
     b.hidden = false;
-    if (!b.open) { try { b.showModal(); } catch (_) { b.show(); } }   // fica por cima das folhas abertas
+    if (!b.open) { try { b.showModal(); } catch (_) { b.show(); } }   // stays above the open sheets
   },
   progress(done, total, detail) {
     $('#busy-bar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
@@ -2555,7 +2555,7 @@ function showView(name) {
   $('#view-lock').hidden = name !== 'lock';
 }
 
-/* ---------- Capa ---------- */
+/* ---------- Cover ---------- */
 function buildCover(album, { size = 'card', lazy = null, kind = 'thumb', exact = false } = {}) {
   const hasPhoto = !!(lazy && album.coverPhotoId && Array.isArray(album.photoIds) && album.photoIds.includes(album.coverPhotoId));
   const art = !hasPhoto && typeof album.coverArt === 'string' && Object.hasOwn(ARTS, album.coverArt) ? album.coverArt : null;
@@ -2585,7 +2585,7 @@ function fillCover(el, album, size = 'card') {
   applyFonts(el, album);
   el.querySelector('.cover-dates').textContent = coverDates(album, size === 'full' || el.dataset.exact === '1');
 }
-/* ---------- Estante ---------- */
+/* ---------- Shelf ---------- */
 async function showLibrary() {
   if (state.lazy) { state.lazy.destroy(); state.lazy = null; }
   $('#track').replaceChildren();
@@ -2615,7 +2615,7 @@ async function renderLibrary() {
   $('#lib-date').textContent = FMT_HEAD.format(new Date());
 }
 
-/* ---------- Leitor ---------- */
+/* ---------- Reader ---------- */
 async function openAlbum(id, { push = true } = {}) {
   if (state.opening) return;
   state.opening = true;
@@ -2716,7 +2716,7 @@ function backCoverPage(album) {
     h('span', { class: 'back-foot' }, h('span', { class: 'back-rule' }), h('span', { class: 'back-title', text: album.title || '' }))));
   return page;
 }
-/** Cores do texto de uma página conforme o fundo. */
+/** Text colours of a page, based on its background. */
 function paintPageBg(el, bg) {
   const c = validColor(bg);
   if (!c) return;
@@ -2771,7 +2771,7 @@ function pageEl(pg, i) {
     section.append(textBlock(pg));
     return withNum(section);
   }
-  if (!photos.length) {                                    // página de fotografias ainda sem fotografia
+  if (!photos.length) {                                    // photo page that has no photo yet
     section.append(h('button', { type: 'button', class: 'slot-page', 'aria-label': 'Escolher a fotografia desta página', onclick: () => editPage(pg.id) },
       icon('image'), h('span', { class: 'slot-t', text: `${LAYOUT_NAMES[type] || 'Página'} sem fotografia` }),
       h('span', { class: 'slot-s', text: 'Toca para escolher uma do álbum ou da galeria' })));
@@ -2781,7 +2781,7 @@ function pageEl(pg, i) {
     quotePage(section, pg, photos[0], bleed);
     return bleed ? section : withNum(section);
   }
-  if (bleed && (type === 'duo' || type === 'grid') && photos.length > 1) {   // ponta a ponta: sem margens nem número
+  if (bleed && (type === 'duo' || type === 'grid') && photos.length > 1) {   // edge to edge: no margins and no page number
     const side = type === 'duo' && photos.every(isPortrait);
     section.append(h('div', { class: type === 'duo' ? 'bl ' + (side ? 'bl-side' : 'bl-stack') : `bl bl-grid n${photos.length}` },
       photos.map((p, k) => bleedCell(p, { small: type === 'grid' && !(k === 0 && photos.length === 3) }))));
@@ -2803,7 +2803,7 @@ function pageEl(pg, i) {
     if (p.caption || p.date) section.append(h('div', { class: 'full-cap' },
       p.caption ? h('p', { class: 'cap-text', text: p.caption }) : null,
       p.date ? h('p', { class: 'cap-date', text: fmtDate(p.date) }) : null));
-    return section;                                       // página inteira: sem número
+    return section;                                       // full page: no page number
   }
   if (pg.type === 'hero' || photos.length === 1) {
     section.append(h('div', { class: 'lay lay-hero' }, figure(photos[0])));
@@ -2850,9 +2850,9 @@ function emptyPage() {
         h('button', { type: 'button', class: 'btn btn-ink', onclick: pickPhotos }, icon('image'), 'Adicionar fotografias'))));
 }
 
-/* ---------- Tipos e tamanhos de letra (por álbum) ----------
-   As letras vêm com a app (pasta fonts/, licença SIL OFL): o PDF sai igual em qualquer telemóvel.
-   "Clássica" usa as letras do próprio aparelho, como nas versões anteriores. */
+/* ---------- Font styles and sizes (per album) ----------
+   The fonts ship with the app (fonts/ folder, SIL OFL licence), so the PDF looks the same on any phone.
+   "Clássica" (classic) uses the device's own fonts, as in earlier versions. */
 const FONT_SETS = Object.freeze({
   classic: Object.freeze({ name: 'Clássica', wf: 0.52 }),
   garamond: Object.freeze({ name: 'Garamond', title: '"Folio Crimson"', text: '"Folio Crimson"', label: '"Folio DM Sans"', wf: 0.5 }),
@@ -2874,7 +2874,7 @@ function fontStacks(album) {
     ts: (TEXT_SIZES[album && album.textSize] || TEXT_SIZES.normal).k
   };
 }
-/** Aplica as letras do álbum a um elemento (capa, páginas, organizador). */
+/** Applies the album's fonts to an element (cover, pages, organiser). */
 function applyFonts(el, album) {
   const f = fontStacks(album);
   el.style.setProperty('--serif', f.text);
@@ -2884,7 +2884,7 @@ function applyFonts(el, album) {
   el.style.setProperty('--ts', String(f.ts));
   el.classList.toggle('f-upper', f.upper);
 }
-/** Escolha do tipo de letra, cada opção escrita na própria letra. */
+/** Font picker: each option is written in its own font. */
 function fontPicker(container, value, onPick) {
   container.replaceChildren(...Object.entries(FONT_SETS).map(([key, f]) => {
     const st = fontStacks({ font: key });
@@ -2898,24 +2898,24 @@ function fontPicker(container, value, onPick) {
     return b;
   }));
 }
-/** Escolhe as letras da impressão (PDF e livro 3D) e espera que estejam carregadas. */
+/** Picks the fonts for printing (PDF and 3D book) and waits for them to load. */
 async function usePrintFonts(album) {
   const f = fontStacks(album);
   PF = { text: f.text, label: f.label, title: f.title, titleWeight: f.titleWeight, upper: f.upper, ts: f.ts, wf: f.wf };
   const want = [`400 20px ${f.text}`, `italic 400 20px ${f.text}`, `500 20px ${f.label}`, `${f.titleWeight} 20px ${f.title}`];
   if (document.fonts && document.fonts.load) {
-    try { await Promise.all(want.map(w => document.fonts.load(w, 'Áà Çç ãõ “”'))); } catch (_) { /* fica a letra de recurso */ }
+    try { await Promise.all(want.map(w => document.fonts.load(w, 'Áà Çç ãõ “”'))); } catch (_) { /* the fallback font is used */ }
   }
 }
-/** Ponto que fica à vista quando a fotografia é cortada. Sem escolha: centro; em fotografias altas
-    (telemóvel na vertical, 16:9, 20:9) um pouco acima do centro, onde costumam estar as caras. */
+/** Point that stays visible when the photo is cropped. By default the centre; for tall photos
+    (phone held upright, 16:9, 20:9) slightly above the centre, where faces usually are. */
 function focusOf(p) {
   const tall = p && p.w && p.h && p.h >= p.w * 1.3;
   return { fx: p && Number.isFinite(p.fx) ? p.fx : 0.5, fy: p && Number.isFinite(p.fy) ? p.fy : (tall ? 0.4 : 0.5) };
 }
 const focusPos = p => { const f = focusOf(p); return `${Math.round(f.fx * 1000) / 10}% ${Math.round(f.fy * 1000) / 10}%`; };
 
-/* ---------- Estilos do álbum ---------- */
+/* ---------- Album styles ---------- */
 const QUOTE_LIMIT = 300;
 const COVER_STYLES = Object.freeze({ classic: 'Clássica', big: 'Título grande' });
 const PAGE_STYLES = Object.freeze({ classic: 'Com margens', bleed: 'Ponta a ponta' });
@@ -2923,7 +2923,7 @@ const TITLE_ALIGNS = Object.freeze({ left: 'Esquerda', center: 'Centro', right: 
 const TITLE_SIZES = Object.freeze({ small: Object.freeze({ name: 'Pequeno', k: 0.8 }), normal: Object.freeze({ name: 'Normal', k: 1 }), large: Object.freeze({ name: 'Grande', k: 1.22 }) });
 const DATE_STYLES = Object.freeze({ full: 'Completa', month: 'Mês e ano', year: 'Só o ano', none: 'Nenhuma' });
 const FMT_YEAR = new Intl.DateTimeFormat('pt-PT', { year: 'numeric' });
-/** Datas da capa conforme o estilo escolhido (completa, mês e ano, só o ano ou nenhuma). */
+/** Cover dates in the chosen style (full, month and year, year only or none). */
 function coverDates(album, long = true) {
   const st = album.dateStyle || 'full';
   if (st === 'none') return '';
@@ -2931,8 +2931,8 @@ function coverDates(album, long = true) {
   return fmtRange(fmt, album.startDate, album.endDate);
 }
 const titleK = album => (TITLE_SIZES[album && album.titleSize] || TITLE_SIZES.normal).k;
-/** Tamanho (em cqw) do título grande da capa: cabe em até 3 linhas e, com fotografia ou ilustração,
-    não passa de cerca de um terço da capa (a fotografia fica sempre à vista). */
+/** Size (in cqw) of the large cover title: fits in up to 3 lines and, with a photo or an illustration,
+    takes no more than about a third of the cover (the photo always stays visible). */
 function bigTitleSize(t, wf = 0.52, tk = 1, media = false) {
   const words = String(t).split(/\s+/).filter(Boolean);
   const longest = Math.max(1, ...words.map(w => [...w].length));
@@ -2940,7 +2940,7 @@ function bigTitleSize(t, wf = 0.52, tk = 1, media = false) {
   const fit = Math.min(80 / ((wf + 0.04) * longest), 0.9 * 3 * 80 / (wf * len));
   let z = Math.max(10 * Math.min(1, tk), Math.min(34 * tk, tk < 1 ? fit * tk : fit));
   const maxH = (media ? 44 : 76) * Math.max(1, tk);
-  const lines = size => {                                 // quebra de linha aproximada, palavra a palavra
+  const lines = size => {                                 // approximate line breaking, word by word
     const per = 80 / (wf * size);
     let n = 1, used = 0;
     for (const w of words) { const l = [...w].length; if (used && used + 1 + l > per) { n++; used = l; } else used += (used ? 1 : 0) + l; }
@@ -2950,23 +2950,23 @@ function bigTitleSize(t, wf = 0.52, tk = 1, media = false) {
   return z;
 }
 
-/* ---------- Zoom: afastar (mostra mais da fotografia, com margens) ou aproximar ---------- */
+/* ---------- Zoom: out (shows more of the photo, with margins) or in ---------- */
 const round3 = v => Math.round(v * 1000) / 1000;
 const clampZoom = v => (typeof v === 'number' && Number.isFinite(v) ? Math.round(Math.min(1, Math.max(-1, v)) * 100) / 100 : 0);
 const zoomOf = p => clampZoom(p && p.z);
 const validFocus = f => (f && typeof f === 'object' && Number.isFinite(f.fx) && Number.isFinite(f.fy)
   ? { fx: round3(Math.min(1, Math.max(0, f.fx))), fy: round3(Math.min(1, Math.max(0, f.fy))) } : null);
-/** Escala em relação a "preencher a caixa". R = preencher ÷ caber inteira (≥ 1).
-    z = −1: fotografia inteira; 0: preenche; 1: o dobro. */
+/** Scale relative to "filling the box". R = fill ÷ fit (≥ 1).
+    z = −1: whole photo; 0: fills the box; 1: twice as large. */
 const zoomScale = (z, R) => (z < 0 ? 1 + (1 - 1 / R) * z : 1 + z);
-/** Ajusta no ecrã uma imagem com zoom (classe .zm), conforme a caixa onde está. */
+/** Fits a zoomed image (class .zm) on screen, based on the box it is in. */
 function fitZoom(img) {
   const w = img.clientWidth, hh = img.clientHeight, r = parseFloat(img.dataset.r), z = parseFloat(img.dataset.z);
   if (!w || !hh || !r || !Number.isFinite(z)) return;
   const A = w / hh, R = Math.max(A / r, r / A);
   img.style.setProperty('--zk', (R * zoomScale(z, R)).toFixed(4));
 }
-/** Fotografia como aparece no álbum (sem data, se o álbum esconder as datas). */
+/** Photo as shown in the album (without a date if the album hides dates). */
 function shownPhoto(id) {
   const p = state.photos.get(id);
   return p && p.date && state.album && state.album.showDates === false ? { ...p, date: null } : p;
@@ -2974,7 +2974,7 @@ function shownPhoto(id) {
 function datelessPhotos() {
   return new Map([...state.photos].map(([k, p]) => [k, p.date ? { ...p, date: null } : p]));
 }
-/** Uma fotografia de ponta a ponta, com a legenda por cima (só se houver). */
+/** An edge-to-edge photo with its caption on top (only if there is one). */
 function bleedCell(p, { small = false, cap = true } = {}) {
   const showCap = cap && (p.caption || p.date);
   return h('button', { type: 'button', class: 'bl-cell' + (zoomOf(p) < 0 ? ' zo' : ''), 'aria-label': 'Editar legenda e posição', onclick: () => editPhoto(p.id) },
@@ -2983,7 +2983,7 @@ function bleedCell(p, { small = false, cap = true } = {}) {
       p.caption ? h('span', { class: 'cap-text', text: p.caption }) : null,
       p.date ? h('span', { class: 'cap-date', text: fmtDate(p.date) }) : null) : null);
 }
-/** Página com uma fotografia e uma frase. */
+/** Page with a photo and a quote. */
 function quotePage(section, pg, p, bleed) {
   const photo = bleed ? bleedCell(p, { cap: false })
     : h('button', { type: 'button', class: 'qp-ph', 'aria-label': 'Editar fotografia', onclick: () => editPhoto(p.id) },
@@ -2994,7 +2994,7 @@ function quotePage(section, pg, p, bleed) {
   section.append(h('div', { class: 'qp' + (bleed ? ' qp-bleed' : '') }, photo, txt));
 }
 
-/* ---------- Legendas: escrever só nas fotografias que escolheres ---------- */
+/* ---------- Captions: write only on the photos you choose ---------- */
 async function captionsEditor() {
   const album = state.album;
   if (!album) return;
@@ -3015,7 +3015,7 @@ async function captionsEditor() {
   list.replaceChildren(...rows.map(r => r.li));
   $('#cp-done').onclick = () => d.close('done');
   body.scrollTop = 0;
-  await openSheet(d);                                   // fechar de qualquer forma guarda: não se perde o que escreveste
+  await openSheet(d);                                   // closing in any way saves: nothing you wrote is lost
   lazy.destroy();
   let n = 0;
   try {
@@ -3029,7 +3029,7 @@ async function captionsEditor() {
   if (n) { toast(n > 0 ? `${plural(n, 'legenda guardada', 'legendas guardadas')}.` : 'Alteração guardada.'); renderReader({ page: state.pageIdx }); }
 }
 
-/* ---------- Álbum automático: estilo → fotografias → álbum montado → 3D ---------- */
+/* ---------- Automatic album: style → photos → finished album → 3D ---------- */
 function autoTitle(dates) {
   if (!dates.length) return 'Álbum de viagem';
   const a = toDate(dates[0]), b = toDate(dates[dates.length - 1]);
@@ -3062,7 +3062,7 @@ async function autoWizard() {
   swatchPicker($('#au-colors'), draft.color, c => { draft.color = c; fillCover(cover, draft); });
   $('#au-pick').onclick = () => {
     state.autoDraft = { ...draft, title: cleanText(titleIn.value, 120) };
-    $('#file-auto').click();                            // ainda dentro do toque: o Android abre a galeria
+    $('#file-auto').click();                            // still inside the tap: Android opens the gallery
     d.close('pick');
   };
   $('#au-blank').onclick = () => d.close('blank');
@@ -3094,7 +3094,7 @@ async function autoAlbum(files, draft) {
     if (Busy.cancelled) break;
     Busy.progress(i, list.length + 1, `${i + 1} de ${list.length} · a comprimir e a remover metadados`);
     try { added.push(await ingestFile(list[i], album.id)); }
-    catch (e) { if (e && e.name === 'QuotaExceededError') { fatal = e; break; } failed++; console.warn('Falha ao importar', e); }
+    catch (e) { if (e && e.name === 'QuotaExceededError') { fatal = e; break; } failed++; console.warn('Import failed', e); }
   }
   if (!added.length) {
     await DB.deleteAlbum(album.id).catch(() => {});
@@ -3126,7 +3126,7 @@ async function autoAlbum(files, draft) {
 }
 
 /* =====================================================================
-   10. EDIÇÃO — álbum, capa e contracapa, fotografia, páginas
+   10. EDITING: album, front and back cover, photo, pages
    ===================================================================== */
 
 function segmented(container, options, current, onPick) {
@@ -3138,7 +3138,7 @@ function segmented(container, options, current, onPick) {
     }
   }, label)));
 }
-/** Paleta de cores (com "Papel" e "Branco" opcionais) + cor personalizada. */
+/** Colour palette (with optional "Papel" (paper) and "Branco" (white)) + custom colour. */
 function swatchPicker(container, value, onPick, { withPaper = false } = {}) {
   let current = validColor(value);
   const opts = (withPaper ? [[null, 'Papel'], ['#ffffff', 'Branco']] : []).concat(COLORS);
@@ -3172,7 +3172,7 @@ async function editAlbum(album, { focus = null } = {}) {
     ? { title: '', subtitle: '', startDate: null, endDate: null, color: DEFAULT_COLOR, coverPhotoId: null, coverArt: null, coverFocus: null, coverZoom: 0,
         format: DEFAULT_FORMAT, coverStyle: 'classic', pageStyle: 'classic', titleAlign: 'left', titleSize: 'normal', dateStyle: 'full', pageNumbers: true,
         font: 'classic', textSize: 'normal', back: { text: '', photoIds: [] }, photoIds: [], pages: [] }
-    : album;                                              // álbum existente: as alterações aplicam-se e guardam-se logo
+    : album;                                              // existing album: changes are applied and saved right away
   $('#al-heading').textContent = isNew ? 'Novo álbum' : 'Capa e contracapa';
   $('#al-save').textContent = isNew ? 'Criar álbum' : 'Feito';
   $('#al-auto').hidden = isNew;
@@ -3183,7 +3183,7 @@ async function editAlbum(album, { focus = null } = {}) {
   $('#al-delete').hidden = isNew;
   $('#al-delete').onclick = () => d.close('delete');
 
-  // Guardar automático (só em álbuns que já existem)
+  // Autosave (only for albums that already exist)
   let timer = 0, pending = false;
   const flush = async () => {
     clearTimeout(timer); timer = 0;
@@ -3198,7 +3198,7 @@ async function editAlbum(album, { focus = null } = {}) {
   let preview = null;
   const rebuild = () => { preview = buildCover(a, { size: 'card', lazy, exact: true }); previewBox.replaceChildren(preview); };
   const refresh = () => { if (preview) fillCover(preview, a); };
-  const coverImg = () => {                                // enquadramento da fotografia da capa, sem recarregar a imagem
+  const coverImg = () => {                                // framing of the cover photo, without reloading the image
     const img = preview && preview.querySelector('.cover-photo img'), p = state.photos.get(a.coverPhotoId);
     if (!img || !p) return;
     const f = validFocus(a.coverFocus) || focusOf(p), z = clampZoom(a.coverZoom);
@@ -3209,7 +3209,7 @@ async function editAlbum(album, { focus = null } = {}) {
   };
   fTitle.oninput = () => { a.title = cleanText(fTitle.value, 120); refresh(); touch(600); };
   fSub.oninput = () => { a.subtitle = cleanText(fSub.value, 160); refresh(); touch(600); };
-  fTitle.onchange = fSub.onchange = () => frame();     // a área da fotografia depende do título e do subtítulo
+  fTitle.onchange = fSub.onchange = () => frame();     // the photo area depends on the title and the subtitle
   fStart.oninput = () => { a.startDate = validDate(fStart.value); refresh(); touch(600); };
   fEnd.oninput = () => { a.endDate = validDate(fEnd.value); refresh(); touch(600); };
   fBack.oninput = () => { a.back.text = cleanText(fBack.value, 220, true); touch(600); };
@@ -3225,7 +3225,7 @@ async function editAlbum(album, { focus = null } = {}) {
   segmented($('#al-pstyle'), Object.entries(PAGE_STYLES), a.pageStyle || 'classic', v => { a.pageStyle = v; touch(0); });
   segmented($('#al-pnum'), [[true, 'Mostrar'], [false, 'Esconder']], a.pageNumbers !== false, v => { a.pageNumbers = v; touch(0); });
 
-  // Posição e zoom da fotografia da capa
+  // Position and zoom of the cover photo
   let stopFrame = () => {};
   const frame = () => {
     stopFrame(); stopFrame = () => {};
@@ -3239,7 +3239,7 @@ async function editAlbum(album, { focus = null } = {}) {
     });
   };
 
-  // Imagem da capa: só cor, uma ilustração, uma fotografia do álbum ou uma da galeria só para a capa
+  // Cover image: colour only, an illustration, a photo from the album or one from the gallery just for the cover
   const pick = $('#al-pick');
   let pickLazy = null;
   const markCover = () => pick.querySelectorAll('button:not([data-add])').forEach(b => {
@@ -3275,7 +3275,7 @@ async function editAlbum(album, { focus = null } = {}) {
     markCover();
   };
 
-  // Contracapa: até 4 fotografias (do álbum ou da galeria)
+  // Back cover: up to 4 photos (from the album or the gallery)
   const backPick = $('#al-back-pick');
   let backLazy = null;
   const markBack = () => backPick.querySelectorAll('button[data-pid]').forEach(b => {
@@ -3373,19 +3373,19 @@ async function saveAlbum(album) {
   try { await DB.putAlbum(album); return true; }
   catch (e) { toast(explain(e, 'Não foi possível guardar as alterações.')); return false; }
 }
-/** Atualiza o que está por baixo das folhas abertas (o organizador de páginas, se estiver aberto, ou o leitor). */
+/** Refreshes what is under the open sheets (the page organiser, if open, or the reader). */
 function refreshViews({ pid = null, pageId = null } = {}) {
   if (state.orgRender) state.orgRender();
   else if (state.view === 'album' && state.album) renderReader({ page: state.pageIdx, pid, pageId });
 }
-/** Abre a galeria (tem de correr ainda dentro do toque) e entrega os ficheiros escolhidos a `done`. */
+/** Opens the gallery (must still run inside the tap) and passes the chosen files to `done`. */
 function pickFiles({ multiple = false, done }) {
   const input = $('#file-pick');
   input.multiple = multiple;
   state.pickTarget = { done };
   input.click();
 }
-/** Prepara fotografias da galeria (comprime e tira os metadados). Devolve as que ficaram guardadas. */
+/** Prepares gallery photos (compresses them and strips the metadata). Returns the ones that were saved. */
 async function ingestFiles(files, { title = 'A preparar as fotografias', max = Infinity } = {}) {
   const album = state.album;
   if (!album || !files.length) return [];
@@ -3400,7 +3400,7 @@ async function ingestFiles(files, { title = 'A preparar as fotografias', max = I
     if (Busy.cancelled) break;
     Busy.progress(i, list.length, `${i + 1} de ${list.length} · a comprimir e a remover metadados`);
     try { added.push(await ingestFile(list[i], album.id)); }
-    catch (e) { if (e && e.name === 'QuotaExceededError') { fatal = e; break; } failed++; console.warn('Falha ao importar', e); }
+    catch (e) { if (e && e.name === 'QuotaExceededError') { fatal = e; break; } failed++; console.warn('Import failed', e); }
   }
   for (const p of added) state.photos.set(p.id, p);
   const info = { failed, fatal, cancelled: Busy.cancelled, limited: files.length > list.length };
@@ -3411,7 +3411,7 @@ async function ingestFiles(files, { title = 'A preparar as fotografias', max = I
   added.info = info;
   return added;
 }
-/** Caixa onde a fotografia aparece na página impressa: proporção e se é cortada (cover) ou mostrada inteira (contain). */
+/** Box where the photo appears on the printed page: aspect ratio, and whether it is cropped (cover) or shown whole (contain). */
 function photoBox(album, pid) {
   const fmt = FORMATS[album.format] || FORMATS[DEFAULT_FORMAT];
   const spec = printSpec(album, { preview: true });
@@ -3431,7 +3431,7 @@ function pageBgFor(album, pid) {
   const s = slotOf(album, pid);
   return (s && validColor(s.pg.bg)) || (album.print && album.print.paper === 'cream' ? PAPER : '#ffffff');
 }
-/** Enquadramento e zoom: toca no ponto mais importante; afasta ou aproxima. A caixa pequena mostra o corte real. */
+/** Framing and zoom: tap the most important point; zoom out or in. The small box shows the actual crop. */
 function framer(box, { pid, aspect, focus, zoom = null, bg = null, onChange }) {
   const p = state.photos.get(pid);
   if (!p) { box.replaceChildren(); return () => {}; }
@@ -3496,7 +3496,7 @@ async function editPhoto(pid, { fromPage = false } = {}) {
   $('#ph-cover').textContent = isCover ? 'É a fotografia da capa' : 'Usar na capa';
   $('#ph-page').hidden = fromPage || idx < 0;
   for (const [sel, val] of [['#ph-prev', 'prev'], ['#ph-next', 'next'], ['#ph-swap', 'swap'], ['#ph-cover', 'cover'], ['#ph-delete', 'delete'], ['#ph-page', 'page']]) $(sel).onclick = () => d.close(val);
-  // Guardar automático: cada alteração fica gravada sem ser preciso carregar em nada
+  // Autosave: every change is stored without pressing anything
   let timer = 0, dirty = false;
   const persist = async () => {
     clearTimeout(timer); timer = 0;
@@ -3566,7 +3566,7 @@ async function removePhoto(pid, { keepPageId = null } = {}) {
   state.photos.delete(pid);
   blobCache.delete(pid);
 }
-/** Apaga as fotografias que só estavam na capa ou na contracapa e deixaram de ser usadas. */
+/** Deletes photos that were only on the front or back cover and are no longer used. */
 async function dropUnused(album) {
   const pl = placedIds(album), used = new Set([album.coverPhotoId, ...album.back.photoIds].filter(Boolean));
   const gone = album.photoIds.filter(id => !pl.has(id) && !used.has(id));
@@ -3577,7 +3577,7 @@ async function dropUnused(album) {
   for (const id of gone) { state.photos.delete(id); blobCache.delete(id); }
 }
 
-/** Escolher uma fotografia do álbum (com o número da página onde está). Devolve o id, ou '' se cancelar. */
+/** Pick a photo from the album (with the number of its page). Returns the id, or '' if cancelled. */
 async function choosePhoto({ title, sub, ids, gallery = null }) {
   const album = state.album, d = $('#dlg-swap'), grid = $('#sw-grid');
   if (!album || d.open) return '';
@@ -3602,7 +3602,7 @@ async function choosePhoto({ title, sub, ids, gallery = null }) {
   lazy.destroy(); grid.replaceChildren();
   return r && r.startsWith('pid:') ? r.slice(4) : '';
 }
-/** Trocar uma fotografia: com outra do álbum (trocam de lugar) ou por uma nova da galeria. */
+/** Swap a photo: with another one in the album (they trade places) or for a new one from the gallery. */
 async function swapPhoto(pid) {
   const album = state.album;
   if (!album) return false;
@@ -3627,15 +3627,15 @@ async function replaceWithFile(pid, file) {
   album.photoIds.push(meta.id);
   if (album.coverPhotoId === pid) album.coverPhotoId = meta.id;
   album.back.photoIds = album.back.photoIds.map(x => x === pid ? meta.id : x);
-  if (s) album.pages.push(...autoPages([pid], state.photos, lastPhotoType(album)));   // a antiga não se perde: vai para o fim
+  if (s) album.pages.push(...autoPages([pid], state.photos, lastPhotoType(album)));   // the old one is not lost: it goes to the end
   await saveAlbum(album);
   refreshViews({ pid: meta.id });
   toast('Fotografia trocada. A antiga passou para o fim do álbum.', 4800);
   return true;
 }
-/* ---------- Página (layout, fotografias, texto, fundo): guarda sozinha ---------- */
+/* ---------- Page (layout, photos, text, background): saves by itself ---------- */
 function afterPagesChanged(focusPageId) {
-  if (state.orgRender) state.orgRender();          // organizador aberto: atualiza-o (o leitor atualiza ao fechar)
+  if (state.orgRender) state.orgRender();          // organiser open: refresh it (the reader refreshes on close)
   else renderReader({ page: state.pageIdx, pageId: focusPageId });
 }
 const POS_NAMES = Object.freeze({ t: 'Em cima', m: 'Ao meio', b: 'Em baixo', l: 'à esquerda', c: 'ao centro', r: 'à direita' });
@@ -3647,7 +3647,7 @@ async function editPage(pageId) {
   const cur = () => album.pages.find(p => p.id === curId);
   const body = d.querySelector('.sheet-body');
 
-  // Guardar automático
+  // Autosave
   let saveTimer = 0, pending = false;
   const flush = async () => {
     clearTimeout(saveTimer); saveTimer = 0;
@@ -3658,7 +3658,7 @@ async function editPage(pageId) {
   };
   const touch = (ms = 0) => { pending = true; clearTimeout(saveTimer); saveTimer = setTimeout(flush, ms); schedulePaint(); };
 
-  // Pré-visualização: a página desenhada como vai sair impressa
+  // Preview: the page drawn as it will be printed
   const canvas = $('#pg-canvas');
   let ptoken = 0, paintTimer = 0;
   const schedulePaint = () => { clearTimeout(paintTimer); paintTimer = setTimeout(() => { paint().catch(e => console.warn(e)); }, 120); };
@@ -3698,7 +3698,7 @@ async function editPage(pageId) {
     render(); touch(0);
   };
 
-  // Fotografias da página
+  // Photos on the page
   let sLazy = null;
   const renderSlots = () => {
     const pg = cur(), cap = capOf(pg.type), box = $('#pg-slots'), note = $('#pg-slots-note');
@@ -3767,7 +3767,7 @@ async function editPage(pageId) {
     ]);
   };
 
-  // Texto
+  // Text
   const eyeIn = $('#pg-eyebrow'), titleIn = $('#pg-title'), bodyIn = $('#pg-body');
   const loadText = () => { const pg = cur(); eyeIn.value = pg.eyebrow || ''; titleIn.value = pg.title || ''; bodyIn.value = pg.body || ''; };
   eyeIn.oninput = () => { cur().eyebrow = cleanText(eyeIn.value, TEXT_LIMITS.eyebrow); touch(600); };
@@ -3818,7 +3818,7 @@ async function editPage(pageId) {
   };
   const render = () => { if (!cur()) return; renderHead(); renderFields(); renderSlots(); schedulePaint(); };
 
-  // Mover, acrescentar e apagar
+  // Move, add and delete
   const movePage = dir => {
     const i = album.pages.indexOf(cur()), j = i + dir;
     if (j < 0 || j >= album.pages.length) return;
@@ -3865,7 +3865,7 @@ async function editPage(pageId) {
   else if (r === 'deleted') toast('Página apagada.');
   return true;
 }
-/* ---------- Organizador em páginas duplas ---------- */
+/* ---------- Double-page organiser ---------- */
 function miniPage(pg, label, lazy, { wide = false, num = 0, jobs = null } = {}) {
   const album = state.album;
   const bleed = !!album && album.pageStyle === 'bleed' && pg.type !== 'text';
@@ -3875,7 +3875,7 @@ function miniPage(pg, label, lazy, { wide = false, num = 0, jobs = null } = {}) 
   const photos = pg.ids.map(id => state.photos.get(id)).filter(Boolean);
   const im = (p, cls) => lazyImg(p.id, 'thumb', lazy, { class: cls }, { zoom: zoomOf(p) });
   let drawn = false;
-  if (pg.type === 'text' || (pg.type === 'quote' && photos.length)) {     // texto e frase: desenhados como vão sair impressos
+  if (pg.type === 'text' || (pg.type === 'quote' && photos.length)) {     // text and quote: drawn as they will be printed
     const c = h('canvas', { class: 'mini-canvas', 'aria-hidden': 'true' });
     el.append(c);
     if (jobs) jobs.push({ c, pg, num });
@@ -3978,17 +3978,17 @@ async function organize() {
   renderReader({ page: state.pageIdx });
 }
 /* =====================================================================
-   11. IMPORTAR DA GALERIA
+   11. IMPORT FROM THE GALLERY
    ===================================================================== */
 async function ingestFile(file, albumId) {
-  if (!(file instanceof Blob)) throw new Error('Ficheiro inválido');
-  if (file.type && !file.type.startsWith('image/')) throw new Error('Não é uma imagem');
-  if (file.size === 0 || file.size > MAX_INPUT_BYTES) throw new Error('Tamanho inválido');
+  if (!(file instanceof Blob)) throw new Error('Invalid file');
+  if (file.type && !file.type.startsWith('image/')) throw new Error('Not an image');
+  if (file.size === 0 || file.size > MAX_INPUT_BYTES) throw new Error('Invalid size');
   const head = new Uint8Array(await file.slice(0, 256 * 1024).arrayBuffer());
-  const info = jpegInfo(head);   // null se não for JPEG
+  const info = jpegInfo(head);   // null if it is not a JPEG
   const out = await processImage(file, JPEG_QUALITY, info);
   let date = info ? info.date : null, ts = info ? info.ts : null;
-  // Sem EXIF: usa a data do ficheiro, exceto se for "agora" (cópia feita pelo seletor de fotos).
+  // No EXIF: uses the file date, unless it is "now" (a copy made by the photo picker).
   if (!date && file.lastModified && Date.now() - file.lastModified > 5 * 60e3) { date = isoDay(new Date(file.lastModified)); ts = file.lastModified; }
   const meta = { id: newId(), albumId, w: out.w, h: out.h, caption: '', date, ts, addedAt: Date.now(), bytes: out.full.size };
   await DB.addPhoto(meta, { full: out.full, thumb: out.thumb });
@@ -4003,7 +4003,7 @@ async function addPhotos(files) {
   added.sort((a, b) => (a.ts ?? 9e15) - (b.ts ?? 9e15));
   const ids = added.map(p => p.id);
   album.photoIds.push(...ids);
-  album.pages.push(...autoPages(ids, state.photos, lastPhotoType(album)));   // páginas novas no fim
+  album.pages.push(...autoPages(ids, state.photos, lastPhotoType(album)));   // new pages at the end
   if (!album.startDate && !album.endDate) {
     const dates = added.map(p => p.date).filter(Boolean).sort();
     if (dates.length) { album.startDate = dates[0]; album.endDate = dates[dates.length - 1]; }
@@ -4017,7 +4017,7 @@ async function addPhotos(files) {
   toast(msg, 4600);
 }
 /* =====================================================================
-   12. EXPORTAR / IMPORTAR ÁLBUM (partilha P2P, sem nuvem)
+   12. EXPORT / IMPORT AN ALBUM (peer-to-peer sharing, no cloud)
    ===================================================================== */
 async function exportAlbum(album) {
   if (!album) return;
@@ -4110,7 +4110,7 @@ async function showExport(blob, filename) {
   if (r === 'saved') toast('A guardar em Transferências…', 4200);
 }
 
-/** Trinco partilhado entre separadores: enquanto houver uma importação a decorrer, não se limpa nada. */
+/** Lock shared between tabs: while an import is running, nothing is cleaned up. */
 function importLock() {
   if (!navigator.locks) return Promise.resolve(() => {});
   return new Promise(resolve => {
@@ -4119,7 +4119,7 @@ function importLock() {
 }
 function sweepLeftovers() {
   if (!navigator.locks) return;
-  navigator.locks.request('folio-import', { ifAvailable: true }, async lock => { if (lock) await DB.sweep(); }).catch(e => console.warn('Limpeza:', e));
+  navigator.locks.request('folio-import', { ifAvailable: true }, async lock => { if (lock) await DB.sweep(); }).catch(e => console.warn('Cleanup:', e));
 }
 async function importAlbumFile(file) {
   if (!file) return;
@@ -4195,7 +4195,7 @@ async function importAlbumFile(file) {
     const map = new Map(metas.map(m => [m.id, m]));
     const pages = data.version === 3
       ? a.pages.map(({ photos, ...pg }) => ({ ...pg, ids: photos.map(i => written[i]) }))
-      : flowPages(a.pages, written, map);                   // ficheiros antigos: fotografias pela ordem, como eram mostradas
+      : flowPages(a.pages, written, map);                   // old files: photos in order, as they were shown
     album.pages = pages.map(sanitizePage).filter(Boolean);
     normalizeAlbum(album, map);
     await DB.putAlbum(album);
@@ -4214,17 +4214,17 @@ async function importAlbumFile(file) {
 }
 
 /* =====================================================================
-   12b. IMPRESSÃO — paginação em mm, desenho em canvas e PDF para gráfica
-   Tudo é calculado em milímetros e desenhado num <canvas> à resolução
-   escolhida. Cada página vira uma imagem JPEG dentro do PDF, com
-   MediaBox/BleedBox (com sangria) e TrimBox (formato final).
+   12b. PRINTING: pagination in mm, canvas drawing and PDF for the print shop
+   Everything is computed in millimetres and drawn on a <canvas> at the
+   chosen resolution. Each page becomes a JPEG image inside the PDF, with
+   MediaBox/BleedBox (including bleed) and TrimBox (final size).
    ===================================================================== */
 const SERIF = '"Cormorant Garamond","EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Noto Serif","Droid Serif",serif';
 const SANS = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
-const MPX = 10;                       // px por mm ao medir texto
+const MPX = 10;                       // px per mm when measuring text
 let measureCanvas = null;
 const mctx = () => (measureCanvas || (measureCanvas = document.createElement('canvas'))).getContext('2d');
-let PF = { text: SERIF, label: SANS, title: SERIF, titleWeight: 400, upper: false, ts: 1, wf: 0.52 };   // letras do álbum (usePrintFonts)
+let PF = { text: SERIF, label: SANS, title: SERIF, titleWeight: 400, upper: false, ts: 1, wf: 0.52 };   // album fonts (usePrintFonts)
 const fontStr = (f, k) => `${f.italic ? 'italic ' : ''}${f.weight || (f.family === 'title' ? PF.titleWeight : 400)} ${(f.size * k).toFixed(2)}px ${f.family === 'sans' ? PF.label : f.family === 'title' ? PF.title : PF.text}`;
 function setLetter(ctx, px) { if ('letterSpacing' in ctx) ctx.letterSpacing = (px > 0 ? px.toFixed(2) : '0') + 'px'; }
 function wrapText(ctx, text, maxW, maxLines) {
@@ -4234,7 +4234,7 @@ function wrapText(ctx, text, maxW, maxLines) {
     if (!words.length) { lines.push(''); continue; }
     let line = '';
     for (let w of words) {
-      while (ctx.measureText(w).width > maxW && w.length > 1) {          // palavras enormes partem-se
+      while (ctx.measureText(w).width > maxW && w.length > 1) {          // very long words are split
         let cut = w.length - 1;
         while (cut > 1 && ctx.measureText(w.slice(0, cut)).width > maxW) cut--;
         if (line) { lines.push(line); line = ''; }
@@ -4275,7 +4275,7 @@ const printFonts = (s, t = PF.ts) => ({
   title: { family: 'title', size: 9.5 * s * t, caps: PF.upper },
   body: { family: 'serif', italic: true, size: 4.1 * s * t }
 });
-/** Retângulo onde a fotografia fica desenhada numa caixa (com zoom e enquadramento), cortado pela caixa. */
+/** Rectangle where the photo is drawn inside a box (with zoom and framing), clipped to the box. */
 function drawnRect(p, x, y, w, hh, z = zoomOf(p), f = focusOf(p)) {
   if (!p || !p.w || !p.h || !z) return { x, y, w, h: hh };
   const C = Math.max(w / p.w, hh / p.h), c0 = Math.min(w / p.w, hh / p.h);
@@ -4286,7 +4286,7 @@ function drawnRect(p, x, y, w, hh, z = zoomOf(p), f = focusOf(p)) {
 }
 const fitContain = (p, bw, bh) => { const r = ratio(p); let w = bw, hh = bw / r; if (hh > bh) { hh = bh; w = bh * r; } return { w: Math.max(1, w), h: Math.max(1, hh) }; };
 
-/** Paginação de uma página interior, em mm (origem = canto da sangria). */
+/** Layout of an inside page, in mm (origin = corner of the bleed). */
 function layoutInterior(pg, num, spec) {
   const { fmt, b, photos, paperBg } = spec;
   const W = fmt.w, H = fmt.h, S = Math.min(W, H), s = S / 200;
@@ -4294,7 +4294,7 @@ function layoutInterior(pg, num, spec) {
   const ops = [{ t: 'rect', x: 0, y: 0, w: W + 2 * b, h: H + 2 * b, fill: bg }];
   if (pg.blank) return ops;
   const ink = inkSet(bg), F = printFonts(s);
-  const right = num % 2 === 1;                          // páginas ímpares ficam à direita
+  const right = num % 2 === 1;                          // odd pages are on the right
   const m = { top: 0.08 * S, bottom: 0.11 * S, outer: 0.07 * S, inner: (BINDINGS[spec.binding] || BINDINGS.layflat).inner * S };
   const cb = { x: b + (right ? m.inner : m.outer), y: b + m.top, w: W - m.inner - m.outer, h: H - m.top - m.bottom };
   const list = pg.ids.map(id => photos.get(id)).filter(Boolean);
@@ -4340,10 +4340,10 @@ function layoutInterior(pg, num, spec) {
     for (const p of parts) { y += p.before || 0; ops.push(...p.emit(y)); y += p.h + (p.after || 0); }
   } else if (!list.length) {
     return ops;
-  } else if (type === 'quote') {                          // fotografia + frase na mesma página
+  } else if (type === 'quote') {                          // photo + quote on the same page
     const p = list[0], side = isPortrait(p) || W > H * 1.1;
     const PW = W + 2 * b, PH = H + 2 * b;
-    let photoBox, textBox;                                 // [x, y, w, h] em mm
+    let photoBox, textBox;                                 // [x, y, w, h] in mm
     if (bleedStyle) {
       if (side) {
         const pw = W * 0.55;
@@ -4380,7 +4380,7 @@ function layoutInterior(pg, num, spec) {
       if (signL.length) ops.push(linesOp(signL, F.eyebrow, cx, y + 5 * s, { align: 'center', color: ink.muted, lineH: 1.4 }));
     }
     if (bleedStyle) return ops;
-  } else if (bleedStyle && (type === 'duo' || type === 'grid')) {   // ponta a ponta: fotografias até ao corte
+  } else if (bleedStyle && (type === 'duo' || type === 'grid')) {   // edge to edge: photos run up to the trim
     const PW = W + 2 * b, PH = H + 2 * b, g = 1.6 * s, cx = b + W / 2, cy = b + H / 2, n = list.length;
     const sideBySide = type === 'duo' && (list.every(isPortrait) || W > H * 1.1);
     let rects;
@@ -4392,7 +4392,7 @@ function layoutInterior(pg, num, spec) {
     list.forEach((p, k) => {
       const [x, y, w, hh] = rects[k];
       ops.push(img(p, x, y, w, hh, 'cover'));
-      const rr = drawnRect(p, x, y, w, hh);                 // afastada: a legenda fica sobre a fotografia, não sobre a margem
+      const rr = drawnRect(p, x, y, w, hh);                 // zoomed out: the caption sits on the photo, not on the margin
       const vx0 = Math.max(rr.x, b), vx1 = Math.min(rr.x + rr.w, b + W), vy1 = Math.min(rr.y + rr.h, b + H);
       const pad = Math.min(0.055 * S, (vx1 - vx0) * 0.09);
       const c = capBlock(p, Math.min(vx1 - vx0 - 2 * pad, 110 * s), 2, wht);
@@ -4401,14 +4401,14 @@ function layoutInterior(pg, num, spec) {
         ops.push({ t: 'grad', x: rr.x, y: gy, w: rr.w, h: rr.y + rr.h - gy }, ...c.emit(vx0 + pad, ty));
       }
     });
-    return ops;                                           // sem número de página
+    return ops;                                           // no page number
   } else if (type === 'full') {
     const p = list[0], PW = W + 2 * b, PH = H + 2 * b;
     ops.push(img(p, 0, 0, PW, PH, 'cover'));
     if (p.caption || p.date) {
       const r = drawnRect(p, 0, 0, PW, PH), below = b + H - (r.y + r.h);
       const plain = capBlock(p, Math.min(cb.w, 110 * s), 2);
-      if (below >= plain.h + 0.1 * S) ops.push(...plain.emit(cb.x, r.y + r.h + (below - plain.h) / 2));   // afastada: legenda na margem, por baixo
+      if (below >= plain.h + 0.1 * S) ops.push(...plain.emit(cb.x, r.y + r.h + (below - plain.h) / 2));   // zoomed out: caption in the margin below
       else {
         const white = { ink: '#ffffff', ink2: 'rgba(255,255,255,0.95)', muted: 'rgba(255,255,255,0.8)' };
         const c = capBlock(p, Math.min(cb.w, 110 * s), 2, white);
@@ -4417,7 +4417,7 @@ function layoutInterior(pg, num, spec) {
         ops.push(...c.emit(Math.max(cb.x, r.x + 0.04 * S), y));
       }
     }
-    return ops;                                           // página inteira: sem número
+    return ops;                                           // full page: no page number
   } else if (pg.type === 'hero' || list.length === 1) {
     const p = list[0];
     let cap = capBlock(p, cb.w, 3);
@@ -4428,7 +4428,7 @@ function layoutInterior(pg, num, spec) {
     const x = cb.x + (cb.w - sz.w) / 2, y = cb.y + (cb.h - (sz.h + capGap + cap.h)) / 2;
     ops.push(img(p, x, y, sz.w, sz.h), ...cap.emit(x, y + sz.h + capGap));
   } else if (pg.type === 'duo') {
-    if (list.every(isPortrait) || W > H * 1.1) {          // lado a lado: duas verticais, ou página horizontal
+    if (list.every(isPortrait) || W > H * 1.1) {          // side by side: two portrait photos, or a landscape page
       const colW = (cb.w - gap * 1.5) / 2;
       const caps = list.map(p => capBlock(p, colW, 2));
       const capH = Math.max(...caps.map(c => c.h)), capGap = capH ? 3.5 * s : 0;
@@ -4453,7 +4453,7 @@ function layoutInterior(pg, num, spec) {
         y += gap * 1.5;
       });
     }
-  } else {                                                 // grelha
+  } else {                                                 // grid
     const n = list.length;
     const items = list.map((p, k) => ({ p, k })).filter(it => it.p.caption || it.p.date);
     const lineH = F.plate.size * 1.3;
@@ -4485,7 +4485,7 @@ function layoutInterior(pg, num, spec) {
   return ops;
 }
 
-/** Capa completa: contracapa | lombada | capa (em mm, com sangria à volta). */
+/** Full cover: back | spine | front (in mm, with bleed all around). */
 function layoutCoverSpread(album, spec) {
   const { fmt, b, spine, photos } = spec;
   const W = fmt.w, H = fmt.h, S = Math.min(W, H), cq = S / 100;
@@ -4494,7 +4494,7 @@ function layoutCoverSpread(album, spec) {
   const ops = [{ t: 'rect', x: 0, y: 0, w: total.w, h: total.h, fill: color }];
   const backX = b, spineX = b + W, frontX = b + W + spine, top = b;
   const pad = { t: 10 * cq, s: 9 * cq, b: 9 * cq };
-  // Capa (frente)
+  // Front cover
   const fx = frontX + pad.s, fw = W - 2 * pad.s;
   const hasPhoto = !!(album.coverPhotoId && album.photoIds.includes(album.coverPhotoId) && photos.has(album.coverPhotoId));
   const art = !hasPhoto && Object.hasOwn(ARTS, album.coverArt || '') ? album.coverArt : null;
@@ -4504,9 +4504,9 @@ function layoutCoverSpread(album, spec) {
   const ax = tal === 'center' ? fx + fw / 2 : tal === 'right' ? fx + fw : fx;
   const rule = y => { const rw = 14 * cq, rx = tal === 'center' ? ax - rw / 2 : tal === 'right' ? ax - rw : ax; return { t: 'line', x1: rx, x2: rx + rw, y1: y, y2: y, color: ink.muted, width: 0.3 }; };
   const coverImg = (x, y, w, hh) => ({ t: 'img', pid: album.coverPhotoId, mode: 'cover', x, y, w, h: hh, focus: validFocus(album.coverFocus), z: clampZoom(album.coverZoom) });
-  if (album.coverStyle === 'big') {                      // título grande em cima, fotografia mais pequena
+  if (album.coverStyle === 'big') {                      // large title on top, smaller photo
     const title = album.title || 'Sem título', nWords = title.split(/\s+/).filter(Boolean).length;
-    const maxTH = (hasPhoto || art ? 0.34 : 0.58) * H * Math.max(1, tk);   // o título não pode tapar a fotografia
+    const maxTH = (hasPhoto || art ? 0.34 : 0.58) * H * Math.max(1, tk);   // the title must not cover the photo
     let tf = null, tl = [];
     for (let sz = 30 * tk; sz >= 8; sz -= 0.5) {
       tf = { family: 'title', size: sz * cq, caps: PF.upper };
@@ -4544,14 +4544,14 @@ function layoutCoverSpread(album, spec) {
     if (hasPhoto && areaH > 10) ops.push(coverImg(fx, areaY, fw, areaH));
     else if (art && areaH > 10) { const size = Math.min(fw * 0.8, areaH * 0.95); ops.push({ t: 'art', name: art, x: fx + (fw - size) / 2, y: areaY + (areaH - size) / 2, size, color: ink.ink }); }
   }
-  // Lombada
+  // Spine
   if (spine >= 5) {
     const year = (album.startDate || album.endDate || '').slice(0, 4);
     const st = (album.title || 'Sem título') + (year ? '  ·  ' + year : '');
     ops.push({ t: 'spine', text: PF.upper ? st.toUpperCase() : st, f: { family: 'title', size: Math.min(spine * 0.42, 5.5) },
       cx: spineX + spine / 2, cy: top + H / 2, maxLen: H - 24, color: ink.ink });
   }
-  // Contracapa
+  // Back cover
   const bcx = backX + W / 2;
   let by = top + pad.t;
   if (album.back.text) {
@@ -4579,7 +4579,7 @@ function layoutCoverSpread(album, spec) {
   return { ops, w: total.w, h: total.h };
 }
 
-/** Executa as operações num canvas, a k píxeis por mm. */
+/** Runs the drawing operations on a canvas, at k pixels per mm. */
 async function paintOps(canvas, ops, wMm, hMm, k, kind) {
   canvas.width = Math.max(1, Math.round(wMm * k));
   canvas.height = Math.max(1, Math.round(hMm * k));
@@ -4594,7 +4594,7 @@ async function paintOps(canvas, ops, wMm, hMm, k, kind) {
       try { bmp = await createImageBitmap(await getBlob(op.pid, kind)); }
       catch (_) { ctx.fillStyle = 'rgba(0,0,0,0.08)'; ctx.fillRect(dx, dy, dw, dh); continue; }
       if (op.mode === 'cover') {
-        const ph = state.photos.get(op.pid);                  // enquadramento e zoom escolhidos (centro, a preencher, por omissão)
+        const ph = state.photos.get(op.pid);                  // chosen framing and zoom (centred and filling by default)
         const { fx, fy } = op.focus || focusOf(ph);
         const z = op.z !== undefined ? clampZoom(op.z) : zoomOf(ph);
         const C = Math.max(dw / bmp.width, dh / bmp.height), c0 = Math.min(dw / bmp.width, dh / bmp.height);
@@ -4631,7 +4631,7 @@ async function paintOps(canvas, ops, wMm, hMm, k, kind) {
   }
 }
 
-/** Resolução efetiva de cada fotografia no papel (dpi), a partir do tamanho original guardado. */
+/** Effective resolution of each photo on paper (dpi), from the stored original size. */
 function dpiReport(opsList, photos) {
   const worst = new Map();
   for (const ops of opsList) for (const op of ops) {
@@ -4650,10 +4650,10 @@ function dpiReport(opsList, photos) {
   return { low: v.filter(x => x < 150).length, fair: v.filter(x => x >= 150 && x < 200).length, total: v.length };
 }
 
-/* ---------- PDF (escrito à mão, sem bibliotecas) ---------- */
+/* ---------- PDF (written by hand, no libraries) ---------- */
 const PT_PER_MM = 72 / 25.4;
 const pdfNum = n => (Math.round(n * 1000) / 1000).toString();
-function pdfText(s) {                                       // texto em UTF-16BE (aceita acentos)
+function pdfText(s) {                                       // UTF-16BE text (supports accents)
   let hex = 'FEFF';
   for (const ch of String(s)) {
     const c = ch.codePointAt(0);
@@ -4666,14 +4666,14 @@ function pdfDate(d = new Date()) {
   const p = n => String(n).padStart(2, '0');
   return `D:${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;
 }
-/** pages: [{ jpeg: Blob, pxW, pxH, wMm, hMm, bleed }] → Blob application/pdf */
+/** pages: [{ jpeg: Blob, pxW, pxH, wMm, hMm, bleed }] → application/pdf Blob */
 function buildPdf(pages, title) {
   const enc = new TextEncoder();
   const parts = [], offsets = [];
   let offset = 0;
   const push = x => { const v = typeof x === 'string' ? enc.encode(x) : x; parts.push(v); offset += v instanceof Blob ? v.size : v.byteLength; };
   const obj = (n, ...body) => { offsets[n] = offset; push(`${n} 0 obj\n`); body.forEach(push); push('\nendobj\n'); };
-  push(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));  // %PDF-1.4 + linha binária
+  push(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2D, 0x31, 0x2E, 0x34, 0x0A, 0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));  // %PDF-1.4 + binary line
   const n = pages.length;
   obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
   obj(2, `<< /Type /Pages /Kids [${pages.map((_, i) => `${4 + 3 * i} 0 R`).join(' ')}] /Count ${n} >>`);
@@ -4695,7 +4695,7 @@ function buildPdf(pages, title) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 
-/* ---------- Diálogo de impressão ---------- */
+/* ---------- Print dialog ---------- */
 function layoutSpread(pg, spec) {
   const { fmt, b, photos, paperBg } = spec;
   const W = fmt.w, H = fmt.h, S = Math.min(W, H), s = S / 200;
@@ -4704,7 +4704,7 @@ function layoutSpread(pg, spec) {
   const p = photos.get(pg.ids[0]);
   if (!p) return { ops, w, h: hh };
   ops.push({ t: 'img', pid: p.id, mode: 'cover', x: 0, y: 0, w, h: hh });
-  if (p.caption || p.date) {                               // legenda no canto inferior da página da direita
+  if (p.caption || p.date) {                               // caption in the bottom corner of the right-hand page
     const F = printFonts(s), r = drawnRect(p, 0, 0, w, hh);
     const x = Math.max(b + W + 0.09 * S, r.x + 0.04 * S), maxW = Math.min(W - 0.16 * S, 110 * s);
     const lines = p.caption ? measureLines(p.caption, F.cap, maxW, 2) : [];
@@ -4716,7 +4716,7 @@ function layoutSpread(pg, spec) {
   }
   return { ops, w, h: hh };
 }
-/** Desenha uma página física. Metades de página dupla vêm de uma tela dupla (guardada em cache). */
+/** Draws a physical page. The halves of a spread come from one double canvas (cached). */
 async function paintPhysical(canvas, entry, spec, k, kind, cache) {
   const { fmt, b } = spec;
   const wMm = fmt.w + 2 * b, hMm = fmt.h + 2 * b;
@@ -4799,7 +4799,7 @@ async function printDialog() {
     if (rep.fair) lines.push(`${plural(rep.fair, 'fotografia fica', 'fotografias ficam')} entre 150 e 200 dpi: deve ficar bem, mas menos nítida.`);
     if (!rep.low && !rep.fair && rep.total) lines.push('✓ Todas as fotografias têm resolução suficiente para este formato.');
     $('#pr-status').replaceChildren(...lines.map(t => h('p', { text: t })));
-    // Pré-visualização (miniaturas, sem sangria)
+    // Preview (thumbnails, without bleed)
     preview.replaceChildren();
     const pspec = printSpec(album, { preview: true });
     const k = Math.min(3, 640 / fmt.w);
@@ -4899,9 +4899,9 @@ async function showPrintReady(miolo, capa, specText) {
 }
 
 /* =====================================================================
-   12c. LIVRO 3D — folhear o álbum em CSS 3D, sem bibliotecas
-   As capas e as páginas são desenhadas pelo mesmo motor do PDF, por isso
-   o que se vê aqui é o que vai para a gráfica.
+   12c. 3D BOOK: leaf through the album in CSS 3D, no libraries
+   The cover and the pages are drawn by the same engine as the PDF, so
+   what you see here is what goes to the print shop.
    ===================================================================== */
 const BOOK_VIEWS = Object.freeze({
   front: Object.freeze({ label: 'Frente', rx: 16, ry: -24 }),
@@ -4919,7 +4919,7 @@ async function openBook() {
   if (!paginate(album, state.photos).length) { notify('Álbum vazio', 'Adiciona fotografias ou páginas para poderes folhear o livro.'); return; }
   const d = $('#dlg-book'), stage = $('#bk-stage'), book = $('#bk-book');
   const plan = printPlan(album);
-  const pages = plan.list, N = pages.length, L = N / 2 + 1;     // folha 0 = capa
+  const pages = plan.list, N = pages.length, L = N / 2 + 1;     // leaf 0 = cover
   const fmt = FORMATS[album.format], pr = album.print;
   const spec = printSpec(album, { preview: true });
   const cache = new Map();
@@ -4928,12 +4928,12 @@ async function openBook() {
   const pending = openSheet(d);
   await nextFrame();
 
-  // Medidas: o livro aberto (duas páginas) cabe no ecrã
+  // Sizes: the open book (two pages) fits on the screen
   const sw = stage.clientWidth, sh = stage.clientHeight;
   const pw = Math.max(60, Math.floor(Math.min(sw * 0.44, sh * 0.6 * fmt.w / fmt.h)));
   const ph = Math.round(pw * fmt.h / fmt.w);
   const t = Math.round(Math.min(48, Math.max(8, pr.spine * pw / fmt.w)));
-  const zoom = Math.min(1.35, (sw * 0.62) / pw, (sh * 0.62) / ph);   // fechado, o livro aparece maior
+  const zoom = Math.min(1.35, (sw * 0.62) / pw, (sh * 0.62) / ph);   // when closed, the book looks larger
   const k = Math.min(3, (pw * Math.min(2.5, window.devicePixelRatio || 1)) / fmt.w);
   const soft = pr.binding === 'softcover';
 
@@ -4943,7 +4943,7 @@ async function openBook() {
     if (content) el.append(content);
     return el;
   };
-  // Texturas da capa: uma só tela (contracapa | lombada | capa) cortada em três
+  // Cover textures: a single canvas (back | spine | front) cut into three
   const tex = { front: h('canvas'), back: h('canvas'), spine: h('canvas'), front2: h('canvas') };
   const big = document.createElement('canvas');
   await usePrintFonts(album);
@@ -4956,7 +4956,7 @@ async function openBook() {
   crop(tex.back, 0, fmt.w); crop(tex.spine, fmt.w, Math.max(pr.spine, 0.5)); crop(tex.front, fmt.w + pr.spine, fmt.w); crop(tex.front2, fmt.w + pr.spine, fmt.w);
   big.width = big.height = 1;
 
-  // Livro fechado: caixa com capa, contracapa, lombada e cortes do papel
+  // Closed book: a box with front, back, spine and paper edges
   const inset = soft ? 0 : 2;
   const box = h('div', { class: 'bk-group' },
     face('bk-cover', pw, ph, 0, -ph / 2, `translateZ(${t / 2}px)`, tex.front),
@@ -4965,7 +4965,7 @@ async function openBook() {
     face('bk-edge bk-edge-v', t - 2, ph - 2 * inset, pw - inset - (t - 2) / 2, -ph / 2 + inset, 'rotateY(90deg)'),
     face('bk-edge bk-edge-h', pw - inset, t - 2, 0, -ph / 2 + inset - (t - 2) / 2, 'rotateX(90deg)'),
     face('bk-edge bk-edge-h', pw - inset, t - 2, 0, ph / 2 - inset - (t - 2) / 2, 'rotateX(-90deg)'));
-  // Livro aberto: folhas que viram à volta da lombada
+  // Open book: leaves that turn around the spine
   const leaves = [];
   const openG = h('div', { class: 'bk-group' }, face('bk-endpaper', pw, ph, 0, -ph / 2, 'translateZ(-1px)'));
   for (let i = 0; i < L; i++) {
@@ -4980,7 +4980,7 @@ async function openBook() {
   book.replaceChildren(box, openG);
   book.classList.toggle('soft', soft);
 
-  // Páginas: desenhadas só quando estão perto (poupa memória)
+  // Pages: drawn only when they are near (saves memory)
   const rendered = new Set([0]);
   const paintFace = async (holder, entry) => {
     const c = h('canvas');
@@ -5042,10 +5042,10 @@ async function openBook() {
     if (idx < 0 || idx >= L) return;
     st.busy = true;
     await ensureLeaf(idx);
-    placeLeaves(idx);                                        // levanta a folha que vai virar
+    placeLeaves(idx);                                        // lifts the leaf that is about to turn
     await nextFrame();
     st.s += dir;
-    Object.assign(st, BOOK_OPEN);                            // depois de rodar à mão, folhear volta ao ângulo de leitura
+    Object.assign(st, BOOK_OPEN);                            // after rotating by hand, turning a page returns to the reading angle
     leaves[idx].el.style.transform = `translateZ(${(L + 3) * EPS}px) rotateY(${dir > 0 ? -180 : 0}deg)`;
     apply();
     ensureAround(st.s);
@@ -5073,7 +5073,7 @@ async function openBook() {
   segmented($('#bk-views'), Object.entries(BOOK_VIEWS).map(([key, v]) => [key, v.label]), 'front', v => { if (!st.busy) setView(v); });
   $('#bk-next').onclick = next;
   $('#bk-prev').onclick = prev;
-  // Arrastar para rodar; tocar para folhear (direita avança, esquerda recua)
+  // Drag to rotate; tap to turn pages (right goes forward, left goes back)
   let drag = null;
   stage.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, rx: st.rx, ry: st.ry, moved: false }; try { stage.setPointerCapture(e.pointerId); } catch (_) {} };
   stage.onpointermove = e => {
@@ -5081,7 +5081,7 @@ async function openBook() {
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.moved && Math.abs(dx) + Math.abs(dy) < 7) return;
     drag.moved = true;
-    if (st.mode === 'open') {                                 // aberto: inclinar sem perder as páginas de vista
+    if (st.mode === 'open') {                                 // open: tilts without losing sight of the pages
       st.ry = Math.max(-50, Math.min(50, drag.ry + dx * 0.35));
       st.rx = Math.max(0, Math.min(60, drag.rx - dy * 0.3));
     } else {
@@ -5117,7 +5117,7 @@ async function openBook() {
 }
 
 /* =====================================================================
-   13c. PALAVRA-PASSE — ecrã de bloqueio, ativar, mudar e desligar
+   13c. PASSWORD: lock screen, turn on, change and turn off
    ===================================================================== */
 function showLockScreen() {
   showView('lock');
@@ -5162,7 +5162,7 @@ async function forgotPassword() {
   announceVault();
   location.reload();
 }
-/** Pede as palavras-passe. mode: 'enable' | 'change' | 'disable'. Devolve { cur, nw } ou null. */
+/** Asks for the passwords. mode: 'enable' | 'change' | 'disable'. Returns { cur, nw } or null. */
 async function passwordDialog(mode) {
   const d = $('#dlg-pass'), form = $('#pw-form'), err = $('#pw-err'), go = $('#pw-go');
   const cur = $('#pw-cur'), nw = $('#pw-new'), rep = $('#pw-rep'), ack = $('#pw-ack');
@@ -5222,11 +5222,11 @@ async function passwordFlow(mode) {
 }
 function lockNow() {
   if (!Vault.enabled || updateBusy()) return;
-  location.reload();                       // a chave só vive em memória: recarregar apaga-a por completo
+  location.reload();                       // the key lives only in memory: reloading erases it completely
 }
 
 /* =====================================================================
-   13. MENUS + PRIVACIDADE
+   13. MENUS + PRIVACY
    ===================================================================== */
 function albumMenu() {
   const a = state.album;
@@ -5281,7 +5281,7 @@ async function showInfo() {
 }
 
 /* =====================================================================
-   13b. APOIAR ESTE PROJETO — GitHub Sponsors + Liberapay + criptomoedas
+   13b. SUPPORT THIS PROJECT: GitHub Sponsors + Liberapay + cryptocurrencies
    ===================================================================== */
 let copyTimer = 0;
 function buildSupport() {
@@ -5348,8 +5348,8 @@ function selectCoin(i) {
 async function copyText(text) {
   try {
     if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; }
-  } catch (_) { /* tenta a alternativa */ }
-  // Alternativa: campo temporário dentro do diálogo (fora dele, o conteúdo está inerte).
+  } catch (_) { /* try the fallback */ }
+  // Fallback: temporary field inside the dialog (content outside it is inert).
   const host = openSheets[openSheets.length - 1] || document.body;
   const ta = h('textarea', { class: 'clip-helper', readonly: true, 'aria-hidden': 'true', tabindex: '-1' });
   ta.value = text;
@@ -5376,7 +5376,7 @@ async function copyAddress(coin, btn, label) {
       label.textContent = 'Copiar endereço';
     }, 2400);
   } else {
-    // Sem acesso à área de transferência: seleciona o endereço para copiar à mão.
+    // No clipboard access: selects the address so it can be copied by hand.
     const sel = window.getSelection(), range = document.createRange();
     range.selectNodeContents($('#sup-addr'));
     sel.removeAllRanges(); sel.addRange(range);
@@ -5390,13 +5390,13 @@ function openSupport() {
 }
 
 /* =====================================================================
-   14. ARRANQUE
+   14. STARTUP
    ===================================================================== */
-/* ---------- Atualizações da app ----------
-   Um service worker novo instala-se sozinho (skipWaiting) e passa a controlar a página.
-   Quando isso acontece numa página que já estava a ser servida pela versão antiga,
-   aparece o aviso "Há uma versão nova" com o botão Atualizar. */
-const UPDATE_EVERY = 30 * 60e3;                 // ao voltar à app, procura de novo no máximo a cada 30 min
+/* ---------- App updates ----------
+   A new service worker installs itself (skipWaiting) and takes control of the page.
+   When that happens on a page that was already served by the old version,
+   the "Há uma versão nova" (new version available) notice appears with the Atualizar (update) button. */
+const UPDATE_EVERY = 30 * 60e3;                 // when returning to the app, checks again at most every 30 min
 let swReg = null, updateReady = false, lastUpdateCheck = 0;
 function updateBusy() { return !$('#busy').hidden; }
 function applyUpdate() {
@@ -5431,20 +5431,20 @@ function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (location.protocol !== 'https:' && !local) return;
-  // Trusted Types: só este URL exato pode ser registado como service worker.
+  // Trusted Types: only this exact URL can be registered as a service worker.
   let url = './sw.js';
   if (window.trustedTypes && trustedTypes.createPolicy) {
     const policy = trustedTypes.createPolicy('folio-sw', {
-      createScriptURL: u => { if (u === './sw.js') return u; throw new TypeError('URL de script bloqueado: ' + u); }
+      createScriptURL: u => { if (u === './sw.js') return u; throw new TypeError('Blocked script URL: ' + u); }
     });
     url = policy.createScriptURL('./sw.js');
   }
   let controlled = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (controlled) showUpdateBar();          // na primeira instalação não há nada para atualizar
+    if (controlled) showUpdateBar();          // on the first install there is nothing to update
     controlled = true;
   });
-  lastUpdateCheck = Date.now();               // o navegador já procura atualizações ao abrir a app
+  lastUpdateCheck = Date.now();               // the browser already checks for updates when the app opens
   navigator.serviceWorker.register(url, { scope: './' }).then(reg => { swReg = reg; }).catch(err => console.warn('Service worker:', err));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && Date.now() - lastUpdateCheck > UPDATE_EVERY) checkForUpdate();
@@ -5477,10 +5477,10 @@ function init() {
     if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
     const away = hiddenAt ? Date.now() - hiddenAt : 0, picking = pickingFiles;
     hiddenAt = 0; pickingFiles = false;
-    if (!Vault.enabled || !Vault.key || away < AUTO_LOCK_MS || picking) return;   // escolher fotografias não bloqueia
+    if (!Vault.enabled || !Vault.key || away < AUTO_LOCK_MS || picking) return;   // picking photos does not lock the app
     setTimeout(lockNow, 400);
   });
-  if (vaultChannel) vaultChannel.onmessage = () => {       // outro separador mudou a palavra-passe: recomeça
+  if (vaultChannel) vaultChannel.onmessage = () => {       // another tab changed the password: start over
     const go = () => { if (updateBusy()) setTimeout(go, 2000); else location.reload(); };
     go();
   };
@@ -5493,7 +5493,7 @@ function init() {
     if (t && files.length) Promise.resolve(t.done(files)).catch(err => { Busy.hide(); notify('Não foi possível usar esta fotografia', explain(err, 'O Chrome não conseguiu abrir este ficheiro (por exemplo, fotografias HEIC).')); });
   });
   $('#file-pick').addEventListener('cancel', () => { state.pickTarget = null; });
-  $('#busy').addEventListener('cancel', e => e.preventDefault());           // o botão "voltar" não fecha o aviso de trabalho
+  $('#busy').addEventListener('cancel', e => e.preventDefault());           // the back button does not close the busy notice
   let zoomTimer = 0;
   window.addEventListener('resize', () => { clearTimeout(zoomTimer); zoomTimer = setTimeout(() => document.querySelectorAll('img.zm[data-z]').forEach(fitZoom), 150); });
 
@@ -5511,7 +5511,7 @@ function init() {
   if (HAS_SUPPORT) { support.hidden = false; support.addEventListener('click', openSupport); }
   buildSupport();
 
-  // Botão/gesto "voltar" do Android: fecha folhas e regressa à estante.
+  // Android back button/gesture: closes sheets and returns to the shelf.
   window.addEventListener('popstate', e => {
     const st = e.state || { view: 'library' };
     const keep = new Set(Array.isArray(st.sheets) ? st.sheets : []);

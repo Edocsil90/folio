@@ -1,27 +1,27 @@
-Tipos de letra incluídos no Folio
-=================================
+Fonts included in Folio
+=======================
 
-Estes ficheiros são versões reduzidas (só os caracteres latinos usados em português e
-noutras línguas europeias), convertidas para WOFF. Todos são distribuídos sob a licença
-SIL Open Font License, versão 1.1, cujo texto está mais abaixo.
+These files are reduced versions (only the Latin characters used in Portuguese and
+other European languages), converted to WOFF. All of them are distributed under the
+SIL Open Font License, version 1.1, whose text is included below.
 
-crimson-400.woff, crimson-400i.woff  — Crimson Text
+crimson-400.woff, crimson-400i.woff - Crimson Text
   Copyright 2010 The Crimson Text Project Authors (https://github.com/googlefonts/Crimson)
-dmsans-400.woff, dmsans-400i.woff, dmsans-500.woff — DM Sans
+dmsans-400.woff, dmsans-400i.woff, dmsans-500.woff - DM Sans
   Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
-montserrat-500.woff — Montserrat
+montserrat-500.woff - Montserrat
   Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
-anton-400.woff — Anton
+anton-400.woff - Anton
   Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
-gelasio-400.woff, gelasio-400i.woff — Gelasio
+gelasio-400.woff, gelasio-400i.woff - Gelasio
   Copyright 2022 The Gelasio Project Authors (https://github.com/SorkinType/Gelasio)
-caveat-500.woff — Caveat
+caveat-500.woff - Caveat
   Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
-bodoni-500.woff — Bodoni Moda
+bodoni-500.woff - Bodoni Moda
   Copyright 2020 The Bodoni Moda Project Authors (https://github.com/indestructible-type/Bodoni)
-outfit-300.woff — Outfit
+outfit-300.woff - Outfit
   Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
-pinyon-400.woff — Pinyon Script
+pinyon-400.woff - Pinyon Script
   Copyright 2024 The Pinyon Project Authors (https://github.com/SorkinType/Pinyon)
 
 -----------------------------------------------------------------------------
