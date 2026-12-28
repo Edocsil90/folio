@@ -77,13 +77,18 @@ No álbum: **⋯ → Imprimir**. Escolhe a encadernação, o formato, a resoluç
 | `manifest.json` | Nome, ícones e cores da app instalada |
 | `icon-*.png` | Ícones da app |
 | `fonts/` | Tipos de letra (WOFF, licença SIL Open Font License — ver `fonts/OFL.txt`) |
+| `testes/integridade.py` | Verificação antes de publicar (não faz parte da app) |
+| `.github/workflows/publicar.yml` | Corre a verificação e só publica se ela passar |
 
 ## Publicar uma nova versão
 
 1. Substitui os ficheiros alterados neste repositório.
 2. Em `sw.js`, muda o número em `VERSION` (por exemplo `folio-v2.2.0` → `folio-v2.2.1`) e, no `index.html`, o `APP_VERSION`. Os dois números têm de ser iguais: sem isso, os telemóveis ficam na versão que já têm.
-3. Se alterares o JavaScript do `index.html`, atualiza também o hash `sha256-…` em `script-src`, na `Content-Security-Policy` no topo do ficheiro. Sem isso, a app não arranca. A consola do Chrome mostra o hash correto na mensagem de erro.
+3. Se alterares o JavaScript do `index.html`, atualiza também o hash `sha256-…` em `script-src`, na `Content-Security-Policy` no topo do ficheiro. Sem isso, a app não arranca. O teste do passo 5 mostra o hash correto na mensagem de erro.
 4. O bloco `<script type="application/json" id="folio-config">` (opções de apoio) pode ser editado sem mudar o hash.
+5. O GitHub corre `testes/integridade.py` em cada alteração: versões, hash, CSP e ficheiros offline. Se algo estiver errado, não publica e o site fica na versão anterior; o motivo aparece no separador **Actions**. No computador: `python3 testes/integridade.py`.
+
+Isto exige que, em **Settings → Pages → Source**, esteja escolhido **GitHub Actions**.
 
 Depois de publicar, quem tiver a app aberta vê o aviso “Há uma versão nova do Folio” e toca em **Atualizar**. Quem a abrir mais tarde recebe a versão nova na abertura seguinte.
 
