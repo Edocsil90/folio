@@ -1,0 +1,14 @@
+# Once a month, Dependabot proposes updates to the actions used in .github/workflows.
+# It only opens a pull request: nothing is merged or published by itself.
+# The app itself has no dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7        # skip versions released in the last few days, in case one turns out to be compromised
+    groups:
+      actions:
+        patterns: ["*"]

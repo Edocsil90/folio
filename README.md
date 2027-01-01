@@ -82,6 +82,8 @@ In the album: **⋯ → Imprimir** (print). Choose the binding, size, resolution
 | `tests/integrity.py` | Check that runs before publishing (not part of the app) |
 | `tests/app.mjs` | Tests of the app in a real Chrome (not part of the app) |
 | `.github/workflows/publish.yml` | Runs the checks and publishes only if they pass |
+| `.github/dependabot.yml` | Monthly proposals to update the actions used by the workflow |
+| `SECURITY.md` | How to report a vulnerability in private |
 
 ## Publish a new version
 
